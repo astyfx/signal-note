@@ -1,0 +1,540 @@
+/* Study desk — course navigation, agenda and signal cover. */
+.desk-home {
+  --desk-accent: var(--accent, #345adc);
+  --desk-edge: var(--line, #dce2ed);
+  --desk-secondary: var(--muted, #59657a);
+  --desk-card: var(--surface, white);
+}
+.desk-home .desk-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 0 0 21px;
+}
+.desk-title h1 {
+  font-size: clamp(30px, 3vw, 43px);
+  line-height: 1.2;
+  margin: 0;
+  letter-spacing: -0.06em;
+}
+.desk-title p {
+  margin: 7px 0 0;
+  color: var(--desk-secondary);
+  font-size: 14px;
+}
+.desk-title-actions,
+.focus-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.desk-home .focus-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  margin: 0 0 24px;
+  border: 0;
+  border-radius: 16px;
+  min-height: 244px;
+  padding: clamp(24px, 3.3vw, 42px);
+  background: linear-gradient(108deg, #152556 3%, #203b83 57%, #294cb0 100%);
+  color: #fff;
+}
+.focus-copy {
+  position: relative;
+  z-index: 1;
+  width: 57%;
+  max-width: 650px;
+  min-width: 0;
+}
+.desk-home .focus-hero .focus-category {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e1eaff;
+  font-weight: 650;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.focus-category i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  background: #93c4ff;
+  border-radius: 50%;
+}
+.desk-home .focus-hero h2 {
+  max-width: none;
+  margin: 11px 0 8px;
+  color: white;
+  font-size: clamp(30px, 3.15vw, 48px);
+  font-weight: 730;
+  line-height: 1.23;
+  letter-spacing: -0.065em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.desk-home .focus-hero p {
+  max-width: 42em;
+  color: #d3ddf3;
+  margin: 0 0 22px;
+  font-size: 14px;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+.focus-duration {
+  font-size: 13px;
+  font-weight: 550;
+  color: #d2ddf6;
+  margin-inline-start: 5px;
+}
+.focus-hero .focus-actions button {
+  --ui-btnc-solid: white;
+  --ui-btnc-solid-hover: #e8efff;
+  --ui-btnc-on-solid: #172958;
+  --ui-btnc-focus: #a9c4ff;
+}
+.focus-hero .focus-actions button:is(.btn-primary, [data-variant="primary"]),
+.focus-hero .focus-actions .ui-buttonc:first-of-type {
+  background: #fff;
+  color: #172958;
+  border-color: white;
+}
+.desk-home .focus-wave {
+  position: absolute;
+  inset-inline-end: 1.2%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44%;
+  height: auto;
+  pointer-events: none;
+}
+.desk-home .focus-hero .signal-cover {
+  display: none;
+}
+.desk-home .desk-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(255px, 0.94fr);
+  gap: 20px;
+  align-items: start;
+}
+.desk-home :is(.desk-main, .desk-side) {
+  display: grid;
+  min-width: 0;
+  gap: 20px;
+}
+.desk-home .desk-panel {
+  border: 1px solid var(--desk-edge);
+  border-radius: 14px;
+  background: var(--desk-card);
+  padding: 22px 24px;
+  color: var(--ink, #172237);
+  min-width: 0;
+}
+.desk-home .desk-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+}
+.desk-home .desk-panel h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+.desk-home .desk-panel-head > span {
+  color: var(--desk-secondary);
+  font-size: 12px;
+  font-weight: 540;
+}
+.desk-home .desk-panel p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--desk-secondary);
+  word-break: keep-all;
+}
+.desk-home .desk-panel details > summary {
+  cursor: pointer;
+}
+.desk-home .desk-panel .desk-agenda,
+.desk-home .desk-panel .stage-list,
+.desk-home .desk-panel .schedule-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.desk-agenda li {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  padding: 12px 0;
+  min-height: 65px;
+  border-top: 1px solid var(--desk-edge);
+}
+.desk-agenda li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.desk-agenda li:last-child {
+  padding-bottom: 0;
+}
+.desk-agenda .agenda-index {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 39px;
+  border-radius: 8px;
+  background: #eef2fa;
+  color: #4f6385;
+  font: 600 13px/1 ui-monospace, monospace;
+}
+.desk-agenda li:first-child .agenda-index {
+  color: #2f53bf;
+  background: #e8efff;
+}
+.agenda-text {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 4px;
+}
+.agenda-text strong {
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+}
+.desk-home .agenda-text small {
+  font-size: 12px;
+  color: var(--desk-secondary);
+}
+.desk-home .desk-agenda button,
+.desk-home .stage-list button {
+  min-height: 34px;
+}
+.desk-home .desk-stage {
+  margin: 0;
+  padding: 0 0 0;
+  border: 0;
+  border-top: 1px solid var(--desk-edge);
+  background: transparent;
+  border-radius: 0;
+}
+.desk-home .desk-stage > summary {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  list-style: none;
+  padding: 14px 0;
+  margin: 0;
+  font-size: 15px;
+  min-height: 50px;
+}
+.desk-home .desk-stage > summary::-webkit-details-marker {
+  display: none;
+}
+.desk-home .desk-stage > summary strong {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.4;
+}
+.desk-home .desk-stage > summary small {
+  color: var(--desk-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.desk-home .desk-stage > summary:after {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid #61718a;
+  border-bottom: 1.5px solid #61718a;
+  transform: rotate(45deg);
+  margin: -3px 2px 0 0;
+}
+.desk-home .desk-stage[open] > summary:after {
+  transform: rotate(225deg);
+  margin-top: 4px;
+}
+.desk-home .desk-stage .plan-step {
+  padding: 0;
+  background: transparent;
+  color: #506287;
+  font: 600 13px/1 ui-monospace, monospace;
+}
+.desk-home .desk-stage > p {
+  margin: 0 0 8px;
+}
+.desk-home .desk-stage > small {
+  display: block;
+  color: var(--desk-secondary);
+  margin: 0 0 9px;
+}
+.stage-list li,
+.schedule-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--desk-edge);
+  font-size: 14px;
+}
+.desk-home .progress-readout {
+  display: flex;
+  align-items: baseline;
+  margin: 6px 0;
+  flex-wrap: wrap;
+  gap: 10px 17px;
+}
+.desk-home .plan-percent {
+  display: inline-block;
+  font-size: clamp(38px, 3.4vw, 49px);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+  color: var(--ink, #182338);
+  font-variant-numeric: tabular-nums;
+}
+.desk-home .plan-percent small {
+  font-size: 0.55em;
+  margin-left: 2px;
+}
+.progress-tracks {
+  display: flex;
+  width: 100%;
+  gap: 4px;
+  margin: 5px 0;
+}
+.progress-tracks i {
+  height: 6px;
+  flex: 1;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--desk-accent) var(--filled),
+    #e8ecf3 var(--filled)
+  );
+}
+.desk-home .progress-tally {
+  margin: 8px 0 18px;
+  font-size: 13px;
+}
+.desk-home .progress-tally strong {
+  color: var(--ink, #15213a);
+  font-weight: 650;
+}
+.desk-home .progress-dates {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin: 0;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid var(--desk-edge);
+  font-size: 13px;
+}
+.progress-dates dt {
+  color: var(--desk-secondary);
+  font-weight: 450;
+}
+.progress-dates dd {
+  margin: 0;
+  text-align: end;
+  color: var(--ink, #182338);
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+}
+.course-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  text-align: center;
+}
+.course-week > span {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+}
+.desk-home .course-week small {
+  color: var(--desk-secondary);
+  font-size: 11px;
+}
+.course-week b {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 550;
+  font-size: 13px;
+}
+.course-week .is-planned b {
+  background: #edf1fc;
+  color: #294b99;
+}
+.course-week .is-today b {
+  background: var(--desk-accent);
+  color: #fff;
+}
+.desk-home .schedule-panel > p {
+  margin: 12px 0;
+  font-size: 12px;
+}
+.desk-home :is(.schedule-panel, .pace-panel, .plan-readiness) details {
+  margin: 13px 0 0;
+  border: 0;
+  border-top: 1px solid var(--desk-edge);
+  border-radius: 0;
+  padding: 11px 0 0;
+  background: transparent;
+}
+.desk-home :is(.schedule-panel, .pace-panel, .plan-readiness) summary {
+  font-size: 13px;
+  font-weight: 600;
+}
+.schedule-list li {
+  align-items: start;
+  flex-direction: column;
+  gap: 3px;
+}
+.schedule-list li:first-child {
+  border-top: 0;
+}
+.schedule-list li span {
+  font-size: 13px;
+  color: var(--desk-secondary);
+}
+.pace-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.pace-options > div {
+  padding: 15px;
+  border: 1px solid var(--desk-edge);
+  border-radius: 9px;
+}
+.pace-options strong,
+.pace-options small {
+  display: block;
+}
+.pace-options small {
+  margin-top: 5px;
+  color: var(--desk-secondary);
+}
+.desk-home .pace-options p {
+  font-size: 13px;
+}
+@media (max-width: 1150px) {
+  .desk-home .desk-columns {
+    grid-template-columns: minmax(0, 1.48fr) minmax(217px, 1fr);
+    gap: 15px;
+  }
+  .desk-home :is(.desk-main, .desk-side) {
+    gap: 15px;
+  }
+  .desk-home .desk-panel {
+    padding: 18px;
+  }
+}
+@media (max-width: 840px) {
+  .desk-home .desk-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .desk-home :is(.desk-main, .desk-side) {
+    display: contents;
+  }
+  .desk-home .plan-today {
+    order: 1;
+  }
+  .desk-home .plan-progress {
+    order: 2;
+  }
+  .desk-home .schedule-panel {
+    order: 3;
+  }
+  .desk-home .plan-roadmap {
+    order: 4;
+  }
+  .desk-home .pace-panel {
+    order: 5;
+  }
+  .desk-home .plan-readiness {
+    order: 6;
+  }
+}
+@media (max-width: 600px) {
+  .desk-home .desk-title {
+    margin-bottom: 16px;
+  }
+  .desk-home .desk-title h1 {
+    font-size: 29px;
+  }
+  .desk-title p {
+    font-size: 12px;
+  }
+  .desk-home .focus-hero {
+    display: block;
+    min-height: 0;
+    padding: 22px 19px;
+    margin-bottom: 15px;
+    border-radius: 13px;
+  }
+  .focus-copy {
+    width: 100%;
+    max-width: none;
+  }
+  .desk-home .focus-hero h2 {
+    margin: 9px 0;
+    font-size: clamp(25px, 6vw, 33px);
+    width: 83%;
+  }
+  .desk-home .focus-hero p {
+    max-width: 80%;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+  .desk-home .focus-wave {
+    width: 44%;
+    inset-inline-end: -6%;
+    top: auto;
+    bottom: -4%;
+    transform: none;
+    opacity: 0.9;
+    mask-image: linear-gradient(to right, transparent, #000 37%);
+    z-index: 0;
+  }
+  .focus-duration {
+    font-size: 12px;
+  }
+  .desk-home .desk-panel {
+    padding: 19px 17px;
+    border-radius: 12px;
+  }
+  .desk-home .desk-panel-head {
+    margin-bottom: 15px;
+  }
+  .desk-home .desk-panel h2 {
+    font-size: 18px;
+  }
+  .desk-home .desk-stage > summary {
+    gap: 9px;
+  }
+  .pace-options {
+    grid-template-columns: 1fr;
+  }
+  .desk-title-actions {
+    gap: 6px;
+  }
+}

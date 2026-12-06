@@ -81,11 +81,15 @@ function go(i) {
 }
 function route() {
   const [name, lessonId] = location.hash.slice(1).split("/");
-  primerId = name === "primer" && /^\d+$/.test(lessonId) && primerUnits[+lessonId] ? +lessonId : null;
+  primerId =
+    name === "primer" && /^\d+$/.test(lessonId) && primerUnits[+lessonId]
+      ? +lessonId
+      : null;
   page = primerId === null ? Math.max(0, routes.indexOf(name)) : 1;
   if (page === 1) {
     reading =
-      primerId === null && lessonId !== undefined &&
+      primerId === null &&
+      lessonId !== undefined &&
       /^\d+$/.test(lessonId) &&
       lessons[Number(lessonId)]
         ? Number(lessonId)
@@ -110,6 +114,7 @@ function render() {
     )
     .join("");
   document.querySelector("#crumb").textContent = tabs[page];
+  app.dataset.view = routes[page];
   app.innerHTML = [
     planHome,
     theory,
@@ -122,6 +127,19 @@ function render() {
   if (page === 0) app.insertAdjacentHTML("beforeend", transferPanel());
   else app.insertAdjacentHTML("beforeend", planReturnBar());
   applyTheme();
+}
+function activityHeader(index, title, description, stats = []) {
+  const metrics = stats
+    .map(
+      ([value, label]) =>
+        `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`,
+    )
+    .join("");
+  return `<header class="activity-head"><div class="activity-heading"><span class="activity-symbol">${icon(
+    index,
+  )}</span><div><h1>${esc(title)}</h1><p>${esc(description)}</p></div></div>${
+    metrics ? '<dl class="activity-metrics">' + metrics + "</dl>" : ""
+  }</header>`;
 }
 function listIds(s) {
   return lessons.map((_, i) => i).filter((i) => lessons[i][0] === s);
@@ -222,16 +240,100 @@ function filterList() {
 function theory() {
   if (primerId !== null) return primerView(primerId);
   if (reading !== null) return reader(reading);
-  const ids = listIds(topic).filter(
-    (i) => !bookmarksOnly || state.marks.includes(i),
+  const syllabus = listIds(topic);
+  const ids = syllabus.filter((i) => !bookmarksOnly || state.marks.includes(i));
+  const matches = (i) =>
+    lessons[i]
+      .slice(1, 3)
+      .join(" ")
+      .toLowerCase()
+      .includes(term.trim().toLowerCase());
+  const primerLinks = primerUnits
+    .map((u, i) =>
+      btn(
+        esc(u.title) +
+          " · " +
+          u.minutes +
+          "분" +
+          (state.primerDone.includes(i) ? " · 완료" : ""),
+        "openPrimer(" + i + ")",
+      ),
+    )
+    .join("");
+  const rows = ids
+    .map((i) => {
+      const status = state.done.includes(i)
+        ? "완료"
+        : state.marks.includes(i)
+          ? "북마크"
+          : "학습하기";
+      return `<button data-lesson="${i}" ${
+        matches(i) ? "" : "hidden"
+      } class="course" onclick="readLesson(${i})"><span class="num">${String(
+        syllabus.indexOf(i) + 1,
+      ).padStart(2, "0")}</span><b>${esc(
+        lessons[i][1],
+      )}</b><small>${status}</small><span aria-hidden="true">›</span></button>`;
+    })
+    .join("");
+  return (
+    activityHeader(
+      1,
+      "이론 강의",
+      "첫걸음에서 기초를 다지고 다섯 과목의 핵심 개념을 익히세요.",
+      [[state.done.length + " / " + lessons.length, "완료한 강의"]],
+    ) +
+    `<details class="primer-gateway"><summary>통신이 처음이라면 · 첫걸음 6강</summary><div class="primer-links">${primerLinks}</div></details>
+    <div class="segments">${subjects
+      .map((s, i) =>
+        btn(s, "openSubject(" + i + ")", i === topic ? "active" : ""),
+      )
+      .join("")}</div>
+    <section class="lesson-directory"><div class="directory-head"><div><h2>${esc(
+      subjects[topic],
+    )}</h2><p>${syllabus.length}개 강의 · ${
+      syllabus.filter((i) => state.done.includes(i)).length
+    }개 완료</p></div>
+    <div class="tools"><input type="search" aria-label="강의 검색" placeholder="강의 검색" value="${esc(
+      term,
+    )}" oninput="term=this.value;filterList()">${btn(
+      bookmarksOnly ? "전체 강의 보기" : "북마크만 보기",
+      "bookmarksOnly=!bookmarksOnly;render()",
+      bookmarksOnly ? "active" : "",
+    )}</div></div>
+    <div class="courses">${rows}<p id="nohits" ${
+      ids.some(matches) ? "hidden" : ""
+    }>조건에 맞는 강의가 없습니다.</p></div></section>`
   );
-  return `<h1>이론 강의</h1><p class="lede">과목을 고르고 개념별로 학습하세요.</p><details><summary>통신이 처음이라면 · 첫걸음 6강</summary><div class="courses">${primerUnits.map((u,i) => btn(esc(u.title) + " · " + u.minutes + "분" + (state.primerDone.includes(i) ? " · 완료" : ""), "openPrimer(" + i + ")")).join("")}</div></details><div class="segments">${subjects.map((s, i) => btn(s, "openSubject(" + i + ")", i === topic ? "active" : "")).join("")}</div><div class="tools"><input type="search" aria-label="강의 검색" placeholder="이 과목에서 검색" value="${esc(term)}" oninput="term=this.value;filterList()">${btn(bookmarksOnly ? "전체 강의 보기" : "북마크만 보기", "bookmarksOnly=!bookmarksOnly;render()", bookmarksOnly ? "active" : "")}</div><div class="courses">${ids.map((i) => '<button data-lesson="' + i + '" ' + (lessons[i].slice(1, 3).join(" ").toLowerCase().includes(term.trim().toLowerCase()) ? "" : "hidden") + ' class="course" onclick="readLesson(' + i + ')"><span class="num">' + String(listIds(topic).indexOf(i) + 1).padStart(2, "0") + "</span><b>" + esc(lessons[i][1]) + "</b><small>" + (state.done.includes(i) ? "완료" : state.marks.includes(i) ? "북마크" : "학습하기") + "</small><span>›</span></button>").join("")}<p id="nohits" ${ids.some((i) => lessons[i].slice(1, 3).join(" ").toLowerCase().includes(term.trim().toLowerCase())) ? "hidden" : ""}>조건에 맞는 강의가 없습니다.</p></div>`;
 }
 function reader(i) {
   const [s, t, body, q, opts, ex] = lessons[i],
     ids = listIds(s),
     n = ids.indexOf(i);
-  return `<div class="tools">${btn("← 강의 목록", "openSubject(" + s + ")")}<small>${subjects[s]} · ${n + 1} / ${ids.length}강</small></div><article class="reader"><div class="headline"><h1>${esc(t)}</h1>${btn(state.marks.includes(i) ? "북마크 해제" : "북마크", "mark(" + i + ")")}</div><h2>핵심 개념</h2><p>${esc(body)}</p>${lessonGlossary(t,body)}${interactiveLesson(i)}${n === ids.length - 1 ? subjectExtension(s) : ""}${knowledgeCheck(i)}<label>내 학습 메모<textarea placeholder="헷갈린 개념이나 풀이를 기록하세요." oninput="state.notes[${i}]=this.value;save()">${esc(state.notes[i] || "")}</textarea></label><div class="row">${n + 1 < ids.length ? btn("다음 강의 →", "readLesson(" + ids[n + 1] + ")") : btn("과목 문제 풀기", "launchPractice(" + s + ")")}</div></article>`;
+  return `<div class="reader-location">${btn(
+    "← 강의 목록",
+    "openSubject(" + s + ")",
+  )}<small>${subjects[s]} · ${n + 1} / ${
+    ids.length
+  }강</small></div><article class="reader"><div class="headline"><h1>${esc(
+    t,
+  )}</h1>${btn(
+    state.marks.includes(i) ? "북마크 해제" : "북마크",
+    "mark(" + i + ")",
+  )}</div><h2>핵심 개념</h2><p>${esc(body)}</p>${lessonGlossary(
+    t,
+    body,
+  )}${interactiveLesson(i)}${
+    n === ids.length - 1 ? subjectExtension(s) : ""
+  }${knowledgeCheck(
+    i,
+  )}<label>내 학습 메모<textarea placeholder="헷갈린 개념이나 풀이를 기록하세요." oninput="state.notes[${i}]=this.value;save()">${esc(
+    state.notes[i] || "",
+  )}</textarea></label><div class="row">${
+    n + 1 < ids.length
+      ? btn("다음 강의 →", "readLesson(" + ids[n + 1] + ")")
+      : btn("과목 문제 풀기", "launchPractice(" + s + ")")
+  }</div></article>`;
 }
 window.addEventListener("hashchange", route);
 route();

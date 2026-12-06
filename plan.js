@@ -439,55 +439,289 @@ const plan = (() => {
   function settingsForm(cfg) {
     return `<form class="plan-settings card card-body mb-3" onsubmit="plan.settings(event)"><h2>학습 일정 설정</h2><div class="row g-3"><label class="col-sm-4">시작일<input class="form-control" required name="start" type="date" value="${esc(cfg.start)}"></label><label class="col-sm-4">개인 목표일 (선택)<input class="form-control" name="target" type="date" value="${esc(cfg.target)}"></label><label class="col-sm-4">하루 공부 시간<select class="form-select" name="minutes">${minuteChoices.map((n) => '<option value="' + n + '" ' + (cfg.minutes === n ? "selected" : "") + ">" + n + "분</option>").join("")}</select></label></div><fieldset class="mt-3"><legend class="fs-6">학습 요일</legend><div class="d-flex flex-wrap gap-3">${orderedDays.map((i) => `<label class="form-check"><input class="form-check-input" name="weekday" type="checkbox" value="${i}" ${cfg.days.includes(i) ? "checked" : ""}> ${dayNames[i]}요일</label>`).join("")}</div></fieldset><label class="form-check"><input class="form-check-input" type="checkbox" name="mockBlock" ${cfg.mockBlock ? "checked" : ""}> 모의고사 날은 평소 공부 시간과 별도로 연속 150분 확보 가능</label><p role="alert" class="text-danger"></p><div class="d-flex gap-2"><button class="btn btn-primary" type="submit">일정 적용</button>${button("취소", "plan.toggle()")}</div></form>`;
   }
-  function view() {
-    const m = model(),
-      first = m.todo[0],
-      phase = m.phases.find((p) => p.tasks.includes(first)),
-      idx = m.phases.indexOf(phase);
-    const focus = m.schedule[0],
-      percent = Math.round((m.done / m.all.length) * 100);
-    const over = m.cfg.target && m.finish > m.cfg.target;
-    const dayTitle =
-      focus?.date === m.today
-        ? "오늘의 학습"
-        : focus
-          ? "다음 학습일 · " + nice(focus.date)
-          : "계획 완료";
-    const action = (t) => "plan.start('" + t.id + "')";
+  // A stack of sampled waveforms. Envelope, phase and depth determine each trace.
+  function wavePlate() {
+    const lines = Array.from({ length: 32 }, (_, i) => {
+      const depth = i / 31;
+      const path = Array.from({ length: 111 }, (_, n) => {
+        const t = n / 110;
+        const envelope = Math.sin(Math.PI * t) ** 1.4;
+        const amplitude =
+          (18 + 31 * Math.exp(-((t - 0.6) ** 2) / 0.034)) * envelope;
+        const x = 24 + 345 * t + 78 * depth;
+        const y =
+          154 +
+          73 * depth -
+          43 * t -
+          amplitude * Math.sin(3 * Math.PI * t - 5 * depth);
+        return (n ? "L" : "M") + x.toFixed(1) + "," + y.toFixed(1);
+      }).join("");
+      return (
+        '<path d="' +
+        path +
+        '" stroke="hsl(' +
+        Math.round(185 + depth * 37) +
+        ",96%," +
+        Math.round(78 - depth * 8) +
+        '%)"/>'
+      );
+    }).join("");
+    return (
+      '<svg class="focus-wave" aria-hidden="true" viewBox="0 52 485 202" preserveAspectRatio="xMidYMid meet"><defs><pattern id="scope-dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#afc8ff" opacity=".32"/></pattern></defs><rect x="5" y="55" width="478" height="195" fill="url(#scope-dots)"/><g fill="none" stroke-width="1.2">' +
+      lines +
+      "</g></svg>"
+    );
+  }
+  function taskType(id) {
+    const types = {
+      primer: "입문 강의",
+      lesson: "개념 학습",
+      recap: "회상 복습",
+      check: "과목 점검",
+      paper: "기출 연습",
+      mock: "실전 모의고사",
+      calc: "실기 계산",
+      case: "실기 서술",
+    };
+    return types[id.split("-")[0]] || "학습 활동";
+  }
+  function taskAction(t) {
+    return "plan.start('" + t.id + "')";
+  }
+  function focusHero(m, first, phase) {
     const remediate =
       (first?.id.startsWith("check-") &&
         Object.values(state.last).includes(false)) ||
       (first?.id.startsWith("mock-") &&
         (state.examHistory || []).some((r) => r.type === "mock"));
-    return `<div class="plan-page"><div class="plan-heading"><h1>나의 학습 계획</h1><div class="d-flex gap-2">${button("4·8주 비교", "plan.showPace()")}${button("일정 설정", "plan.toggle()")}</div></div>${editing ? settingsForm(m.cfg) : ""}${reviewCard()}
-    <div class="plan-layout"><div class="plan-primary"><section class="plan-hero"><small>${first ? "STEP " + String(idx + 1).padStart(2, "0") + " / " + String(m.phases.length).padStart(2, "0") + " · " + esc(phase.title) : "전체 과정 완료"}</small><h2>${first ? esc(first.name) : "준비 목표를 달성했어요"}</h2><p>${first ? esc(first.explain) : "시험 전에는 오답과 필답 풀이를 반복해 기억을 유지하세요."}</p><div class="d-flex align-items-center gap-2 flex-wrap">${first ? button(m.cfg.active === first.id ? "이어서 학습" : "학습 시작", action(first), "btn-primary") : button("복습 노트 열기", "go(5)", "btn-primary")}${remediate ? button("틀린 개념 보충", "go(5)", "btn-light") : ""}</div></section>
-    <section class="plan-today"><div class="plan-section-heading"><h2>${dayTitle}</h2>${focus ? "<small>" + focus.tasks.reduce((v, t) => v + cost(t), 0) + "분 예상</small>" : ""}</div>${focus ? '<ol class="list-group list-group-numbered">' + focus.tasks.map((t) => '<li class="list-group-item d-flex align-items-center gap-2"><span class="flex-grow-1">' + esc(t.name) + "</span><small>" + cost(t) + "분</small>" + button("열기", action(t), "btn-sm btn-outline-secondary") + "</li>").join("") + "</ol>" : ""}
-    ${focus?.tasks.some((t) => t.minutes > m.cfg.minutes) ? '<p class="small">이 활동은 한 번에 마쳐야 하므로 하루 설정 시간보다 긴 학습일로 배정했습니다.</p>' : ""}
-    ${focus && focus.date !== m.today ? '<p class="small">오늘 미리 시작해도 학습 기록에 반영됩니다.</p>' : ""}</section>
-    <section class="plan-roadmap"><h2>전체 커리큘럼</h2>${m.phases
+    return `<section class="plan-hero focus-hero"><div class="focus-copy"><div class="focus-category"><i aria-hidden="true"></i>${
+      phase ? esc(phase.title) : "전체 과정 완료"
+    }</div><h2>${first ? esc(first.name) : "준비 목표를 달성했어요"}</h2><p>${
+      first
+        ? esc(first.explain)
+        : "복습 노트에서 기억이 흐려진 개념과 지난 오답을 다시 풀어 보세요."
+    }</p><div class="focus-actions">${
+      first
+        ? button(
+            m.cfg.active === first.id ? "이어서 학습" : "학습 시작",
+            taskAction(first),
+            "btn-primary"
+          )
+        : button("복습 노트 열기", "go(5)", "btn-primary")
+    }${remediate ? button("틀린 개념 보충", "go(5)", "btn-light") : ""}${
+      first
+        ? '<span class="focus-duration">' +
+          cost(first) +
+          "분 · " +
+          taskType(first.id) +
+          "</span>"
+        : ""
+    }</div></div>${wavePlate()}</section>`;
+  }
+  function agenda(focus, m) {
+    if (!focus)
+      return '<section class="plan-today desk-panel"><h2>오늘의 학습</h2><p>계획한 활동을 모두 마쳤습니다.</p></section>';
+    const total = focus.tasks.reduce((v, t) => v + cost(t), 0);
+    const title =
+      focus.date === m.today
+        ? "오늘의 학습"
+        : "다음 학습일 · " + nice(focus.date);
+    return `<section class="plan-today desk-panel"><div class="desk-panel-head"><h2>${esc(
+      title
+    )}</h2><span>${
+      focus.tasks.length
+    }개 활동 · 약 ${total}분</span></div><ol class="desk-agenda">${focus.tasks
+      .map(
+        (t, i) =>
+          `<li><span class="agenda-index" aria-hidden="true">${String(
+            i + 1
+          ).padStart(2, "0")}</span><div class="agenda-text"><strong>${esc(
+            t.name
+          )}</strong><small>${taskType(t.id)} · ${cost(
+            t
+          )}분</small></div>${button(
+            "열기",
+            taskAction(t),
+            "btn-sm btn-outline-secondary"
+          )}</li>`
+      )
+      .join("")}</ol>${
+      focus.tasks.some((t) => t.minutes > m.cfg.minutes)
+        ? "<p>모의고사 등 일부 활동에는 하루 설정 시간보다 긴 공부 시간이 필요합니다.</p>"
+        : ""
+    }${
+      focus.date !== m.today
+        ? "<p>오늘 미리 시작해도 학습 기록에 반영됩니다.</p>"
+        : ""
+    }</section>`;
+  }
+  function progressPanel(m) {
+    const percent = Math.round((m.done / m.all.length) * 100);
+    const phaseCount = m.phases.filter((p) =>
+      p.tasks.every((t) => t.done)
+    ).length;
+    return `<section class="plan-progress desk-panel"><div class="desk-panel-head"><h2>전체 진도</h2><span>${phaseCount} / ${
+      m.phases.length
+    }단계</span></div><div class="progress-readout" role="progressbar" aria-label="전체 진도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><span class="plan-percent">${percent}<small>%</small></span><div class="progress-tracks" aria-hidden="true">${m.phases
+      .map(
+        (p) =>
+          '<i style="--filled:' +
+          Math.round(
+            (p.tasks.filter((t) => t.done).length / p.tasks.length) * 100
+          ) +
+          '%"></i>'
+      )
+      .join("")}</div></div><p class="progress-tally">전체 ${
+      m.all.length
+    }개 활동 중 <strong>${
+      m.done
+    }개 완료</strong></p><dl class="progress-dates"><dt>예상 완료일</dt><dd>${esc(
+      m.finish
+    )}</dd><dt>개인 목표일</dt><dd>${esc(m.cfg.target || "미설정")}</dd></dl>${
+      m.cfg.target && m.finish > m.cfg.target
+        ? '<p class="alert alert-warning">현재 일정이 목표일을 넘깁니다. 공부 시간이나 학습 요일을 늘려 보세요.</p>'
+        : ""
+    }${
+      m.extraDays
+        ? "<p>하루 가능 시간보다 긴 활동이 있습니다. 일정 설정을 확인하세요.</p>"
+        : ""
+    }</section>`;
+  }
+  function roadmap(m) {
+    return `<section class="plan-roadmap desk-panel"><div class="desk-panel-head"><h2>전체 커리큘럼</h2><span>${
+      m.phases.length
+    }단계</span></div>${m.phases
       .map((p, i) => {
         const n = p.tasks.filter((t) => t.done).length,
           range = m.phaseDates[i];
-        return `<details class="plan-stage"><summary><span class="plan-step">${String(i + 1).padStart(2, "0")}</span><strong>${esc(p.title)}</strong><small>${n === p.tasks.length ? "완료" : n + " / " + p.tasks.length}</small></summary><p>${esc(p.criterion)}</p>${range ? "<small>예상 일정 " + nice(range.first) + " – " + nice(range.last) + "</small>" : ""}<ul class="list-group list-group-flush">${p.tasks.map((t) => '<li class="list-group-item d-flex justify-content-between align-items-center gap-2"><span>' + esc(t.name) + "</span>" + (t.done ? '<span class="text-success">완료</span>' : button("학습", action(t), "btn-sm btn-outline-secondary")) + "</li>").join("")}</ul></details>`;
+        return `<details class="plan-stage desk-stage"><summary><span class="plan-step">${String(
+          i + 1
+        ).padStart(2, "0")}</span><strong>${esc(p.title)}</strong><small>${
+          n === p.tasks.length ? "완료" : n + " / " + p.tasks.length
+        }</small></summary><p>${esc(p.criterion)}</p>${
+          range
+            ? "<small>예상 일정 " +
+              nice(range.first) +
+              " – " +
+              nice(range.last) +
+              "</small>"
+            : ""
+        }<ul class="stage-list">${p.tasks
+          .map(
+            (t) =>
+              "<li><span>" +
+              esc(t.name) +
+              "</span>" +
+              (t.done
+                ? "<small>완료</small>"
+                : button(
+                    "학습",
+                    taskAction(t),
+                    "btn-sm btn-outline-secondary"
+                  )) +
+              "</li>"
+          )
+          .join("")}</ul></details>`;
       })
-      .join("")}</section></div>
-    <aside class="plan-aside"><section class="plan-progress"><h2>전체 진도</h2><strong class="plan-percent">${percent}%</strong><div class="progress" role="progressbar" aria-label="전체 진도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><div class="progress-bar" style="width:${percent}%"></div></div><p>${m.done} / ${m.all.length}개 활동 완료</p><dl><dt>예상 완료일</dt><dd>${esc(m.finish)}</dd><dt>개인 목표일</dt><dd>${esc(m.cfg.target || "미설정")}</dd></dl>${over ? '<div class="alert alert-warning">현재 속도로는 목표일을 넘깁니다. 공부 시간이나 학습 요일을 늘려 보세요.</div>' : ""}${m.mockDays ? "<p>모의고사 " + m.mockDays + "일은 각 150분 연속 응시를 전제로 계산했습니다. " + (m.cfg.mockBlock ? "별도 시간을 확보하도록 설정했습니다." : "일정 설정에서 확보 가능 여부를 확인하세요.") + "</p>" : ""}${m.extraDays ? "<p>일부 활동은 하루 가능 시간을 넘습니다. 일정을 늘려 주세요.</p>" : ""}<small>완료 예상일은 계획 분량 기준입니다. 시험일과 실제 합격은 별개입니다.</small></section>
-    <section class="plan-week" id="plan-pace" tabindex="-1"><h2>4주 · 8주 비교</h2><p>남은 기본 학습 ${hours(m.budget.instruction)}, 회상 복습 ${hours(m.budget.recall)}, 오답·재시도 여유 ${hours(m.budget.retry)}, 모의고사 ${hours(m.budget.mocks)}. 합계 <strong>${hours(Object.values(m.budget).reduce((a, b) => a + b, 0))}</strong> 예상입니다.</p>${m.comparisons.map((c) => `<div class="mb-3"><strong>${c.weeks}주 · ${nice(c.target)}까지</strong><p>${c.fits ? "현재 설정으로 계획 분량을 배정할 수 있습니다." : c.min ? "현재 설정으로는 어렵습니다. 주 " + c.days.length + "일, 하루 " + c.min + "분" + (c.min < 150 && m.budget.mocks ? "과 모의고사 날 연속 150분" : "") + "을 확보하면 배정할 수 있습니다." : "선택한 요일로는 하루 5시간을 잡아도 부족합니다. 학습 요일을 늘리거나 목표일을 늦추세요."}</p>${c.min ? button(c.weeks + "주 설정 보기", "plan.preset(" + c.weeks + ")", "btn-sm btn-outline-secondary") : ""}</div>`).join("")}<small>시작일 또는 오늘 중 늦은 날부터 계산합니다. 강의는 개당 18분, 회상은 개념당 4분, 오답 여유는 활동 시간의 25%를 분 단위로 올림해 배정했습니다. 개인별 소요 시간은 달라집니다.</small></section>
-    <section class="plan-week"><h2>다가오는 공부 일정</h2><p>주 ${m.cfg.days.length}일 · 하루 ${m.cfg.minutes}분</p><ul class="list-group list-group-flush">${m.schedule
+      .join("")}</section>`;
+  }
+  function pacePanel(m) {
+    return `<section class="plan-week desk-panel pace-panel" id="plan-pace" tabindex="-1"><div class="desk-panel-head"><h2>4주 · 8주 비교</h2></div><p>남은 기본 학습 ${hours(
+      m.budget.instruction
+    )}, 회상 복습 ${hours(m.budget.recall)}, 오답·재시도 여유 ${hours(
+      m.budget.retry
+    )}, 모의고사 ${hours(m.budget.mocks)}. 합계 <strong>${hours(
+      Object.values(m.budget).reduce((a, b) => a + b, 0)
+    )}</strong> 예상입니다.</p><div class="pace-options">${m.comparisons
+      .map(
+        (c) =>
+          `<div><strong>${c.weeks}주 과정</strong><small>${nice(
+            c.target
+          )}까지</small><p>${
+            c.fits
+              ? "현재 설정으로 계획한 활동을 마칠 수 있습니다."
+              : c.min
+              ? "주 " +
+                c.days.length +
+                "일, 하루 " +
+                c.min +
+                "분" +
+                (c.min < 150 && m.budget.mocks
+                  ? "과 모의고사 날 연속 150분"
+                  : "") +
+                "이 필요합니다."
+              : "선택한 요일로는 하루 5시간을 확보해도 부족합니다. 공부할 요일을 늘려 주세요."
+          }</p>${
+            c.min
+              ? button(
+                  c.weeks + "주 설정 보기",
+                  "plan.preset(" + c.weeks + ")",
+                  "btn-sm btn-outline-secondary"
+                )
+              : ""
+          }</div>`
+      )
+      .join("")}</div>${
+      m.mockDays
+        ? "<p>모의고사 " +
+          m.mockDays +
+          "일은 각각 연속 150분을 확보해 주세요.</p>"
+        : ""
+    }<details><summary>예상 시간 산정 방법</summary><p>시작일 또는 오늘 중 늦은 날부터 배정합니다. 강의는 개당 18분, 회상은 개념당 4분, 오답 여유는 활동 시간의 25%를 분 단위로 올림해 계산합니다. 개인별 소요 시간은 달라집니다.</p></details></section>`;
+  }
+  function calendarPanel(m) {
+    const start = m.schedule[0]?.date || m.today;
+    const monday = shift(start, -((dateObj(start).getDay() + 6) % 7));
+    return `<section class="desk-panel schedule-panel"><div class="desk-panel-head"><h2>학습 일정</h2><span>${
+      dateObj(start).getMonth() + 1
+    }월</span></div><div class="course-week">${orderedDays
+      .map((d, i) => {
+        const iso = shift(monday, i),
+          date = dateObj(iso),
+          isPlanned = m.schedule.some((day) => day.date === iso);
+        return `<span class="${iso === m.today ? "is-today " : ""}${
+          isPlanned ? "is-planned" : ""
+        }" aria-label="${nice(iso)} ${dayNames[d]}요일${
+          isPlanned ? ", 학습 예정" : ""
+        }"><small>${dayNames[d]}</small><b>${date.getDate()}</b></span>`;
+      })
+      .join("")}</div><p>주 ${m.cfg.days.length}일 · 하루 ${
+      m.cfg.minutes
+    }분</p><details><summary>다가오는 공부 일정</summary><ul class="schedule-list">${m.schedule
       .slice(0, 5)
       .map(
         (d) =>
-          '<li class="list-group-item"><strong>' +
-          nice(d.date) +
-          " (" +
-          dayNames[dateObj(d.date).getDay()] +
-          ')</strong><span class="d-block">' +
-          esc(d.tasks[0].name) +
-          (d.tasks.length > 1 ? " 외 " + (d.tasks.length - 1) + "개" : "") +
-          "</span></li>",
+          `<li><strong>${nice(d.date)} (${
+            dayNames[dateObj(d.date).getDay()]
+          })</strong><span>${esc(d.tasks[0].name)}${
+            d.tasks.length > 1 ? " 외 " + (d.tasks.length - 1) + "개" : ""
+          }</span></li>`
       )
-      .join("")}</ul></section>
-    <section class="plan-readiness"><h2>준비도 기준</h2><p>필기는 과목 점검 80%와 모의고사 2회 연속 목표 달성, 실기는 계산 정답과 서술형 자기점검으로 확인합니다.</p><a href="https://www.cq.or.kr/qh_quagm01_003.do" target="_blank" rel="noopener">공식 시험 기준 ↗</a><details><summary>시험 전 보완할 범위</summary><p>이 계획은 필기 5과목과 필답형의 주요 개념을 다룹니다. 출제기준의 세세항목 중 PDH·SDH 프레임, 건물 인증 등급별 기준, 공사 규모별 감리 배치, 전체 설계도서 작성은 별도 학습이 필요합니다.</p><p>모의고사를 마친 뒤 기준표에서 설명하기 어려운 항목을 표시하고 최신 교재·시행 법령으로 보완하세요.</p><a href="https://www.cq.or.kr/qh_cusgm10_002.do?bbscttNo=75" target="_blank" rel="noopener">2026~2028 KCA 출제기준 열기 ↗</a></details></section></aside></div></div>`;
+      .join("")}</ul></details></section>`;
+  }
+  function view() {
+    const m = model(),
+      first = m.todo[0],
+      phase = m.phases.find((p) => p.tasks.includes(first));
+    return `<div class="plan-page desk-home"><div class="plan-heading desk-title"><div><h1>나의 학습실</h1><p>정보통신기사 · 2027년 대비</p></div><div class="desk-title-actions">${button(
+      "4·8주 비교",
+      "plan.showPace()"
+    )}${button("일정 설정", "plan.toggle()")}</div></div>${
+      editing ? settingsForm(m.cfg) : ""
+    }${reviewCard()}${focusHero(
+      m,
+      first,
+      phase
+    )}<div class="plan-layout desk-columns"><div class="plan-primary desk-main">${agenda(
+      m.schedule[0],
+      m
+    )}${roadmap(m)}${pacePanel(
+      m
+    )}</div><aside class="plan-aside desk-side">${progressPanel(
+      m
+    )}${calendarPanel(
+      m
+    )}<section class="plan-readiness desk-panel"><div class="desk-panel-head"><h2>준비도 기준</h2></div><p>필기는 과목 점검 80%와 모의고사 2회 연속 목표 달성, 실기는 계산 정답과 서술형 자기점검으로 확인합니다.</p><a href="https://www.cq.or.kr/qh_quagm01_003.do" target="_blank" rel="noopener">공식 시험 기준 ↗</a><details><summary>시험 전 보완할 범위</summary><p>PDH·SDH 프레임, 건물 인증 등급별 기준, 공사 규모별 감리 배치와 전체 설계도서 작성은 별도 학습이 필요합니다.</p><a href="https://www.cq.or.kr/qh_cusgm10_002.do?bbscttNo=75" target="_blank" rel="noopener">KCA 출제기준 열기 ↗</a></details></section></aside></div></div>`;
   }
   function returnBar() {
     const active = state.pathPlan?.active;

@@ -168,9 +168,13 @@ const studioCalcs = [
     "광전송",
     "dBm",
     (n) => [
-      `송신 출력은 +2 dBm이다. ${n * 5} km 광케이블의 감쇠가 0.4 dB/km, 접속 손실 합계가 3 dB라면 수신 전력을 구하시오.`,
+      `송신 출력은 +2 dBm이다. ${
+        n * 5
+      } km 광케이블의 감쇠가 0.4 dB/km, 접속 손실 합계가 3 dB라면 수신 전력을 구하시오.`,
       2 - n * 2 - 3,
-      `선로 손실은 ${n * 5} × 0.4 = ${n * 2} dB. 수신 전력은 2 − ${n * 2} − 3 dBm이다.`,
+      `선로 손실은 ${n * 5} × 0.4 = ${n * 2} dB. 수신 전력은 2 − ${
+        n * 2
+      } − 3 dBm이다.`,
     ],
   ],
   [
@@ -178,9 +182,13 @@ const studioCalcs = [
     "광전송",
     "dB",
     (n) => [
-      `수신기 감도는 −28 dBm, 측정 수신 레벨은 −${28 - n * 2} dBm이다. 감도 대비 여유를 구하시오.`,
+      `수신기 감도는 −28 dBm, 측정 수신 레벨은 −${
+        28 - n * 2
+      } dBm이다. 감도 대비 여유를 구하시오.`,
       n * 2,
-      `수신 레벨에서 감도를 뺀다. −${28 - n * 2} − (−28)이다. 감도 이상이면 여유는 양수다.`,
+      `수신 레벨에서 감도를 뺀다. −${
+        28 - n * 2
+      } − (−28)이다. 감도 이상이면 여유는 양수다.`,
     ],
   ],
   [
@@ -188,9 +196,13 @@ const studioCalcs = [
     "IP 설계",
     "개",
     (n) => [
-      `/24 주소 블록을 동일 크기의 ${2 ** n}개 서브넷으로 나눈다. 일반 LAN 서브넷당 배정 가능한 호스트 수는?`,
+      `/24 주소 블록을 동일 크기의 ${
+        2 ** n
+      }개 서브넷으로 나눈다. 일반 LAN 서브넷당 배정 가능한 호스트 수는?`,
       256 / 2 ** n - 2,
-      `프리픽스는 /${24 + n}이다. 2^${8 - n}개 주소에서 네트워크와 브로드캐스트 주소 두 개를 뺀다.`,
+      `프리픽스는 /${24 + n}이다. 2^${
+        8 - n
+      }개 주소에서 네트워크와 브로드캐스트 주소 두 개를 뺀다.`,
     ],
   ],
   [
@@ -198,7 +210,9 @@ const studioCalcs = [
     "전송",
     "ms",
     (n) => [
-      `크기 ${n * 500}바이트인 프레임 전체를 2 Mbps 링크에 싣는 데 몇 ms가 필요한가? 전파 지연은 제외한다.`,
+      `크기 ${
+        n * 500
+      }바이트인 프레임 전체를 2 Mbps 링크에 싣는 데 몇 ms가 필요한가? 전파 지연은 제외한다.`,
       n * 2,
       `${n * 500} × 8비트를 2,000,000 bit/s로 나누고 1,000을 곱해 ms로 바꾼다.`,
     ],
@@ -208,7 +222,9 @@ const studioCalcs = [
     "전송",
     "kbps",
     (n) => [
-      `음성 ${n * 4}개 채널을 각 8 kHz로 표본화하고 8비트로 양자화한다. 제어 비트를 제외한 합산 전송률은?`,
+      `음성 ${
+        n * 4
+      }개 채널을 각 8 kHz로 표본화하고 8비트로 양자화한다. 제어 비트를 제외한 합산 전송률은?`,
       n * 256,
       `채널당 8,000 × 8 = 64,000 bps이므로 64 × ${n * 4} kbps다.`,
     ],
@@ -238,7 +254,9 @@ const studioCalcs = [
     "무선",
     "kbps",
     (n) => [
-      `16-QAM 변조기의 심벌률이 ${n * 3} kbaud다. 오류 정정 오버헤드를 제외한 비트율은?`,
+      `16-QAM 변조기의 심벌률이 ${
+        n * 3
+      } kbaud다. 오류 정정 오버헤드를 제외한 비트율은?`,
       n * 12,
       `16가지 심벌은 각각 4비트를 나타낸다. ${n * 3} × 4 kbps다.`,
     ],
@@ -248,7 +266,9 @@ const studioCalcs = [
     "전송",
     "kbps",
     (n) => [
-      `대역폭 ${n * 50} kHz, 선형 전력비 S/N = 15인 채널이 있다. 이론적 전송 용량을 계산하시오.`,
+      `대역폭 ${
+        n * 50
+      } kHz, 선형 전력비 S/N = 15인 채널이 있다. 이론적 전송 용량을 계산하시오.`,
       n * 200,
       `log₂(1 + 15) = 4. 따라서 ${n * 50} kHz × 4 bit/s/Hz다.`,
     ],
@@ -258,7 +278,9 @@ const studioCalcs = [
     "설비",
     "분",
     (n) => [
-      `${n * 100} Wh를 공급할 수 있는 배터리에 200 W 부하를 접속한다. 변환 효율 80%를 적용한 예상 운전 시간은?`,
+      `${
+        n * 100
+      } Wh를 공급할 수 있는 배터리에 200 W 부하를 접속한다. 변환 효율 80%를 적용한 예상 운전 시간은?`,
       n * 24,
       `사용 가능 에너지는 ${n * 80} Wh다. 전력 200 W로 나누고 60을 곱한다.`,
     ],
@@ -268,7 +290,9 @@ const studioCalcs = [
     "교환",
     "Erl",
     (n) => [
-      `한 시간에 ${n * 60}건의 통화가 발생하며 평균 점유 시간은 120초다. 이 구간의 총 제공 호량을 구하시오.`,
+      `한 시간에 ${
+        n * 60
+      }건의 통화가 발생하며 평균 점유 시간은 120초다. 이 구간의 총 제공 호량을 구하시오.`,
       n * 2,
       `총 점유 시간 ${n * 60} × 120초를 관측시간 3,600초로 나눈다.`,
     ],
@@ -435,31 +459,61 @@ const studioCases = [
     ],
   ],
   [
-    "광선로 인수 측정", "선로 측정",
+    "광선로 인수 측정",
+    "선로 측정",
     "준공된 광 구간의 허용 손실은 3.0 dB다. 기준 설정 후 송신 기준값 −3.0 dBm, 반대쪽 측정값 −6.6 dBm을 얻었다. 결과와 후속 조치를 작성하시오.",
     [
-      ["측정 조건", "회선 ID, 시험 파장과 방향, 계측기 및 기준 설정값을 기록한다."],
-      ["판정", "삽입 손실은 −3.0 − (−6.6) = 3.6 dB로 허용값을 0.6 dB 초과하므로 부적합이다."],
-      ["후속 조치", "커넥터와 접속부의 상태를 점검하고 필요하면 OTDR로 손실 위치를 찾는다. 보완 후 같은 조건으로 재측정해 결과를 인계한다."]
-    ]
+      [
+        "측정 조건",
+        "회선 ID, 시험 파장과 방향, 계측기 및 기준 설정값을 기록한다.",
+      ],
+      [
+        "판정",
+        "삽입 손실은 −3.0 − (−6.6) = 3.6 dB로 허용값을 0.6 dB 초과하므로 부적합이다.",
+      ],
+      [
+        "후속 조치",
+        "커넥터와 접속부의 상태를 점검하고 필요하면 OTDR로 손실 위치를 찾는다. 보완 후 같은 조건으로 재측정해 결과를 인계한다.",
+      ],
+    ],
   ],
   [
-    "접지저항 측정 기록 판독", "선로 측정",
+    "접지저항 측정 기록 판독",
+    "선로 측정",
     "설계도서에서 이 설비의 접지저항을 10 Ω 이하로 요구한다. 같은 날 세 번 측정한 값은 8.1 Ω, 16.2 Ω, 8.3 Ω이다. 적합 판정 전에 확인할 사항을 쓰시오.",
     [
-      ["기준 확인", "대상 설비와 설계 기준, 측정 방법 및 계측기 상태를 확인한다."],
-      ["이상값 처리", "평균으로 합격 처리하지 않는다. 보조전극 배치, 접속 상태, 주변 간섭 등 측정 조건을 확인하고 재측정한다."],
-      ["결과 보고", "원측정값과 재측정 조건·결과를 모두 기록하고 유효한 측정 결과를 해당 설계 기준과 비교한다."]
-    ]
+      [
+        "기준 확인",
+        "대상 설비와 설계 기준, 측정 방법 및 계측기 상태를 확인한다.",
+      ],
+      [
+        "이상값 처리",
+        "평균으로 합격 처리하지 않는다. 보조전극 배치, 접속 상태, 주변 간섭 등 측정 조건을 확인하고 재측정한다.",
+      ],
+      [
+        "결과 보고",
+        "원측정값과 재측정 조건·결과를 모두 기록하고 유효한 측정 결과를 해당 설계 기준과 비교한다.",
+      ],
+    ],
   ],
   [
-    "유지보수 결과보고서", "설계·유지보수",
+    "유지보수 결과보고서",
+    "설계·유지보수",
     "3층 스위치 상향 회선 장애 신고는 14:10, 예비 회선 전환은 14:16, 손상 케이블 교체 후 정상 경로 복귀는 14:40이었다. 로그에서 서비스 중단은 14:10~14:16으로 확인됐다. 결과보고서의 핵심 항목을 작성하시오.",
     [
-      ["영향과 시간", "대상 장비·회선과 3층 영향 서비스를 특정하고 서비스 중단 6분, 정상 경로 복귀 시각 14:40을 구분해 기록한다."],
-      ["원인과 조치", "손상 케이블의 식별자와 점검 근거, 예비 경로 전환 및 교체·원복 시각을 기록한다."],
-      ["검증과 예방", "원복 후 링크 상태와 오류 카운터, 단말 통신을 확인하고 증적을 첨부한다. 배선 보호 및 정기 점검 계획을 남긴다."]
-    ]
+      [
+        "영향과 시간",
+        "대상 장비·회선과 3층 영향 서비스를 특정하고 서비스 중단 6분, 정상 경로 복귀 시각 14:40을 구분해 기록한다.",
+      ],
+      [
+        "원인과 조치",
+        "손상 케이블의 식별자와 점검 근거, 예비 경로 전환 및 교체·원복 시각을 기록한다.",
+      ],
+      [
+        "검증과 예방",
+        "원복 후 링크 상태와 오류 카운터, 단말 통신을 확인하고 증적을 첨부한다. 배선 보호 및 정기 점검 계획을 남긴다.",
+      ],
+    ],
   ],
 ];
 
@@ -546,7 +600,15 @@ function studioLab() {
   const s = studioStore(),
     calc = s.labKind === "calc";
   const items = calc ? studioCalcs : studioCases;
-  const header = "<h1>실기 연습실</h1>";
+  const header = activityHeader(
+    4,
+    "실기 워크숍",
+    "계산은 직접 풀고, 서술 답안은 평가 기준과 대조해 보세요.",
+    [
+      [studioCalcs.length, "계산 유형"],
+      [studioCases.length, "서술 사례"],
+    ],
+  );
   if (!Number.isInteger(s.activeLab) || !items[s.activeLab]) {
     const actions = [
       ["calc", "계산 연습"],
@@ -560,7 +622,13 @@ function studioLab() {
         ),
       )
       .join("");
-    return `<div class="studio-shell">${header}<p>${calc ? "주어진 조건에서 식을 세우고 단위까지 계산해 보세요. 각 유형에는 수치가 다른 다섯 세트가 있습니다." : "현장 조건을 읽고 답안을 작성한 뒤 세 가지 평가 기준으로 내 답안을 검토하세요."}</p><div class="studio-actions row">${actions}</div><section class="studio-list">${items
+    return `<div class="studio-shell">${header}<div class="studio-actions row">${actions}</div><div class="drill-heading"><h2>${
+      calc ? "계산 유형" : "현장 사례"
+    }</h2><p>${
+      calc
+        ? "유형별 5세트 · 수치 입력 후 자동 채점"
+        : "답안 작성 후 세 가지 기준으로 자기점검"
+    }</p></div><section class="studio-list">${items
       .map(([name, area], i) => {
         const attempts = Object.entries(s.records).filter(
           ([id, r]) => id.startsWith(s.labKind + "-" + i + "-") && r.submitted,
@@ -575,7 +643,10 @@ function studioLab() {
             : attempts.length
               ? "답안 작성 완료"
               : "미작성";
-        return `<article class="studio-item"><div><small>${area}</small><h3>${name}</h3><span>${status}</span></div>${studioButton(attempts.length ? "다시 열기" : "풀기", `studioEnter('${s.labKind}',${i})`)}</article>`;
+        return `<article class="studio-item"><div><small>${area}</small><h3>${name}</h3><span>${status}</span></div>${studioButton(
+          attempts.length ? "다시 열기" : "풀기",
+          `studioEnter('${s.labKind}',${i})`,
+        )}</article>`;
       })
       .join("")}</section></div>`;
   }
@@ -587,19 +658,72 @@ function studioLab() {
     ? item[3](variant)
     : [item[2], null, null];
   const read = r.submitted && !r.editing;
-  const form = `<form class="studio-form" onsubmit="studioSend(event)"><label>${calc ? "풀이 과정 (선택)" : "내 답안"}<textarea name="text" maxlength="4000" rows="5" ${calc ? "" : "required"} oninput="studioDraft('text',this.value)" placeholder="${calc ? "사용한 공식과 단위 변환을 적어보세요." : "확인할 항목, 조치 방법, 검증 순서를 적어보세요."}">${esc(r.text || "")}</textarea></label>${calc ? `<label>계산 결과 (${item[2]})<input name="number" type="number" inputmode="decimal" step="any" required value="${esc(r.number ?? "")}" oninput="studioDraft('number',this.value)"></label>` : ""}<button class="primary">${calc ? "결과 확인" : "모범답안과 비교"}</button></form>`;
+  const form = `<form class="studio-form" onsubmit="studioSend(event)"><label>${
+    calc ? "풀이 과정 (선택)" : "내 답안"
+  }<textarea name="text" maxlength="4000" rows="5" ${
+    calc ? "" : "required"
+  } oninput="studioDraft('text',this.value)" placeholder="${
+    calc
+      ? "사용한 공식과 단위 변환을 적어보세요."
+      : "확인할 항목, 조치 방법, 검증 순서를 적어보세요."
+  }">${esc(r.text || "")}</textarea></label>${
+    calc
+      ? `<label>계산 결과 (${
+          item[2]
+        })<input name="number" type="number" inputmode="decimal" step="any" required value="${esc(
+          r.number ?? "",
+        )}" oninput="studioDraft('number',this.value)"></label>`
+      : ""
+  }<button class="primary">${
+    calc ? "결과 확인" : "모범답안과 비교"
+  }</button></form>`;
   const checks = calc
     ? ""
     : item[3]
         .map(
           ([label, model], n) =>
-            `<div class="studio-rubric"><label><input type="checkbox" onchange="studioCheck(${n},this.checked)" ${r.checks?.[n] ? "checked" : ""}> ${label}</label><p>${model}</p></div>`,
+            `<div class="studio-rubric"><label><input type="checkbox" onchange="studioCheck(${n},this.checked)" ${
+              r.checks?.[n] ? "checked" : ""
+            }> ${label}</label><p>${model}</p></div>`,
         )
         .join("");
   const feedback = calc
-    ? `<div class="studio-feedback feedback" role="status"><h3>${r.correct ? "정답입니다" : "계산 과정을 확인하세요"}</h3><p>내 답 ${esc(r.number)} ${item[2]} · 정답 ${Number(answer.toFixed(4))} ${item[2]}</p><p>${solution}</p>${r.text ? `<p>내 풀이 · ${esc(r.text)}</p>` : ""}</div>`
-    : `<section class="studio-feedback"><h3>내 답안</h3><p style="white-space:pre-wrap">${esc(r.text || "")}</p><h3>모범답안과 자기점검</h3><p>내 답안에 담긴 기준에 표시하세요.</p>${checks}<strong id="studio-rubric-summary">충족한 기준 ${r.checks?.filter(Boolean).length || 0} / 3</strong></section>`;
-  return `<div class="studio-shell">${studioButton("실기 목록으로", "studioNavigate({activeLab:null})")}<section class="studio-paper"><small>${item[1]} · ${calc ? "계산형" : "서술형"}</small><h2>${item[0]}</h2>${calc ? `<label>연습 세트 <select onchange="studioEnter('calc',${i},Number(this.value))">${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${n === variant ? "selected" : ""}>${n} / 5</option>`).join("")}</select></label>` : ""}<p>${question}</p>${read ? feedback + studioButton(calc ? "다시 풀기" : "답안 수정", "studioRetry()") : form}</section></div>`;
+    ? `<div class="studio-feedback feedback" role="status"><h3>${
+        r.correct ? "정답입니다" : "계산 과정을 확인하세요"
+      }</h3><p>내 답 ${esc(r.number)} ${item[2]} · 정답 ${Number(
+        answer.toFixed(4),
+      )} ${item[2]}</p><p>${solution}</p>${
+        r.text ? `<p>내 풀이 · ${esc(r.text)}</p>` : ""
+      }</div>`
+    : `<section class="studio-feedback"><h3>내 답안</h3><p style="white-space:pre-wrap">${esc(
+        r.text || "",
+      )}</p><h3>모범답안과 자기점검</h3><p>내 답안에 담긴 기준에 표시하세요.</p>${checks}<strong id="studio-rubric-summary">충족한 기준 ${
+        r.checks?.filter(Boolean).length || 0
+      } / 3</strong></section>`;
+  return `<div class="studio-shell">${studioButton(
+    "실기 목록으로",
+    "studioNavigate({activeLab:null})",
+  )}<section class="studio-paper"><small>${item[1]} · ${
+    calc ? "계산형" : "서술형"
+  }</small><h2>${item[0]}</h2>${
+    calc
+      ? `<label>연습 세트 <select onchange="studioEnter('calc',${i},Number(this.value))">${[
+          1, 2, 3, 4, 5,
+        ]
+          .map(
+            (n) =>
+              `<option value="${n}" ${
+                n === variant ? "selected" : ""
+              }>${n} / 5</option>`,
+          )
+          .join("")}</select></label>`
+      : ""
+  }<p>${question}</p>${
+    read
+      ? feedback +
+        studioButton(calc ? "다시 풀기" : "답안 수정", "studioRetry()")
+      : form
+  }</section></div>`;
 }
 
 function studioPickPaper(round, position) {
@@ -627,7 +751,15 @@ function studioLog(event) {
 function studioArchive() {
   const s = studioStore();
   if (!Number.isInteger(s.activeRound) || !studioRounds[s.activeRound]) {
-    return `<div class="studio-shell"><h1>기출 학습실</h1><p>2022~2023년 복원 회차에서 고른 개념을 자체 문제로 연습합니다. 각 회차에서 원문도 열어볼 수 있습니다.</p><details><summary>2027년 준비에 이 자료를 쓰는 방법</summary><p>먼저 이론과 과목 점검으로 현재 범위를 공부하고, 아래 과거 회차로 계산 과정과 문제 읽기를 연습하세요. 과거 법규 문항은 응시 시점의 현행 규정을 다시 확인하세요.</p><p>적용 출제기준은 2026년 1월 1일부터 2028년 12월 31일까지입니다. 필기는 5과목 100문항, 실기는 정보통신 실무 필답형이며 시험 시간은 각각 150분입니다. 학습 계획의 모의고사와 실기 사례는 자체 제작했습니다.</p><a href="https://www.cq.or.kr/qh_cusgm10_002.do?bbscttNo=75" target="_blank" rel="noopener">KCA 출제기준 공지와 원문 열기 ↗</a></details><section class="studio-list">${studioRounds
+    return `<div class="studio-shell">${activityHeader(
+      3,
+      "기출 자료실",
+      "2022~2023년 복원 회차의 개념을 재구성 문제로 익히고 회차 원문을 확인하세요.",
+      [
+        [studioRounds.length, "수록 회차"],
+        [studioPapers.length, "재구성 문항"],
+      ],
+    )}<details><summary>2027년 준비에 이 자료를 쓰는 방법</summary><p>먼저 이론과 과목 점검으로 현재 범위를 공부하고, 아래 과거 회차로 계산 과정과 문제 읽기를 연습하세요. 과거 법규 문항은 응시 시점의 현행 규정을 다시 확인하세요.</p><p>적용 출제기준은 2026년 1월 1일부터 2028년 12월 31일까지입니다. 필기는 5과목 100문항, 실기는 정보통신 실무 필답형이며 시험 시간은 각각 150분입니다. 학습 계획의 모의고사와 실기 사례는 자체 제작했습니다.</p><a href="https://www.cq.or.kr/qh_cusgm10_002.do?bbscttNo=75" target="_blank" rel="noopener">KCA 출제기준 공지와 원문 열기 ↗</a></details><section class="studio-list">${studioRounds
       .map(([date, url], n) => {
         const ids = studioPapers
           .map((p, i) => (p[0] === n ? i : -1))
@@ -637,18 +769,29 @@ function studioArchive() {
         const correct = ids.filter(
           (i) => s.paperAnswers[i] === studioPapers[i][5],
         ).length;
-        return `<article class="studio-item"><div><small>정보통신기사 필기</small><h3>${date} 시행</h3><p>재구성 ${ids.length}문항 · 풀이 ${solved} · 정답 ${correct}</p></div><div class="studio-actions row">${studioButton(solved === ids.length ? "답안 복습" : solved ? "이어서 풀기" : "시작하기", `studioPickPaper(${n},${Math.max(remaining, 0)})`)}<a href="${url}" target="_blank" rel="noopener">회차 원문 ↗</a></div></article>`;
+        return `<article class="studio-item"><div><small>정보통신기사 필기</small><h3>${date} 시행</h3><p>재구성 ${
+          ids.length
+        }문항 · 풀이 ${solved} · 정답 ${correct}</p></div><div class="studio-actions row">${studioButton(
+          solved === ids.length
+            ? "답안 복습"
+            : solved
+              ? "이어서 풀기"
+              : "시작하기",
+          `studioPickPaper(${n},${Math.max(remaining, 0)})`,
+        )}<a href="${url}" target="_blank" rel="noopener">회차 원문 ↗</a></div></article>`;
       })
-      .join(
-        "",
-      )}</section><details><summary>외부 CBT 점수 기록${state.logs?.length ? " · " + state.logs.length + "건" : ""}</summary><form class="studio-form" onsubmit="studioLog(event)"><label>회차<input name="round" required maxlength="50" placeholder="예: 2023년 2회"></label><label>총점 (100점 만점)<input type="number" name="points" min="0" max="100" step="0.1" required></label><label>복습 메모<textarea name="memo" maxlength="1500"></textarea></label><button>기록 저장</button></form>${(
+      .join("")}</section><details><summary>외부 CBT 점수 기록${
+      state.logs?.length ? " · " + state.logs.length + "건" : ""
+    }</summary><form class="studio-form" onsubmit="studioLog(event)"><label>회차<input name="round" required maxlength="50" placeholder="예: 2023년 2회"></label><label>총점 (100점 만점)<input type="number" name="points" min="0" max="100" step="0.1" required></label><label>복습 메모<textarea name="memo" maxlength="1500"></textarea></label><button>기록 저장</button></form>${(
       state.logs || []
     )
       .slice()
       .reverse()
       .map(
         (l) =>
-          `<article><b>${esc(l.round)} · ${esc(l.points)}점</b><p>${esc(l.memo)}</p></article>`,
+          `<article><b>${esc(l.round)} · ${esc(l.points)}점</b><p>${esc(
+            l.memo,
+          )}</p></article>`,
       )
       .join("")}</details></div>`;
   }
@@ -662,5 +805,32 @@ function studioArchive() {
   const choice = s.paperAnswers[id],
     done = choice != null;
   const [date, url] = studioRounds[round];
-  return `<div class="studio-shell">${studioButton("회차 목록으로", "studioNavigate({activeRound:null})")}<section class="studio-paper"><small>${date} · 원문 ${num}번 재구성 · ${topic}</small><h2>${question}</h2><div class="studio-options answers">${opts.map((o, n) => `<button ${done ? "disabled" : ""} onclick="studioPaperAnswer(${id},${n})">${n + 1}. ${o}</button>`).join("")}</div>${done ? `<div class="studio-feedback feedback" role="status"><b>${choice === correct ? "정답입니다" : "다시 기억하세요"}</b><p>내 답 · ${opts[choice]}<br>정답 · ${opts[correct]}</p><p>${why}</p>${studioButton("다시 풀기", `delete studioStore().paperAnswers[${id}];save();render()`)}</div>` : ""}</section><div class="studio-actions row">${pos ? studioButton("이전 문항", `studioPickPaper(${round},${pos - 1})`) : ""}<strong>${pos + 1} / ${ids.length}</strong>${pos + 1 < ids.length ? studioButton("다음 문항", `studioPickPaper(${round},${pos + 1})`) : studioButton("회차별 기록", "studioNavigate({activeRound:null})")} <a href="${url}" target="_blank" rel="noopener">복원 원문 ↗</a></div></div>`;
+  return `<div class="studio-shell">${studioButton(
+    "회차 목록으로",
+    "studioNavigate({activeRound:null})",
+  )}<section class="studio-paper"><small>${date} · 원문 ${num}번 재구성 · ${topic}</small><h2>${question}</h2><div class="studio-options answers">${opts
+    .map(
+      (o, n) =>
+        `<button ${
+          done ? "disabled" : ""
+        } onclick="studioPaperAnswer(${id},${n})">${n + 1}. ${o}</button>`,
+    )
+    .join("")}</div>${
+    done
+      ? `<div class="studio-feedback feedback" role="status"><b>${
+          choice === correct ? "정답입니다" : "다시 기억하세요"
+        }</b><p>내 답 · ${opts[choice]}<br>정답 · ${
+          opts[correct]
+        }</p><p>${why}</p>${studioButton(
+          "다시 풀기",
+          `delete studioStore().paperAnswers[${id}];save();render()`,
+        )}</div>`
+      : ""
+  }</section><div class="studio-actions row">${
+    pos ? studioButton("이전 문항", `studioPickPaper(${round},${pos - 1})`) : ""
+  }<strong>${pos + 1} / ${ids.length}</strong>${
+    pos + 1 < ids.length
+      ? studioButton("다음 문항", `studioPickPaper(${round},${pos + 1})`)
+      : studioButton("회차별 기록", "studioNavigate({activeRound:null})")
+  } <a href="${url}" target="_blank" rel="noopener">복원 원문 ↗</a></div></div>`;
 }

@@ -98,13 +98,13 @@ const examEngine = (() => {
     // Prioritize items absent from the last completed mock in both question pools.
     function draw(ids) {
       const shuffled = mix(ids);
-      return [...shuffled.filter(id => !previous.has(id)), ...shuffled.filter(id => previous.has(id))].slice(0, mockCount / 2);
+      return [
+        ...shuffled.filter((id) => !previous.has(id)),
+        ...shuffled.filter((id) => previous.has(id)),
+      ].slice(0, mockCount / 2);
     }
     const groups = subjects.map((_, subject) =>
-      mix([
-        ...draw(pool(subject)),
-        ...draw(independentPool(subject)),
-      ]),
+      mix([...draw(pool(subject)), ...draw(independentPool(subject))]),
     );
     if (groups.some((group) => group.length < mockCount))
       return alert("모의고사 문제를 준비 중입니다.");
@@ -334,10 +334,22 @@ const examEngine = (() => {
 
   function lobbyView() {
     return (
-      '<h1>필기 문제 풀이</h1><div class="exam-intro"><section><h2>실전 모의고사</h2><p>5과목에서 20문제씩 출제합니다. 150분 안에 풀고 제출하면 과목별 점수와 합격 기준을 확인할 수 있습니다.</p>' +
+      activityHeader(
+        2,
+        "필기 문제실",
+        "실전처럼 시간을 재거나 과목별 문제에 집중하세요.",
+      ) +
+      '<div class="exam-intro"><section class="mock-brief"><div class="exam-mode-icon">' +
+      icon(2) +
+      '</div><h2>실전 모의고사</h2><p>필기 전 범위를 풀고 과목별 점수와 합격 기준을 확인하세요.</p><dl class="mock-facts"><div><dt>과목</dt><dd>' +
+      subjects.length +
+      "</dd></div><div><dt>문항</dt><dd>" +
+      subjects.length * mockCount +
+      "</dd></div><div><dt>제한 시간</dt><dd>" +
+      mockMinutes +
+      "<small>분</small></dd></div></dl>" +
       act("100문제 모의고사 시작", "mock()", "primary") +
-      "</section><section><h2>집중 연습</h2><p>한 번에 최대 10문제씩 풀고 문항별 해설을 확인하세요.</p>" +
-      '<div class="row">' +
+      '</section><section class="practice-picker"><h2>집중 연습</h2><p>한 번에 최대 10문제씩 풀고 바로 해설을 확인하세요.</p><div class="practice-topics">' +
       act("전 과목 연습", "practice(-1)") +
       subjects
         .map((label, i) => act(esc(label), "practice(" + i + ")"))
@@ -554,13 +566,15 @@ const examEngine = (() => {
       "</select></label>";
     if (!f)
       return (
-        "<section><h2>계산 트레이닝</h2><p>단위를 확인하고 직접 수치를 입력하세요. 유형마다 다른 조건으로 반복할 수 있습니다.</p>" +
+        '<section class="calc-training"><h2>계산 트레이닝' +
+        "</h2><p>단위를 확인하고 직접 수치를 입력하세요. 유형마다 다른 조건으로 반복할 수 있습니다.</p>" +
         picker +
         "</section>"
       );
     const [prompt, expected, solution] = f.make(c.seed);
     return (
-      "<section><h2>계산 트레이닝</h2>" +
+      '<section class="calc-training"><h2>계산 트레이닝' +
+      "</h2>" +
       picker +
       "<h3>" +
       esc(prompt) +
@@ -610,7 +624,11 @@ const examEngine = (() => {
           remaining(s) +
           "</time></strong>"
         : "") +
-      "</div>" +
+      '</div><progress class="answer-progress" aria-label="응답한 문항" max="' +
+      s.ids.length +
+      '" value="' +
+      count +
+      '"></progress>' +
       '<section class="exam-question"><h2 tabindex="-1" id="exam-question">' +
       esc(l[3]) +
       '</h2><div class="answers exam-choices">' +
