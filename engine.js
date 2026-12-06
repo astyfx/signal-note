@@ -43,12 +43,14 @@ const examEngine = (() => {
     );
   }
 
-  function newSession(type, ids, label) {
+  async function newSession(type, ids, label) {
     if (state.examSession) {
       if (
-        !confirm(
-          "진행 중인 풀이가 있습니다. 기존 풀이를 종료하고 새로 시작할까요?",
-        )
+        !(await BoardUI.confirmAction(
+          "새 풀이를 시작할까요?",
+          "진행 중인 풀이가 종료됩니다.",
+          "새로 시작",
+        ))
       ) {
         go(2);
         return;
@@ -180,7 +182,7 @@ const examEngine = (() => {
     save();
   }
 
-  function submit() {
+  async function submit() {
     const s = state.examSession;
     if (!s) return;
     if (expired(s)) {
@@ -189,14 +191,15 @@ const examEngine = (() => {
       return;
     }
     const empty = s.answers.filter((v) => !answered(v)).length;
-    if (
-      !confirm(
-        (empty ? "미응답 " + empty + "문제는 오답으로 처리됩니다. " : "") +
-          "답안을 제출할까요?",
-      )
-    )
-      return;
-    finish("submitted");
+    const confirmed = await BoardUI.confirmAction(
+      "답안을 제출할까요?",
+      empty
+        ? "미응답 " + empty + "문제는 오답으로 처리됩니다."
+        : "제출하면 과목별 점수와 해설을 확인할 수 있습니다.",
+      "제출",
+    );
+    if (!confirmed || state.examSession !== s) return;
+    finish(expired(s) ? "timeout" : "submitted");
     render();
   }
 
@@ -339,9 +342,7 @@ const examEngine = (() => {
         "필기 문제실",
         "실전처럼 시간을 재거나 과목별 문제에 집중하세요.",
       ) +
-      '<div class="exam-intro"><section class="mock-brief"><div class="exam-mode-icon">' +
-      icon(2) +
-      '</div><h2>실전 모의고사</h2><p>필기 전 범위를 풀고 과목별 점수와 합격 기준을 확인하세요.</p><dl class="mock-facts"><div><dt>과목</dt><dd>' +
+      '<div class="exam-intro"><section class="mock-brief"><h2>실전 모의고사</h2><p>필기 전 범위를 풀고 과목별 점수와 합격 기준을 확인하세요.</p><dl class="mock-facts"><div><dt>과목</dt><dd>' +
       subjects.length +
       "</dd></div><div><dt>문항</dt><dd>" +
       subjects.length * mockCount +

@@ -622,33 +622,35 @@ function studioLab() {
         ),
       )
       .join("");
-    return `<div class="studio-shell">${header}<div class="studio-actions row">${actions}</div><div class="drill-heading"><h2>${
-      calc ? "계산 유형" : "현장 사례"
-    }</h2><p>${
-      calc
-        ? "유형별 5세트 · 수치 입력 후 자동 채점"
-        : "답안 작성 후 세 가지 기준으로 자기점검"
-    }</p></div><section class="studio-list">${items
-      .map(([name, area], i) => {
+    const title = calc ? "계산 유형" : "현장 사례";
+    studyView = {
+      kind: "directory",
+      title,
+      columns: ["유형명", "분야", "학습 상태", "연습"],
+      rows: items.map(([name, area], i) => {
         const attempts = Object.entries(s.records).filter(
           ([id, r]) => id.startsWith(s.labKind + "-" + i + "-") && r.submitted,
         );
         const complete = attempts.filter(([, r]) =>
           calc ? r.correct : r.checks?.filter(Boolean).length === 3,
         ).length;
-        const status = calc
-          ? `정답 ${complete} / 5세트`
-          : complete
-            ? "자기점검 완료"
-            : attempts.length
-              ? "답안 작성 완료"
-              : "미작성";
-        return `<article class="studio-item"><div><small>${area}</small><h3>${name}</h3><span>${status}</span></div>${studioButton(
-          attempts.length ? "다시 열기" : "풀기",
-          `studioEnter('${s.labKind}',${i})`,
-        )}</article>`;
-      })
-      .join("")}</section></div>`;
+        return {
+          id: i,
+          title: name,
+          category: area,
+          status: calc
+            ? "정답 " + complete + " / 5세트"
+            : complete
+              ? "자기점검 완료"
+              : attempts.length
+                ? "답안 작성 완료"
+                : "미작성",
+          label: attempts.length ? "다시 열기" : "풀기",
+          open: () => studioEnter(s.labKind, i),
+        };
+      }),
+    };
+    return `<div class="studio-shell">${header}<div class="studio-actions row">${actions}</div><div class="drill-heading"><h2>${title}</h2><p>${calc ? "유형별 5세트 · 수치 입력 후 자동 채점" : "답안 작성 후 세 가지 기준으로 자기점검"}</p></div><div data-board-view="directory"></div></div>`;
   }
   const i = s.activeLab,
     variant = s.variant || 1,
@@ -751,6 +753,33 @@ function studioLog(event) {
 function studioArchive() {
   const s = studioStore();
   if (!Number.isInteger(s.activeRound) || !studioRounds[s.activeRound]) {
+    studyView = {
+      kind: "directory",
+      title: "복원 회차",
+      columns: ["시행일", "재구성 문항", "학습 기록", "회차"],
+      rows: studioRounds.map(([date, url], n) => {
+        const ids = studioPapers.flatMap((p, i) => (p[0] === n ? [i] : []));
+        const next = ids.findIndex((i) => s.paperAnswers[i] == null);
+        const solved = ids.filter((i) => s.paperAnswers[i] != null).length;
+        const correct = ids.filter(
+          (i) => s.paperAnswers[i] === studioPapers[i][5],
+        ).length;
+        return {
+          id: n,
+          title: date,
+          category: ids.length + "문항",
+          status: "풀이 " + solved + " · 정답 " + correct,
+          label:
+            solved === ids.length
+              ? "답안 복습"
+              : solved
+                ? "이어서 풀기"
+                : "시작하기",
+          url,
+          open: () => studioPickPaper(n, Math.max(next, 0)),
+        };
+      }),
+    };
     return `<div class="studio-shell">${activityHeader(
       3,
       "기출 자료실",
@@ -759,28 +788,7 @@ function studioArchive() {
         [studioRounds.length, "수록 회차"],
         [studioPapers.length, "재구성 문항"],
       ],
-    )}<details><summary>2027년 준비에 이 자료를 쓰는 방법</summary><p>먼저 이론과 과목 점검으로 현재 범위를 공부하고, 아래 과거 회차로 계산 과정과 문제 읽기를 연습하세요. 과거 법규 문항은 응시 시점의 현행 규정을 다시 확인하세요.</p><p>적용 출제기준은 2026년 1월 1일부터 2028년 12월 31일까지입니다. 필기는 5과목 100문항, 실기는 정보통신 실무 필답형이며 시험 시간은 각각 150분입니다. 학습 계획의 모의고사와 실기 사례는 자체 제작했습니다.</p><a href="https://www.cq.or.kr/qh_cusgm10_002.do?bbscttNo=75" target="_blank" rel="noopener">KCA 출제기준 공지와 원문 열기 ↗</a></details><section class="studio-list">${studioRounds
-      .map(([date, url], n) => {
-        const ids = studioPapers
-          .map((p, i) => (p[0] === n ? i : -1))
-          .filter((i) => i >= 0);
-        const remaining = ids.findIndex((i) => s.paperAnswers[i] == null);
-        const solved = ids.filter((i) => s.paperAnswers[i] != null).length;
-        const correct = ids.filter(
-          (i) => s.paperAnswers[i] === studioPapers[i][5],
-        ).length;
-        return `<article class="studio-item"><div><small>정보통신기사 필기</small><h3>${date} 시행</h3><p>재구성 ${
-          ids.length
-        }문항 · 풀이 ${solved} · 정답 ${correct}</p></div><div class="studio-actions row">${studioButton(
-          solved === ids.length
-            ? "답안 복습"
-            : solved
-              ? "이어서 풀기"
-              : "시작하기",
-          `studioPickPaper(${n},${Math.max(remaining, 0)})`,
-        )}<a href="${url}" target="_blank" rel="noopener">회차 원문 ↗</a></div></article>`;
-      })
-      .join("")}</section><details><summary>외부 CBT 점수 기록${
+    )}<details><summary>2027년 준비에 이 자료를 쓰는 방법</summary><p>먼저 이론과 과목 점검으로 현재 범위를 공부하고, 아래 과거 회차로 계산 과정과 문제 읽기를 연습하세요. 과거 법규 문항은 응시 시점의 현행 규정을 다시 확인하세요.</p><p>적용 출제기준은 2026년 1월 1일부터 2028년 12월 31일까지입니다. 필기는 5과목 100문항, 실기는 정보통신 실무 필답형이며 시험 시간은 각각 150분입니다. 학습 계획의 모의고사와 실기 사례는 자체 제작했습니다.</p><a href="https://www.cq.or.kr/qh_cusgm10_002.do?bbscttNo=75" target="_blank" rel="noopener">KCA 출제기준 공지와 원문 열기 ↗</a></details><div data-board-view="directory"></div><details><summary>외부 CBT 점수 기록${
       state.logs?.length ? " · " + state.logs.length + "건" : ""
     }</summary><form class="studio-form" onsubmit="studioLog(event)"><label>회차<input name="round" required maxlength="50" placeholder="예: 2023년 2회"></label><label>총점 (100점 만점)<input type="number" name="points" min="0" max="100" step="0.1" required></label><label>복습 메모<textarea name="memo" maxlength="1500"></textarea></label><button>기록 저장</button></form>${(
       state.logs || []
@@ -813,7 +821,7 @@ function studioArchive() {
       (o, n) =>
         `<button ${
           done ? "disabled" : ""
-        } onclick="studioPaperAnswer(${id},${n})">${n + 1}. ${o}</button>`,
+        } aria-pressed="${choice === n}" onclick="studioPaperAnswer(${id},${n})">${n + 1}. ${o}</button>`,
     )
     .join("")}</div>${
     done

@@ -1,5 +1,5 @@
-const app = document.querySelector("main"),
-  nav = document.querySelector("nav");
+const app = document.getElementById("app");
+let studyView = null;
 const key = "signal-note-2027/v1";
 let state = {
   done: [],
@@ -52,21 +52,6 @@ const tabs = [
   "복습 노트",
 ];
 const routes = ["home", "lessons", "exam", "archive", "practice", "review"];
-const iconPaths = [
-  "M3 10l9-7 9 7v10h-7v-7h-4v7H3z",
-  "M3 4h6l3 2 3-2h6v15h-6l-3 2-3-2H3z M12 6v15",
-  "M5 3h14v18H5z M8 8h8 M8 12h5 M8 16h6",
-  "M3 8h18v12H3z M2 4h20v4H2z M10 12h4",
-  "M2 14h5l3-10 4 16 3-10 2 4h3",
-  "M5 4h14v17l-7-4-7 4z",
-];
-function icon(i) {
-  return (
-    '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' +
-    iconPaths[i] +
-    '"/></svg>'
-  );
-}
 let page = 0,
   topic = 0,
   reading = null,
@@ -100,20 +85,9 @@ function route() {
   window.scrollTo(0, 0);
 }
 function render() {
-  nav.innerHTML = tabs
-    .map(
-      (t, i) =>
-        '<a href="#' +
-        routes[i] +
-        '" ' +
-        (page === i ? 'aria-current="page"' : "") +
-        ">" +
-        icon(i) +
-        t +
-        "</a>",
-    )
-    .join("");
-  document.querySelector("#crumb").textContent = tabs[page];
+  BoardUI.releaseStudyViews();
+  studyView = null;
+  BoardUI.renderShell(page, tabs, routes);
   app.dataset.view = routes[page];
   app.innerHTML = [
     planHome,
@@ -126,20 +100,11 @@ function render() {
   if (page === 1 && (reading === 0 || reading === 20)) drawSignal(12);
   if (page === 0) app.insertAdjacentHTML("beforeend", transferPanel());
   else app.insertAdjacentHTML("beforeend", planReturnBar());
+  BoardUI.mountStudyViews(app, studyView);
   applyTheme();
 }
 function activityHeader(index, title, description, stats = []) {
-  const metrics = stats
-    .map(
-      ([value, label]) =>
-        `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`,
-    )
-    .join("");
-  return `<header class="activity-head"><div class="activity-heading"><span class="activity-symbol">${icon(
-    index,
-  )}</span><div><h1>${esc(title)}</h1><p>${esc(description)}</p></div></div>${
-    metrics ? '<dl class="activity-metrics">' + metrics + "</dl>" : ""
-  }</header>`;
+  return `<header class="activity-head"><div><h1>${esc(title)}</h1><p>${esc(description)}</p></div>${stats.map(([v, label]) => `<small>${esc(label)} · ${esc(v)}</small>`).join("")}</header>`;
 }
 function listIds(s) {
   return lessons.map((_, i) => i).filter((i) => lessons[i][0] === s);
@@ -224,87 +189,41 @@ function knowledgeCheck(i) {
     "</section>"
   );
 }
-function filterList() {
-  const q = term.trim().toLowerCase();
-  document.querySelectorAll("[data-lesson]").forEach((row) => {
-    row.hidden = !lessons[Number(row.dataset.lesson)]
-      .slice(1, 3)
-      .join(" ")
-      .toLowerCase()
-      .includes(q);
-  });
-  document.querySelector("#nohits").hidden = !!document.querySelector(
-    "[data-lesson]:not([hidden])",
-  );
-}
 function theory() {
   if (primerId !== null) return primerView(primerId);
   if (reading !== null) return reader(reading);
-  const syllabus = listIds(topic);
-  const ids = syllabus.filter((i) => !bookmarksOnly || state.marks.includes(i));
-  const matches = (i) =>
-    lessons[i]
-      .slice(1, 3)
-      .join(" ")
-      .toLowerCase()
-      .includes(term.trim().toLowerCase());
-  const primerLinks = primerUnits
-    .map((u, i) =>
-      btn(
-        esc(u.title) +
-          " · " +
-          u.minutes +
-          "분" +
-          (state.primerDone.includes(i) ? " · 완료" : ""),
-        "openPrimer(" + i + ")",
-      ),
-    )
-    .join("");
-  const rows = ids
-    .map((i) => {
-      const status = state.done.includes(i)
-        ? "완료"
-        : state.marks.includes(i)
-          ? "북마크"
-          : "학습하기";
-      return `<button data-lesson="${i}" ${
-        matches(i) ? "" : "hidden"
-      } class="course" onclick="readLesson(${i})"><span class="num">${String(
-        syllabus.indexOf(i) + 1,
-      ).padStart(2, "0")}</span><b>${esc(
-        lessons[i][1],
-      )}</b><small>${status}</small><span aria-hidden="true">›</span></button>`;
-    })
-    .join("");
-  return (
-    activityHeader(
-      1,
-      "이론 강의",
-      "첫걸음에서 기초를 다지고 다섯 과목의 핵심 개념을 익히세요.",
-      [[state.done.length + " / " + lessons.length, "완료한 강의"]],
-    ) +
-    `<details class="primer-gateway"><summary>통신이 처음이라면 · 첫걸음 6강</summary><div class="primer-links">${primerLinks}</div></details>
-    <div class="segments">${subjects
-      .map((s, i) =>
-        btn(s, "openSubject(" + i + ")", i === topic ? "active" : ""),
-      )
-      .join("")}</div>
-    <section class="lesson-directory"><div class="directory-head"><div><h2>${esc(
-      subjects[topic],
-    )}</h2><p>${syllabus.length}개 강의 · ${
-      syllabus.filter((i) => state.done.includes(i)).length
-    }개 완료</p></div>
-    <div class="tools"><input type="search" aria-label="강의 검색" placeholder="강의 검색" value="${esc(
-      term,
-    )}" oninput="term=this.value;filterList()">${btn(
-      bookmarksOnly ? "전체 강의 보기" : "북마크만 보기",
-      "bookmarksOnly=!bookmarksOnly;render()",
-      bookmarksOnly ? "active" : "",
-    )}</div></div>
-    <div class="courses">${rows}<p id="nohits" ${
-      ids.some(matches) ? "hidden" : ""
-    }>조건에 맞는 강의가 없습니다.</p></div></section>`
-  );
+  studyView = {
+    kind: "catalog",
+    subjects,
+    topic,
+    term,
+    bookmarksOnly,
+    done: state.done.length,
+    total: lessons.length,
+    primers: primerUnits.map((p, i) => ({
+      title: p.title,
+      minutes: p.minutes,
+      done: state.primerDone.includes(i),
+      open: () => openPrimer(i),
+    })),
+    rows: listIds(topic).map((id, index) => ({
+      id,
+      index: index + 1,
+      title: lessons[id][1],
+      body: lessons[id][2],
+      done: state.done.includes(id),
+      marked: state.marks.includes(id),
+      open: () => readLesson(id),
+    })),
+    onTopic: openSubject,
+    onQuery: (value) => {
+      term = value;
+    },
+    onBookmark: (value) => {
+      bookmarksOnly = value;
+    },
+  };
+  return '<div data-board-view="catalog"></div>';
 }
 function reader(i) {
   const [s, t, body, q, opts, ex] = lessons[i],

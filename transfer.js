@@ -68,7 +68,8 @@ async function importLessons(input) {
     save();
     render();
     const box = document.querySelector(".transfer");
-    box.open = true;
+    if (box.tagName === "DETAILS") box.open = true;
+    else box.querySelector('[aria-expanded="false"]')?.click();
     box.querySelector("[role=status]").textContent =
       "이론 기록을 가져왔습니다.";
   } catch {
