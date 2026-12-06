@@ -1,0 +1,639 @@
+// All scenarios are original exercises. Past-paper drills retain references to their source rounds.
+const studioRounds = [
+  ["2023.06.17", "https://cbtbank.kr/exam/cey20230617"],
+  ["2022.10.08", "https://cbtbank.kr/exam/cey20221008"],
+  ["2022.06.25", "https://cbtbank.kr/exam/cey20220625"],
+  ["2022.03.12", "https://cbtbank.kr/exam/cey20220312"],
+];
+const studioPapers = [
+  [
+    0,
+    1,
+    "디지털 전송",
+    "한 심벌에 4개의 상태가 있고 심벌 간격은 1 ms다. 초당 전송하는 비트 수는?",
+    ["1,000", "2,000", "4,000", "8,000"],
+    1,
+    "1 ms에 한 심벌이므로 초당 1,000심벌이다. 4개 상태를 구분하는 데 2비트가 필요하므로 2,000 bps다.",
+  ],
+  [
+    0,
+    2,
+    "표본화",
+    "음성 대역을 표본화하기 전, 대역 밖 잡음의 접힘을 억제하는 조치는?",
+    [
+      "검출 뒤에 증폭기를 둔다",
+      "입력의 고주파 성분을 미리 제한한다",
+      "낮은 주파수만 감쇠시킨다",
+      "양자화 폭만 줄인다",
+    ],
+    1,
+    "표본화 전 아날로그 저역통과 필터로 보호 대역을 둔다. 일단 겹친 스펙트럼은 표본만으로 원래 성분과 구분하기 어렵다.",
+  ],
+  [
+    0,
+    9,
+    "무선 전파",
+    "같은 발진 주파수로 송신하는 위성이 수신기 쪽으로 접근한다. 관측 주파수가 높아지는 이유는?",
+    ["열잡음", "양자화 잡음", "도플러 편이", "복사 손실"],
+    2,
+    "두 지점 사이 거리가 줄어들면서 연속된 파면의 도착 간격이 짧아져 주파수가 높아진다.",
+  ],
+  [
+    0,
+    10,
+    "링크 예산",
+    "송신기 10 W, 양쪽 안테나 이득 각각 25 dBi, 수신 전력 −20 dBm이다. 다른 손실을 무시한 경로 손실은?",
+    ["60 dB", "90 dB", "100 dB", "110 dB"],
+    3,
+    "10 W는 10,000 mW, 즉 40 dBm이다. 손실 L = 40 + 25 + 25 − (−20) = 110 dB.",
+  ],
+  [
+    0,
+    24,
+    "다중화",
+    "각각 1.2 kbps인 입력 네 개를 동시에 운반한다. 오버헤드를 제외한 최소 출력률은?",
+    ["0.3 kbps", "4.8 kbps", "1.2 kbps", "9.6 kbps"],
+    1,
+    "한 초에 들어오는 모든 비트를 운반하려면 입력률을 더해야 한다. 1.2 × 4 = 4.8 kbps.",
+  ],
+  [
+    0,
+    25,
+    "트래픽",
+    "중계선 20개가 평균 5 Erl의 트래픽을 운반한다. 평균 점유율은?",
+    ["4%", "20%", "25%", "40%"],
+    2,
+    "1 Erl은 회선 한 개를 계속 점유하는 양이다. 20개 중 평균 5개가 사용되므로 5/20 = 25%다.",
+  ],
+  [
+    1,
+    2,
+    "레벨 환산",
+    "1 mV를 0 dBmV로 정의한다. 측정값 100 mV를 같은 단위로 바꾸면?",
+    ["10 dBmV", "20 dBmV", "40 dBmV", "100 dBmV"],
+    2,
+    "전압 레벨에는 20 log₁₀을 사용한다. 기준 전압의 100배이므로 20 × 2 = 40 dBmV.",
+  ],
+  [
+    1,
+    3,
+    "페이딩",
+    "서로 다른 주파수에서 수신한 신호를 결합해 선택성 페이딩에 대응하는 기법은?",
+    ["공간 다이버시티", "AGC", "주파수 다이버시티", "편파 변조"],
+    2,
+    "모든 주파수에서 동시에 깊은 감쇠가 생길 가능성이 작다는 점을 이용해 안정적인 신호를 얻는다.",
+  ],
+  [
+    2,
+    8,
+    "신호 스펙트럼",
+    "일정 주기로 반복되는 파형에서 주파수 성분은 어떤 위치에 나타나는가?",
+    [
+      "모든 주파수에 연속 분포",
+      "기본 주파수의 정수배",
+      "직류에만 분포",
+      "매 주기 무작위로 이동",
+    ],
+    1,
+    "반복 파형의 푸리에 급수는 기본 주파수와 그 고조파의 합이다. 계수가 0인 성분은 나타나지 않는다.",
+  ],
+  [
+    2,
+    9,
+    "채널 용량",
+    "대역폭 1 kHz, 선형 신호 대 잡음 전력비 3인 회선의 이론적 용량은?",
+    ["1 kbps", "2 kbps", "3 kbps", "4 kbps"],
+    1,
+    "C = B log₂(1 + S/N). 1,000 × log₂ 4 = 2,000 bps다.",
+  ],
+  [
+    2,
+    21,
+    "경로 손실",
+    "1 GHz 신호가 자유공간에서 2 km 진행한다. L = 32.45 + 20 log₁₀(d/km) + 20 log₁₀(f/MHz)로 구한 손실은?",
+    ["약 38.5 dB", "약 68.5 dB", "약 98.5 dB", "약 128.5 dB"],
+    2,
+    "주파수를 1,000 MHz로 넣고 거리는 2 km로 둔다. 32.45 + 6.02 + 60 ≈ 98.47 dB.",
+  ],
+  [
+    2,
+    26,
+    "표본화",
+    "cos(8000πt)의 진동수를 기준으로 나이퀴스트 표본화율을 계산하면?",
+    ["4 kHz", "8 kHz", "16 kHz", "32 kHz"],
+    1,
+    "2πf = 8000π이므로 f = 4 kHz. 이론적 나이퀴스트율은 그 두 배인 8 kHz다.",
+  ],
+  [
+    3,
+    2,
+    "양자화",
+    "동일한 입력 전압 범위를 더 많은 균일 양자화 레벨로 나눴다. 포화되지 않은 신호의 최대 반올림 오차는?",
+    ["커진다", "그대로다", "줄어든다", "항상 0이 된다"],
+    2,
+    "레벨 간격 Δ가 줄면 최대 오차 Δ/2도 줄어든다. 임의의 전압을 정확히 표현할 수 있는 것은 아니다.",
+  ],
+  [
+    3,
+    3,
+    "동기식 전송",
+    "문자마다 시작·정지 비트를 붙이는 방식과 달리, 동기식 링크가 전송 효율을 높이는 방법은?",
+    [
+      "프레임 단위로 동기를 유지한다",
+      "항상 심벌을 두 번 보낸다",
+      "프레임 길이를 1비트로 고정한다",
+      "문자마다 긴 유휴 시간을 둔다",
+    ],
+    0,
+    "여러 문자를 하나의 프레임으로 묶어 문자별 시작·정지 오버헤드를 줄인다.",
+  ],
+  [
+    3,
+    4,
+    "오류 제어",
+    "역방향 재전송이 곤란한 환경에서 수신측이 단일 비트 오류를 바로잡도록 설계하려면?",
+    [
+      "검출 전용 CRC만 추가",
+      "패리티 한 비트만 추가",
+      "ARQ로만 운용",
+      "단일 오류 정정 해밍 부호 사용",
+    ],
+    3,
+    "오류 위치를 판별할 검사용 비트를 보내는 FEC를 사용한다. 단순 패리티만으로는 잘못된 비트 위치를 알 수 없다.",
+  ],
+];
+const studioCalcs = [
+  [
+    "광 링크 전력",
+    "광전송",
+    "dBm",
+    (n) => [
+      `송신 출력은 +2 dBm이다. ${n * 5} km 광케이블의 감쇠가 0.4 dB/km, 접속 손실 합계가 3 dB라면 수신 전력을 구하시오.`,
+      2 - n * 2 - 3,
+      `선로 손실은 ${n * 5} × 0.4 = ${n * 2} dB. 수신 전력은 2 − ${n * 2} − 3 dBm이다.`,
+    ],
+  ],
+  [
+    "수신 여유",
+    "광전송",
+    "dB",
+    (n) => [
+      `수신기 감도는 −28 dBm, 측정 수신 레벨은 −${28 - n * 2} dBm이다. 감도 대비 여유를 구하시오.`,
+      n * 2,
+      `수신 레벨에서 감도를 뺀다. −${28 - n * 2} − (−28)이다. 감도 이상이면 여유는 양수다.`,
+    ],
+  ],
+  [
+    "호스트 용량",
+    "IP 설계",
+    "개",
+    (n) => [
+      `/24 주소 블록을 동일 크기의 ${2 ** n}개 서브넷으로 나눈다. 일반 LAN 서브넷당 배정 가능한 호스트 수는?`,
+      256 / 2 ** n - 2,
+      `프리픽스는 /${24 + n}이다. 2^${8 - n}개 주소에서 네트워크와 브로드캐스트 주소 두 개를 뺀다.`,
+    ],
+  ],
+  [
+    "회선 점유 시간",
+    "전송",
+    "ms",
+    (n) => [
+      `크기 ${n * 500}바이트인 프레임 전체를 2 Mbps 링크에 싣는 데 몇 ms가 필요한가? 전파 지연은 제외한다.`,
+      n * 2,
+      `${n * 500} × 8비트를 2,000,000 bit/s로 나누고 1,000을 곱해 ms로 바꾼다.`,
+    ],
+  ],
+  [
+    "PCM 다중화",
+    "전송",
+    "kbps",
+    (n) => [
+      `음성 ${n * 4}개 채널을 각 8 kHz로 표본화하고 8비트로 양자화한다. 제어 비트를 제외한 합산 전송률은?`,
+      n * 256,
+      `채널당 8,000 × 8 = 64,000 bps이므로 64 × ${n * 4} kbps다.`,
+    ],
+  ],
+  [
+    "케이블 왕복 지연",
+    "선로",
+    "μs",
+    (n) => [
+      `편도 길이 ${n} km의 선로에서 신호가 2 × 10⁸ m/s로 이동한다. 반사파가 출발점까지 돌아오는 시간을 구하시오.`,
+      n * 10,
+      `왕복 거리 ${n * 2000} m를 전파 속도로 나눈 뒤 초를 μs로 환산한다.`,
+    ],
+  ],
+  [
+    "신뢰도 지표",
+    "운용",
+    "%",
+    (n) => [
+      `총 1,000시간의 관측 구간에서 서비스가 ${n * 2}시간 중단됐다. 가용도는?`,
+      100 - n * 0.2,
+      `가용도 = (${1000 - n * 2}/1,000) × 100%. 계획 중단 제외 조건은 없다.`,
+    ],
+  ],
+  [
+    "디지털 변조",
+    "무선",
+    "kbps",
+    (n) => [
+      `16-QAM 변조기의 심벌률이 ${n * 3} kbaud다. 오류 정정 오버헤드를 제외한 비트율은?`,
+      n * 12,
+      `16가지 심벌은 각각 4비트를 나타낸다. ${n * 3} × 4 kbps다.`,
+    ],
+  ],
+  [
+    "샤논 용량",
+    "전송",
+    "kbps",
+    (n) => [
+      `대역폭 ${n * 50} kHz, 선형 전력비 S/N = 15인 채널이 있다. 이론적 전송 용량을 계산하시오.`,
+      n * 200,
+      `log₂(1 + 15) = 4. 따라서 ${n * 50} kHz × 4 bit/s/Hz다.`,
+    ],
+  ],
+  [
+    "UPS 운전 시간",
+    "설비",
+    "분",
+    (n) => [
+      `${n * 100} Wh를 공급할 수 있는 배터리에 200 W 부하를 접속한다. 변환 효율 80%를 적용한 예상 운전 시간은?`,
+      n * 24,
+      `사용 가능 에너지는 ${n * 80} Wh다. 전력 200 W로 나누고 60을 곱한다.`,
+    ],
+  ],
+  [
+    "트래픽 부하",
+    "교환",
+    "Erl",
+    (n) => [
+      `한 시간에 ${n * 60}건의 통화가 발생하며 평균 점유 시간은 120초다. 이 구간의 총 제공 호량을 구하시오.`,
+      n * 2,
+      `총 점유 시간 ${n * 60} × 120초를 관측시간 3,600초로 나눈다.`,
+    ],
+  ],
+  [
+    "용량 산정",
+    "운용",
+    "GB",
+    (n) => [
+      `${n}대 카메라가 각각 평균 4 Mbps로 10시간 연속 기록한다. 오버헤드와 여유를 제외한 십진 GB는?`,
+      n * 18,
+      `4 × 10⁶ bit/s × 36,000초 × ${n} ÷ 8 ÷ 10⁹로 계산한다.`,
+    ],
+  ],
+];
+const studioCases = [
+  [
+    "광선로 인수시험",
+    "선로 측정",
+    "신설 광 구간의 실제 삽입손실이 설계 예산을 넘었다. 재측정과 결함 위치 확인 순서를 작성하시오.",
+    [
+      [
+        "측정 조건",
+        "파장과 기준광 설정, 기준 패치 코드 상태를 확인하고 커넥터 단면을 검사·청소한다.",
+      ],
+      [
+        "총손실 확인",
+        "안정화 광원과 광파워미터로 종단 간 삽입손실을 측정해 설계 예산과 대조한다.",
+      ],
+      [
+        "위치 특정",
+        "OTDR 이벤트 거리와 접속함 위치를 대조해 이상 접속점을 찾고 조치 후 같은 조건으로 다시 측정한다.",
+      ],
+    ],
+  ],
+  [
+    "VLAN 개통 검증",
+    "네트워크",
+    "사무실 한 층에서만 신규 업무 VLAN 단말들이 주소를 받지 못한다. 원인을 좁히는 절차를 작성하시오.",
+    [
+      [
+        "단말 포트",
+        "물리 링크와 포트 설정을 확인하고 단말 포트의 액세스 VLAN이 설계값인지 비교한다.",
+      ],
+      [
+        "상향 구간",
+        "스위치 간 트렁크의 해당 VLAN 허용 여부와 게이트웨이 인터페이스 상태를 확인한다.",
+      ],
+      [
+        "주소 할당",
+        "DHCP 서버 또는 릴레이, 주소 풀을 확인하고 단말 주소 갱신과 게이트웨이 통신으로 복구를 검증한다.",
+      ],
+    ],
+  ],
+  [
+    "재해복구 시나리오",
+    "시스템 운용",
+    "업무 서비스가 요구하는 RPO는 15분, RTO는 2시간이다. 운영 설계와 검증 방법을 제시하시오.",
+    [
+      [
+        "데이터 시점",
+        "백업 또는 복제 주기, 실패 감시를 설계해 복구 지점이 장애 발생 전 15분 안에 존재하도록 한다.",
+      ],
+      [
+        "서비스 시간",
+        "대체 환경 기동, 데이터 복원, 경로 전환, 업무 확인까지 2시간 안에 마치도록 절차를 설계한다.",
+      ],
+      [
+        "검증",
+        "복구 훈련에서 실제 복원된 마지막 거래 시각과 서비스 재개 시각을 기록해 각각의 목표와 비교한다.",
+      ],
+    ],
+  ],
+  [
+    "구내 배선 인계",
+    "선로 측정",
+    "통신실에서 좌석까지 케이블 포설이 끝났다. 인수자가 특정 회선을 추적하고 품질을 확인할 수 있게 할 산출물은?",
+    [
+      [
+        "식별 체계",
+        "패치패널 포트와 단말 측 아웃렛에 대응되는 고유 회선 번호를 표기한다.",
+      ],
+      [
+        "준공도면",
+        "실제 배선 경로, 단자 번호와 회선 번호를 반영한 도면·포트 대장을 작성한다.",
+      ],
+      [
+        "측정 결과",
+        "각 회선 ID별 결선도, 길이 및 설계 등급에 맞는 성능 측정 결과를 연결해 인계한다.",
+      ],
+    ],
+  ],
+  [
+    "음성 품질 저하",
+    "네트워크",
+    "혼잡 시간대에만 IP 전화 음성이 끊긴다. 무엇을 측정하고 어떤 원칙으로 개선할지 작성하시오.",
+    [
+      ["정량 관찰", "시간대별 지연, 지터, 손실률과 링크·큐 사용량을 비교한다."],
+      [
+        "혼잡 관리",
+        "병목을 찾고 음성 트래픽 분류와 제한된 우선순위 큐, 필요한 회선 용량을 검토한다.",
+      ],
+      [
+        "효과 확인",
+        "동일 부하에서 음성 품질 지표와 다른 트래픽의 서비스 수준을 다시 측정한다.",
+      ],
+    ],
+  ],
+  [
+    "무선 음영 개선",
+    "무선",
+    "복도에서는 무선 접속이 정상이나 회의실에서는 반복적으로 끊긴다. 현장 조사와 조치 계획을 쓰시오.",
+    [
+      [
+        "전파 조사",
+        "같은 단말로 위치별 수신 신호 세기, 잡음과 채널 점유율을 기록한다.",
+      ],
+      [
+        "설계 변경",
+        "차폐물과 동채널 간섭을 구분해 AP 위치, 채널 또는 출력을 조정한다.",
+      ],
+      [
+        "검증",
+        "실제 회의 인원과 이동 경로에서 처리량, 손실 및 로밍 성공 여부를 재측정한다.",
+      ],
+    ],
+  ],
+  [
+    "이중화 전환 시험",
+    "시스템 운용",
+    "이중화한 상향 회선 중 하나의 장애를 가정한 인수시험 절차를 쓰시오.",
+    [
+      [
+        "기준값",
+        "두 경로의 정상 상태와 기준 트래픽, 허용 중단 시간 및 원복 절차를 확인한다.",
+      ],
+      [
+        "전환 측정",
+        "승인된 시험 구간에서 한 경로를 중단하고 손실 패킷 수와 예비 경로 수렴 시간을 측정한다.",
+      ],
+      [
+        "복구 검증",
+        "주 경로 복원 뒤 정상 경로, 부하 분배와 경보 해제를 확인하고 시간을 기록한다.",
+      ],
+    ],
+  ],
+  [
+    "변경 관리",
+    "시스템 운용",
+    "운영 중인 교환 장비의 소프트웨어 변경 계획서에 포함할 사항을 쓰시오.",
+    [
+      [
+        "사전 준비",
+        "버전 호환성과 영향 서비스를 점검하고 설정·현재 이미지를 백업한다.",
+      ],
+      [
+        "시행과 원복",
+        "작업창, 작업 순서, 승인자, 실패 판단 조건과 이전 버전 복구 절차를 지정한다.",
+      ],
+      [
+        "인계",
+        "기능과 성능을 확인하고 버전, 구성 변경, 결과와 이상 유무를 기록한다.",
+      ],
+    ],
+  ],
+];
+
+function studioStore() {
+  return (state.studio ||= { labKind: "calc", records: {}, paperAnswers: {} });
+}
+function studioButton(text, action, style = "") {
+  return `<button type="button" class="${style}" onclick="${action}">${text}</button>`;
+}
+function studioNavigate(changes) {
+  Object.assign(studioStore(), changes);
+  save();
+  render();
+}
+function studioFocus() {
+  requestAnimationFrame(() => {
+    const heading = document.querySelector(".studio-paper h2");
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus();
+    }
+  });
+}
+function studioEnter(kind, index, variant = 1) {
+  studioNavigate({ labKind: kind, activeLab: index, variant });
+  studioFocus();
+}
+function studioId(kind, index, variant) {
+  return [kind, index, kind === "calc" ? variant : 1].join("-");
+}
+function studioRecord() {
+  const s = studioStore();
+  return (s.records[studioId(s.labKind, s.activeLab, s.variant)] ||= {});
+}
+function studioDraft(field, value) {
+  studioRecord()[field] = value;
+  save();
+}
+function studioCountSubmission(record) {
+  if (!record.submitted) state.lab = (state.lab || 0) + 1;
+  record.submitted = true;
+}
+function studioSubmit(event) {
+  event.preventDefault();
+  const s = studioStore(),
+    r = studioRecord();
+  if (s.labKind === "calc") {
+    r.number = event.target.elements.number.value;
+    const answer = studioCalcs[s.activeLab][3](s.variant)[1];
+    r.correct = Math.abs(Number(r.number) - answer) < 0.00001;
+  } else {
+    r.text = event.target.elements.text.value.trim();
+    if (!r.text) {
+      event.target.elements.text.focus();
+      return;
+    }
+    r.checks = [];
+  }
+  studioCountSubmission(r);
+  save();
+  render();
+}
+function studioRetry() {
+  const r = studioRecord();
+  r.editing = true;
+  save();
+  render();
+}
+function studioSend(event) {
+  studioRecord().editing = false;
+  studioSubmit(event);
+}
+function studioCheck(index, value) {
+  const r = studioRecord();
+  r.checks[index] = value;
+  save();
+  const bar = document.querySelector(".plan-return");
+  if (bar) bar.outerHTML = planReturnBar();
+  const summary = document.querySelector("#studio-rubric-summary");
+  if (summary)
+    summary.textContent = `충족한 기준 ${r.checks.filter(Boolean).length} / 3`;
+}
+function studioLab() {
+  const s = studioStore(),
+    calc = s.labKind === "calc";
+  const items = calc ? studioCalcs : studioCases;
+  const header = "<h1>실기 연습실</h1>";
+  if (!Number.isInteger(s.activeLab) || !items[s.activeLab]) {
+    const actions = [
+      ["calc", "계산 연습"],
+      ["case", "서술형 연습"],
+    ]
+      .map(([k, label]) =>
+        studioButton(
+          label,
+          `studioNavigate({labKind:'${k}',activeLab:null})`,
+          s.labKind === k ? "primary" : "",
+        ),
+      )
+      .join("");
+    return `<div class="studio-shell">${header}<p>${calc ? "주어진 조건에서 식을 세우고 단위까지 계산해 보세요. 각 유형에는 수치가 다른 다섯 세트가 있습니다." : "현장 조건을 읽고 답안을 작성한 뒤 세 가지 평가 기준으로 내 답안을 검토하세요."}</p><div class="studio-actions row">${actions}</div><section class="studio-list">${items
+      .map(([name, area], i) => {
+        const attempts = Object.entries(s.records).filter(
+          ([id, r]) => id.startsWith(s.labKind + "-" + i + "-") && r.submitted,
+        );
+        const complete = attempts.filter(([, r]) =>
+          calc ? r.correct : r.checks?.filter(Boolean).length === 3,
+        ).length;
+        const status = calc
+          ? `정답 ${complete} / 5세트`
+          : complete
+            ? "자기점검 완료"
+            : attempts.length
+              ? "답안 작성 완료"
+              : "미작성";
+        return `<article class="studio-item"><div><small>${area}</small><h3>${name}</h3><span>${status}</span></div>${studioButton(attempts.length ? "다시 열기" : "풀기", `studioEnter('${s.labKind}',${i})`)}</article>`;
+      })
+      .join("")}</section></div>`;
+  }
+  const i = s.activeLab,
+    variant = s.variant || 1,
+    item = items[i],
+    r = studioRecord();
+  const [question, answer, solution] = calc
+    ? item[3](variant)
+    : [item[2], null, null];
+  const read = r.submitted && !r.editing;
+  const form = `<form class="studio-form" onsubmit="studioSend(event)"><label>${calc ? "풀이 과정 (선택)" : "내 답안"}<textarea name="text" maxlength="4000" rows="5" ${calc ? "" : "required"} oninput="studioDraft('text',this.value)" placeholder="${calc ? "사용한 공식과 단위 변환을 적어보세요." : "확인할 항목, 조치 방법, 검증 순서를 적어보세요."}">${esc(r.text || "")}</textarea></label>${calc ? `<label>계산 결과 (${item[2]})<input name="number" type="number" inputmode="decimal" step="any" required value="${esc(r.number ?? "")}" oninput="studioDraft('number',this.value)"></label>` : ""}<button class="primary">${calc ? "결과 확인" : "모범답안과 비교"}</button></form>`;
+  const checks = calc
+    ? ""
+    : item[3]
+        .map(
+          ([label, model], n) =>
+            `<div class="studio-rubric"><label><input type="checkbox" onchange="studioCheck(${n},this.checked)" ${r.checks?.[n] ? "checked" : ""}> ${label}</label><p>${model}</p></div>`,
+        )
+        .join("");
+  const feedback = calc
+    ? `<div class="studio-feedback feedback" role="status"><h3>${r.correct ? "정답입니다" : "계산 과정을 확인하세요"}</h3><p>내 답 ${esc(r.number)} ${item[2]} · 정답 ${Number(answer.toFixed(4))} ${item[2]}</p><p>${solution}</p>${r.text ? `<p>내 풀이 · ${esc(r.text)}</p>` : ""}</div>`
+    : `<section class="studio-feedback"><h3>내 답안</h3><p style="white-space:pre-wrap">${esc(r.text || "")}</p><h3>모범답안과 자기점검</h3><p>내 답안에 담긴 기준에 표시하세요.</p>${checks}<strong id="studio-rubric-summary">충족한 기준 ${r.checks?.filter(Boolean).length || 0} / 3</strong></section>`;
+  return `<div class="studio-shell">${studioButton("실기 목록으로", "studioNavigate({activeLab:null})")}<section class="studio-paper"><small>${item[1]} · ${calc ? "계산형" : "서술형"}</small><h2>${item[0]}</h2>${calc ? `<label>연습 세트 <select onchange="studioEnter('calc',${i},Number(this.value))">${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${n === variant ? "selected" : ""}>${n} / 5</option>`).join("")}</select></label>` : ""}<p>${question}</p>${read ? feedback + studioButton(calc ? "다시 풀기" : "답안 수정", "studioRetry()") : form}</section></div>`;
+}
+
+function studioPickPaper(round, position) {
+  studioNavigate({ activeRound: round, position });
+  studioFocus();
+}
+function studioPaperAnswer(index, option) {
+  const s = studioStore();
+  if (s.paperAnswers[index] != null) return;
+  s.paperAnswers[index] = option;
+  save();
+  render();
+}
+function studioLog(event) {
+  event.preventDefault();
+  const data = new FormData(event.target);
+  (state.logs ||= []).push({
+    round: String(data.get("round")),
+    points: String(data.get("points")),
+    memo: String(data.get("memo") || ""),
+  });
+  save();
+  render();
+}
+function studioArchive() {
+  const s = studioStore();
+  if (!Number.isInteger(s.activeRound) || !studioRounds[s.activeRound]) {
+    return `<div class="studio-shell"><h1>기출 학습실</h1><p>복원 문항의 개념을 재구성한 문제를 풀고, 출처에서 해당 회차 전체를 확인하세요.</p><section class="studio-list">${studioRounds
+      .map(([date, url], n) => {
+        const ids = studioPapers
+          .map((p, i) => (p[0] === n ? i : -1))
+          .filter((i) => i >= 0);
+        const remaining = ids.findIndex((i) => s.paperAnswers[i] == null);
+        const solved = ids.filter((i) => s.paperAnswers[i] != null).length;
+        const correct = ids.filter(
+          (i) => s.paperAnswers[i] === studioPapers[i][5],
+        ).length;
+        return `<article class="studio-item"><div><small>정보통신기사 필기</small><h3>${date} 시행</h3><p>재구성 ${ids.length}문항 · 풀이 ${solved} · 정답 ${correct}</p></div><div class="studio-actions row">${studioButton(solved === ids.length ? "답안 복습" : solved ? "이어서 풀기" : "시작하기", `studioPickPaper(${n},${Math.max(remaining, 0)})`)}<a href="${url}" target="_blank" rel="noopener">회차 원문 ↗</a></div></article>`;
+      })
+      .join(
+        "",
+      )}</section><details><summary>외부 CBT 점수 기록${state.logs?.length ? " · " + state.logs.length + "건" : ""}</summary><form class="studio-form" onsubmit="studioLog(event)"><label>회차<input name="round" required maxlength="50" placeholder="예: 2023년 2회"></label><label>총점 (100점 만점)<input type="number" name="points" min="0" max="100" step="0.1" required></label><label>복습 메모<textarea name="memo" maxlength="1500"></textarea></label><button>기록 저장</button></form>${(
+      state.logs || []
+    )
+      .slice()
+      .reverse()
+      .map(
+        (l) =>
+          `<article><b>${esc(l.round)} · ${esc(l.points)}점</b><p>${esc(l.memo)}</p></article>`,
+      )
+      .join("")}</details></div>`;
+  }
+  const round = s.activeRound,
+    ids = studioPapers
+      .map((p, i) => (p[0] === round ? i : -1))
+      .filter((i) => i >= 0);
+  const pos = Math.min(Math.max(s.position || 0, 0), ids.length - 1),
+    id = ids[pos];
+  const [, num, topic, question, opts, correct, why] = studioPapers[id];
+  const choice = s.paperAnswers[id],
+    done = choice != null;
+  const [date, url] = studioRounds[round];
+  return `<div class="studio-shell">${studioButton("회차 목록으로", "studioNavigate({activeRound:null})")}<section class="studio-paper"><small>${date} · 원문 ${num}번 재구성 · ${topic}</small><h2>${question}</h2><div class="studio-options answers">${opts.map((o, n) => `<button ${done ? "disabled" : ""} onclick="studioPaperAnswer(${id},${n})">${n + 1}. ${o}</button>`).join("")}</div>${done ? `<div class="studio-feedback feedback" role="status"><b>${choice === correct ? "정답입니다" : "다시 기억하세요"}</b><p>내 답 · ${opts[choice]}<br>정답 · ${opts[correct]}</p><p>${why}</p>${studioButton("다시 풀기", `delete studioStore().paperAnswers[${id}];save();render()`)}</div>` : ""}</section><div class="studio-actions row">${pos ? studioButton("이전 문항", `studioPickPaper(${round},${pos - 1})`) : ""}<strong>${pos + 1} / ${ids.length}</strong>${pos + 1 < ids.length ? studioButton("다음 문항", `studioPickPaper(${round},${pos + 1})`) : studioButton("회차별 기록", "studioNavigate({activeRound:null})")} <a href="${url}" target="_blank" rel="noopener">복원 원문 ↗</a></div></div>`;
+}

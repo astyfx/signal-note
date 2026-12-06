@@ -1,0 +1,777 @@
+// A session stores question ids and the displayed option order so refreshes never change an answer.
+const examEngine = (() => {
+  const mockMinutes = 150;
+  const mockCount = 20;
+  let reviewSubject = -1;
+  let inspectResult = false;
+
+  function mix(items) {
+    const pool = [...items];
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    return pool;
+  }
+
+  // 0..9999 are legacy lesson IDs. Independent question IDs stay stable when lessons grow.
+  const independentBase = 10000;
+  function lessonFor(id) {
+    return id < independentBase ? id : assessmentBank[id - independentBase][0];
+  }
+  function question(id) {
+    if (id < independentBase) return lessons[id];
+    const [lessonId, prompt, options, explanation] =
+      assessmentBank[id - independentBase];
+    const [subject, title] = lessons[lessonId];
+    return [subject, title, null, prompt, options, explanation];
+  }
+  function independentPool(subject) {
+    return assessmentBank
+      .map((_, n) => n + independentBase)
+      .filter((id) => subject < 0 || question(id)[0] === subject);
+  }
+  function pool(subject) {
+    return lessons
+      .map((_, id) => id)
+      .filter((id) => subject === -1 || lessons[id][0] === subject);
+  }
+
+  function wrongIds() {
+    return [...pool(-1), ...independentPool(-1)].filter(
+      (id) => state.last?.[id] === false,
+    );
+  }
+
+  function newSession(type, ids, label) {
+    if (state.examSession) {
+      if (
+        !confirm(
+          "진행 중인 풀이가 있습니다. 기존 풀이를 종료하고 새로 시작할까요?",
+        )
+      ) {
+        go(2);
+        return;
+      }
+    }
+    const start = Date.now();
+    state.examSession = {
+      type,
+      label,
+      start,
+      deadline: type === "mock" ? start + mockMinutes * 60000 : null,
+      position: 0,
+      ids,
+      orders: ids.map(() => mix([0, 1, 2, 3])),
+      answers: ids.map(() => null),
+      checked: ids.map(() => false),
+      marks: ids.map(() => false),
+    };
+    inspectResult = false;
+    save();
+    go(2);
+  }
+
+  function practice(subject = -1) {
+    const ids = mix(
+      subject === -2
+        ? wrongIds().filter(
+            (id) => reviewSubject < 0 || question(id)[0] === reviewSubject,
+          )
+        : pool(subject),
+    ).slice(0, 10);
+    if (!ids.length) {
+      go(5);
+      return;
+    }
+    newSession(
+      "practice",
+      ids,
+      subject === -2
+        ? "오답 다시 풀기"
+        : (subjects[subject] || "전 과목") + " 집중 연습",
+    );
+  }
+
+  function mock() {
+    const groups = subjects.map((_, subject) =>
+      mix([
+        ...mix(pool(subject)).slice(0, mockCount / 2),
+        ...mix(independentPool(subject)).slice(0, mockCount / 2),
+      ]),
+    );
+    if (groups.some((group) => group.length < mockCount))
+      return alert("모의고사 문제를 준비 중입니다.");
+    newSession("mock", groups.flat(), "실전 모의고사");
+  }
+
+  const answered = (value) => value !== null;
+  const percent = (a, b) => (b ? Math.round((100 * a) / b) : 0);
+
+  function expired(s) {
+    return s?.deadline && s.deadline <= Date.now();
+  }
+
+  function remaining(s) {
+    const seconds = Math.max(0, Math.ceil((s.deadline - Date.now()) / 1000));
+    return [
+      Math.floor(seconds / 3600),
+      Math.floor(seconds / 60) % 60,
+      seconds % 60,
+    ]
+      .map((n) => String(n).padStart(2, "0"))
+      .join(":");
+  }
+
+  function record(s, i) {
+    state.last ||= {};
+    state.last[s.ids[i]] = s.answers[i] === 0;
+  }
+
+  function finish(reason) {
+    const s = state.examSession;
+    if (!s) return;
+    const scores = subjects.map((_, subject) => ({
+      subject,
+      total: 0,
+      correct: 0,
+    }));
+    const details = s.ids.map((id, i) => {
+      const row = scores[question(id)[0]];
+      row.total++;
+      if (s.answers[i] === 0) row.correct++;
+      record(s, i);
+      return { id, answer: s.answers[i] };
+    });
+    const correct = scores.reduce((sum, row) => sum + row.correct, 0);
+    const overall = percent(correct, details.length);
+    const at = Date.now();
+    const summary = {
+      at,
+      label: s.label,
+      type: s.type,
+      correct,
+      total: details.length,
+      percent: overall,
+      passed:
+        s.type === "mock"
+          ? scores.every((r) => r.correct / r.total >= 0.4) &&
+            correct / details.length >= 0.6
+          : null,
+      scores: scores.filter((row) => row.total),
+      elapsed: Math.max(
+        0,
+        Math.round((Math.min(s.deadline || at, at) - s.start) / 1000),
+      ),
+      reason,
+    };
+    state.examHistory ||= [];
+    state.examHistory.unshift(summary);
+    state.examResult = { summary, details };
+    state.examSession = null;
+    inspectResult = true;
+    save();
+  }
+
+  function submit() {
+    const s = state.examSession;
+    if (!s) return;
+    if (expired(s)) {
+      finish("timeout");
+      render();
+      return;
+    }
+    const empty = s.answers.filter((v) => !answered(v)).length;
+    if (
+      !confirm(
+        (empty ? "미응답 " + empty + "문제는 오답으로 처리됩니다. " : "") +
+          "답안을 제출할까요?",
+      )
+    )
+      return;
+    finish("submitted");
+    render();
+  }
+
+  function move(i) {
+    const s = state.examSession;
+    if (!s || i < 0 || i >= s.ids.length) return;
+    s.position = i;
+    save();
+    render();
+    document.getElementById("exam-question")?.focus({ preventScroll: true });
+  }
+
+  function choose(a) {
+    const s = state.examSession;
+    if (!s || expired(s)) {
+      if (s) finish("timeout");
+      render();
+      return;
+    }
+    if (s.type === "practice" && s.checked[s.position]) return;
+    s.answers[s.position] = a;
+    save();
+    render();
+  }
+
+  function check() {
+    const s = state.examSession;
+    if (!s || s.type !== "practice" || !answered(s.answers[s.position])) return;
+    s.checked[s.position] = true;
+    record(s, s.position);
+    save();
+    render();
+  }
+
+  function mark() {
+    const s = state.examSession;
+    if (!s) return;
+    s.marks[s.position] = !s.marks[s.position];
+    save();
+    render();
+  }
+
+  function button(label, action, className = "", attrs = "") {
+    return (
+      '<button type="button" class="' +
+      className +
+      '" onclick="' +
+      action +
+      '" ' +
+      attrs +
+      ">" +
+      label +
+      "</button>"
+    );
+  }
+  const act = (label, method, className = "", attrs = "") =>
+    button(label, "examEngine." + method, className, attrs);
+
+  function resultView() {
+    const { summary: r, details } = state.examResult;
+    const misses = details.filter((d) => d.answer !== 0);
+    return (
+      '<h1>풀이 결과</h1><section class="exam-result"><p>' +
+      esc(r.label) +
+      (r.reason === "timeout" ? " · 시간 만료로 자동 제출" : "") +
+      "</p><h2>" +
+      r.percent +
+      "점" +
+      (r.type === "mock"
+        ? " · " + (r.passed ? "합격 기준 충족" : "합격 기준 미달")
+        : "") +
+      "</h2><p>" +
+      r.total +
+      "문제 중 " +
+      r.correct +
+      "개 정답 · 풀이 시간 " +
+      Math.floor(r.elapsed / 60) +
+      "분 " +
+      (r.elapsed % 60) +
+      "초</p>" +
+      r.scores
+        .map(
+          (row) =>
+            '<div class="score-row"><strong>' +
+            esc(subjects[row.subject]) +
+            "</strong> <span>" +
+            row.correct +
+            " / " +
+            row.total +
+            " · " +
+            percent(row.correct, row.total) +
+            "점" +
+            (r.type === "mock" && row.correct / row.total < 0.4
+              ? " · 과락"
+              : "") +
+            "</span></div>",
+        )
+        .join("") +
+      '</section><div class="row">' +
+      act("문제 풀이 홈", "lobby()", "primary") +
+      "</div><section><h2>문항별 해설</h2><p>다시 볼 문제 " +
+      misses.length +
+      "개</p>" +
+      details
+        .map((d, i) => {
+          const l = question(d.id),
+            opts = l[4].split("|");
+          return (
+            "<details><summary>" +
+            (i + 1) +
+            ". " +
+            (d.answer === 0 ? "정답" : d.answer === null ? "미응답" : "오답") +
+            " · " +
+            esc(l[1]) +
+            "</summary><p>" +
+            esc(l[3]) +
+            "</p><p>내 답 · " +
+            esc(d.answer === null ? "미응답" : opts[d.answer]) +
+            "</p><p>정답 · " +
+            esc(opts[0]) +
+            "</p><p>" +
+            esc(l[5]) +
+            "</p>" +
+            button(
+              "이론 강의 다시 읽기",
+              "readLesson(" + lessonFor(d.id) + ")",
+            ) +
+            "</details>"
+          );
+        })
+        .join("") +
+      "</section>"
+    );
+  }
+
+  function lobbyView() {
+    return (
+      '<h1>필기 문제 풀이</h1><div class="exam-intro"><section><h2>실전 모의고사</h2><p>5과목에서 20문제씩 출제합니다. 150분 안에 풀고 제출하면 과목별 점수와 합격 기준을 확인할 수 있습니다.</p>' +
+      act("100문제 모의고사 시작", "mock()", "primary") +
+      "</section><section><h2>집중 연습</h2><p>한 번에 최대 10문제씩 풀고 문항별 해설을 확인하세요.</p>" +
+      '<div class="row">' +
+      act("전 과목 연습", "practice(-1)") +
+      subjects
+        .map((label, i) => act(esc(label), "practice(" + i + ")"))
+        .join("") +
+      "</div></section></div>" +
+      calcDrillView() +
+      (state.examResult
+        ? "<section><h2>최근 풀이</h2><p>" +
+          esc(state.examResult.summary.label) +
+          " · " +
+          state.examResult.summary.percent +
+          "점</p>" +
+          act("결과와 해설 보기", "showResult()") +
+          "</section>"
+        : "")
+    );
+  }
+
+  // Numbers change between attempts; each worked solution uses the same variables as the prompt.
+  const calculationFamilies = [
+    {
+      name: "PCM 비트율",
+      unit: "kbps",
+      make(n) {
+        const f = [4, 8, 16, 32, 48][n % 5],
+          b = [8, 12, 16, 24][Math.floor(n / 5) % 4];
+        return [
+          f +
+            " kHz로 표본화한 채널 하나를 표본당 " +
+            b +
+            "비트로 부호화한다. 전송률은?",
+          f * b,
+          f +
+            " × " +
+            b +
+            " = " +
+            f * b +
+            " kbps. 초당 표본 수에 표본당 비트 수를 곱한다.",
+        ];
+      },
+    },
+    {
+      name: "변조 속도",
+      unit: "kbaud",
+      make(n) {
+        const bits = [2, 4, 6, 8][n % 4],
+          baud = [12, 24, 48, 96, 120][Math.floor(n / 4) % 5];
+        return [
+          "부호화 오버헤드가 없는 " +
+            2 ** bits +
+            "-QAM 신호의 비트율은 " +
+            bits * baud +
+            " kbps이다. 심벌률은?",
+          baud,
+          "심벌당 " +
+            bits +
+            "비트이므로 " +
+            bits * baud +
+            " ÷ " +
+            bits +
+            " = " +
+            baud +
+            " kbaud.",
+        ];
+      },
+    },
+    {
+      name: "샤논 용량",
+      unit: "kbps",
+      make(n) {
+        const bw = [2, 4, 8, 16, 20][n % 5],
+          b = [2, 3, 4, 5][Math.floor(n / 5) % 4];
+        return [
+          "대역폭 " +
+            bw +
+            " kHz, 신호 대 잡음 전력비 " +
+            (2 ** b - 1) +
+            "인 채널의 이론적 최대 용량은?",
+          bw * b,
+          "C = B log₂(1 + S/N) = " +
+            bw +
+            " × " +
+            b +
+            " = " +
+            bw * b +
+            " kbps. 전력비가 dB로 주어지면 먼저 선형 값으로 바꾼다.",
+        ];
+      },
+    },
+    {
+      name: "오류율",
+      unit: "개",
+      make(n) {
+        const bits = [2, 4, 6, 8, 10][n % 5],
+          r = [1, 2, 3, 4][Math.floor(n / 5) % 4];
+        return [
+          "전송한 " +
+            bits +
+            " Mbit의 관측 비트 오류율이 " +
+            r +
+            " × 10⁻⁵이다. 오류 비트 수는?",
+          bits * r * 10,
+          "오류 수 = 총 비트 수 × BER = " +
+            bits +
+            " × 10⁶ × " +
+            r +
+            " × 10⁻⁵ = " +
+            bits * r * 10 +
+            "개.",
+        ];
+      },
+    },
+    {
+      name: "전파 지연",
+      unit: "μs",
+      make(n) {
+        const km = ((n % 20) + 1) * 10;
+        return [
+          "전파 속도가 2 × 10⁸ m/s인 광섬유의 길이가 " +
+            km +
+            " km일 때 편도 전파 지연은?",
+          km * 5,
+          km +
+            " × 1,000 ÷ (2 × 10⁸)초 = " +
+            km * 5 +
+            " μs. 프레임의 크기는 전파 지연에 영향을 주지 않는다.",
+        ];
+      },
+    },
+    {
+      name: "프레임 전송",
+      unit: "μs",
+      make(n) {
+        const size = [250, 500, 750, 1000, 1500][n % 5],
+          rate = [10, 20, 50, 100][Math.floor(n / 5) % 4];
+        return [
+          size +
+            "바이트를 " +
+            rate +
+            " Mbps 링크에 모두 밀어 넣는 데 걸리는 시간은?",
+          (size * 8) / rate,
+          size +
+            " × 8 bit ÷ " +
+            rate +
+            " Mbit/s = " +
+            (size * 8) / rate +
+            " μs. 바이트를 비트로 환산한다.",
+        ];
+      },
+    },
+    {
+      name: "배터리 용량",
+      unit: "Ah",
+      make(n) {
+        const amps = [2, 4, 6, 8, 10][n % 5],
+          hours = [2, 3, 4, 5][Math.floor(n / 5) % 4];
+        return [
+          "정전 시 " +
+            amps +
+            " A 부하를 " +
+            hours +
+            "시간 유지한다. 손실과 여유율을 무시한 최소 배터리 용량은?",
+          amps * hours,
+          amps +
+            " A × " +
+            hours +
+            " h = " +
+            amps * hours +
+            " Ah. 전압까지 곱하면 에너지(Wh)가 된다.",
+        ];
+      },
+    },
+  ];
+
+  function nextCalc(family) {
+    const previous = state.calculation;
+    const seed =
+      (previous && previous.family === family
+        ? previous.seed + 1 + Math.floor(Math.random() * 19)
+        : Math.floor(Math.random() * 20)) % 20;
+    state.calculation = { family, seed, input: "", checked: false };
+    save();
+    render();
+  }
+  function gradeCalc(event) {
+    event.preventDefault();
+    const c = state.calculation;
+    if (!c || c.checked) return;
+    c.input = event.target.elements.response.value;
+    c.checked = true;
+    save();
+    render();
+  }
+  function calcDrillView() {
+    const c = state.calculation;
+    const f = c && calculationFamilies[c.family];
+    const choices = calculationFamilies
+      .map(
+        (item, i) =>
+          '<option value="' +
+          i +
+          '" ' +
+          (f && c.family === i ? "selected" : "") +
+          ">" +
+          esc(item.name) +
+          "</option>",
+      )
+      .join("");
+    const picker =
+      '<label>훈련 유형 <select onchange="examEngine.nextCalc(+this.value)"><option value="" disabled ' +
+      (!f ? "selected" : "") +
+      ">유형 선택</option>" +
+      choices +
+      "</select></label>";
+    if (!f)
+      return (
+        "<section><h2>계산 트레이닝</h2><p>단위를 확인하고 직접 수치를 입력하세요. 유형마다 다른 조건으로 반복할 수 있습니다.</p>" +
+        picker +
+        "</section>"
+      );
+    const [prompt, expected, solution] = f.make(c.seed);
+    return (
+      "<section><h2>계산 트레이닝</h2>" +
+      picker +
+      "<h3>" +
+      esc(prompt) +
+      '</h3><form onsubmit="examEngine.gradeCalc(event)"><label>계산 결과 (' +
+      f.unit +
+      ')<input required type="number" step="any" name="response" ' +
+      (c.checked ? "readonly" : "") +
+      ' value="' +
+      esc(c.input) +
+      '"></label>' +
+      (c.checked ? "" : '<button class="primary">풀이 확인</button>') +
+      "</form>" +
+      (c.checked
+        ? '<div class="feedback" role="status"><strong>' +
+          (Math.abs(Number(c.input) - expected) < 1e-8
+            ? "정답입니다."
+            : "다시 계산해 보세요.") +
+          "</strong><p>" +
+          esc(solution) +
+          "</p>" +
+          act("다른 조건으로 풀기", "nextCalc(" + c.family + ")") +
+          "</div>"
+        : "") +
+      "</section>"
+    );
+  }
+
+  function sessionView(s) {
+    const i = s.position,
+      id = s.ids[i],
+      l = question(id),
+      options = l[4].split("|"),
+      reveal = s.type === "practice" && s.checked[i];
+    const count = s.answers.filter(answered).length;
+    return (
+      "<h1>" +
+      esc(s.label) +
+      '</h1><div class="exam-meta"><span>' +
+      esc(subjects[l[0]]) +
+      " · " +
+      (i + 1) +
+      " / " +
+      s.ids.length +
+      "</span>" +
+      (s.deadline
+        ? '<strong>남은 시간 <time id="exam-clock">' +
+          remaining(s) +
+          "</time></strong>"
+        : "") +
+      "</div>" +
+      '<section class="exam-question"><h2 tabindex="-1" id="exam-question">' +
+      esc(l[3]) +
+      '</h2><div class="answers exam-choices">' +
+      s.orders[i]
+        .map((a, n) => {
+          const selected = s.answers[i] === a;
+          return act(
+            '<span class="option-number">' +
+              (n + 1) +
+              "</span> " +
+              esc(options[a]) +
+              (selected ? "　· 선택" : ""),
+            "choose(" + a + ")",
+            selected ? "selected" : "",
+            'aria-pressed="' + selected + '" ' + (reveal ? "disabled" : ""),
+          );
+        })
+        .join("") +
+      "</div>" +
+      (reveal
+        ? '<div class="feedback" role="status"><strong>' +
+          (s.answers[i] === 0 ? "정답입니다" : "정답 · " + esc(options[0])) +
+          "</strong><p>" +
+          esc(l[5]) +
+          "</p></div>"
+        : "") +
+      '<div class="row exam-controls">' +
+      act(
+        s.marks[i] ? "보류 해제" : "보류 표시",
+        "mark()",
+        "",
+        'aria-pressed="' + s.marks[i] + '"',
+      ) +
+      (i > 0 ? act("이전", "move(" + (i - 1) + ")") : "") +
+      (s.type === "practice" && !reveal && answered(s.answers[i])
+        ? act("정답 확인", "check()", "primary")
+        : "") +
+      (i + 1 < s.ids.length
+        ? act("다음 문제", "move(" + (i + 1) + ")")
+        : act("답안 제출", "submit()", "primary")) +
+      "</div></section>" +
+      '<details class="exam-map"><summary>답안지 · 응답 ' +
+      count +
+      " / " +
+      s.ids.length +
+      " · 보류 " +
+      s.marks.filter(Boolean).length +
+      '</summary><p>번호를 선택해 답안을 확인하거나 수정할 수 있습니다.</p><div class="row">' +
+      s.ids
+        .map((_, n) =>
+          act(
+            String(n + 1) + (s.marks[n] ? " 보류" : ""),
+            "move(" + n + ")",
+            answered(s.answers[n]) ? "selected" : "",
+            'aria-label="' +
+              (n + 1) +
+              "번 " +
+              (answered(s.answers[n]) ? "응답" : "미응답") +
+              (s.marks[n] ? " 보류" : "") +
+              '"',
+          ),
+        )
+        .join("") +
+      "</div></details>" +
+      '<div class="row exam-submit">' +
+      act("지금 제출하기", "submit()") +
+      "<small>답안과 현재 위치가 자동 저장됩니다.</small></div>"
+    );
+  }
+
+  function view() {
+    if (expired(state.examSession)) finish("timeout");
+    if (state.examSession) return sessionView(state.examSession);
+    return inspectResult && state.examResult ? resultView() : lobbyView();
+  }
+
+  function review() {
+    const ids = wrongIds().filter(
+      (id) => reviewSubject < 0 || question(id)[0] === reviewSubject,
+    );
+    return (
+      '<h1>오답 노트</h1><label>과목 <select onchange="examEngine.filterReview(+this.value)">' +
+      ["전체 과목", ...subjects]
+        .map(
+          (s, i) =>
+            '<option value="' +
+            (i - 1) +
+            '" ' +
+            (reviewSubject === i - 1 ? "selected" : "") +
+            ">" +
+            esc(s) +
+            "</option>",
+        )
+        .join("") +
+      "</select></label>" +
+      "<section><h2>다시 풀 문제 " +
+      ids.length +
+      "개</h2>" +
+      (ids.length
+        ? act("오답 다시 풀기", "practice(-2)", "primary")
+        : "<p>틀린 문제와 제출 시 미응답한 문제가 여기에 모입니다.</p>" +
+          act("집중 연습 시작", "practice(" + reviewSubject + ")")) +
+      "</section>" +
+      ids
+        .map(
+          (id) =>
+            "<details><summary>" +
+            esc(question(id)[1]) +
+            "</summary><p>" +
+            esc(question(id)[3]) +
+            "</p><p>정답 · " +
+            esc(question(id)[4].split("|")[0]) +
+            "</p><p>" +
+            esc(question(id)[5]) +
+            "</p>" +
+            button("이론 강의 다시 읽기", "readLesson(" + lessonFor(id) + ")") +
+            "</details>",
+        )
+        .join("")
+    );
+  }
+
+  setInterval(() => {
+    if (!state.examSession?.deadline) return;
+    const clock = document.getElementById("exam-clock");
+    if (expired(state.examSession)) {
+      finish("timeout");
+      render();
+      return;
+    }
+    if (clock) clock.textContent = remaining(state.examSession);
+  }, 1000);
+
+  return {
+    nextCalc,
+    gradeCalc,
+    practice,
+    mock,
+    move,
+    choose,
+    check,
+    mark,
+    submit,
+    view,
+    review,
+    lobby() {
+      inspectResult = false;
+      render();
+    },
+    showResult() {
+      inspectResult = true;
+      render();
+    },
+    filterReview(i) {
+      reviewSubject = i;
+      render();
+    },
+  };
+})();
+function examView() {
+  return examEngine.view();
+}
+function reviewView() {
+  return examEngine.review();
+}
+function launchPractice(subjectIndex) {
+  examEngine.practice(subjectIndex);
+}
+function launchMock() {
+  examEngine.mock();
+}
