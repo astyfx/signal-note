@@ -78,7 +78,7 @@ const examEngine = (() => {
         ? wrongIds().filter(
             (id) => reviewSubject < 0 || question(id)[0] === reviewSubject,
           )
-        : pool(subject),
+        : independentPool(subject),
     ).slice(0, 10);
     if (!ids.length) {
       go(5);
@@ -94,10 +94,16 @@ const examEngine = (() => {
   }
 
   function mock() {
+    const previous = new Set(state.previousMockIds || []);
+    // Prioritize items absent from the last completed mock in both question pools.
+    function draw(ids) {
+      const shuffled = mix(ids);
+      return [...shuffled.filter(id => !previous.has(id)), ...shuffled.filter(id => previous.has(id))].slice(0, mockCount / 2);
+    }
     const groups = subjects.map((_, subject) =>
       mix([
-        ...mix(pool(subject)).slice(0, mockCount / 2),
-        ...mix(independentPool(subject)).slice(0, mockCount / 2),
+        ...draw(pool(subject)),
+        ...draw(independentPool(subject)),
       ]),
     );
     if (groups.some((group) => group.length < mockCount))
@@ -165,6 +171,7 @@ const examEngine = (() => {
       ),
       reason,
     };
+    if (s.type === "mock") state.previousMockIds = [...s.ids];
     state.examHistory ||= [];
     state.examHistory.unshift(summary);
     state.examResult = { summary, details };

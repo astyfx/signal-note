@@ -1,4 +1,4 @@
-// Map existing learning activities onto the same Bootstrap control patterns on each route.
+// Apply native control roles and mount the AffectUI islands after an activity renders.
 function applyTheme() {
   const surface = document.querySelector("#app");
   for (const button of surface.querySelectorAll(
@@ -30,6 +30,7 @@ function applyTheme() {
   }
   for (const table of surface.querySelectorAll("table"))
     table.classList.add("table", "align-middle");
+  StudyControls.update(surface);
   const hero = surface.querySelector(".plan-hero");
   if (hero && !hero.querySelector(".signal-cover"))
     hero.insertAdjacentHTML("beforeend", signalCover());
@@ -59,9 +60,9 @@ function signalCover() {
     );
   }).join("");
   return (
-    '<svg aria-hidden="true" class="signal-cover" viewBox="0 0 240 200" preserveAspectRatio="xMidYMax meet"><defs><pattern id="plot-grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#c4d8ff" opacity=".34"/></pattern></defs><rect width="240" height="200" fill="url(#plot-grid)"/><g fill="none" stroke="#afc5ef" stroke-width=".9" opacity=".72">' +
+    '<svg aria-hidden="true" class="signal-cover" viewBox="0 0 240 200" preserveAspectRatio="xMidYMax meet"><defs><pattern id="plot-grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#557446" opacity=".34"/></pattern></defs><rect width="240" height="200" fill="url(#plot-grid)"/><g fill="none" stroke="#71955d" stroke-width=".9" opacity=".72">' +
     contours +
-    '</g><g fill="none" stroke="#d9e5ff" stroke-width="1.35"><path d="m139 135 13-76 13 78m-23-15 17-13-13-14 10-12-7-12m12 50-15-12 11-14-9-12 6-12m-16 65 15-10 17 13"/><path d="M151 57v-11"/><circle cx="151" cy="44" r="2.4" fill="#c6ef94" stroke="#c6ef94"/><path stroke="#c6ef94" d="M143 36a12 12 0 0 0 0 16m16-16a12 12 0 0 1 0 16m-22-22a20 20 0 0 0 0 28m28-28a20 20 0 0 1 0 28m-34-34a29 29 0 0 0 0 40m40-40a29 29 0 0 1 0 40"/></g></svg>'
+    '</g><g fill="none" stroke="#395a3e" stroke-width="1.35"><path d="m139 135 13-76 13 78m-23-15 17-13-13-14 10-12-7-12m12 50-15-12 11-14-9-12 6-12m-16 65 15-10 17 13"/><path d="M151 57v-11"/><circle cx="151" cy="44" r="2.4" fill="#488132" stroke="#488132"/><path stroke="#488132" d="M143 36a12 12 0 0 0 0 16m16-16a12 12 0 0 1 0 16m-22-22a20 20 0 0 0 0 28m28-28a20 20 0 0 1 0 28m-34-34a29 29 0 0 0 0 40m40-40a29 29 0 0 1 0 40"/></g></svg>'
   );
 }
 const navToggle = document.querySelector(".nav-switch");
