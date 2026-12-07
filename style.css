@@ -1,13 +1,25 @@
 @font-face {
   font-family: Pretendard;
   src: url("vendor/pretendard/regular.woff2") format("woff2");
-  font-weight: 400 599;
+  font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: Pretendard;
   src: url("vendor/pretendard/bold.woff2") format("woff2");
-  font-weight: 600 900;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Pretendard;
+  src: url("vendor/pretendard/medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Pretendard;
+  src: url("vendor/pretendard/semibold.woff2") format("woff2");
+  font-weight: 600;
   font-display: swap;
 }
 /* The application grid and reading widths are local. Colors and type sizes
@@ -25,8 +37,20 @@
   --positive: var(--color-green-700);
   --negative: var(--color-text-error-primary);
   --focus: var(--color-border-focus-ring);
-  --font-sans:
-    Arial, Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-sans: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  /* Shared type ramp for BoardUI, including controls rendered in portals. */
+  --reading-size: clamp(1.0625rem, 1rem + 0.22vw, 1.125rem);
+  --text-body-regular: 1rem;
+  --text-body-medium: 1rem;
+  --text-body-semibold: 1rem;
+  --text-body-regular--line-height: 1.5rem;
+  --text-body-medium--line-height: 1.5rem;
+  --text-body-semibold--line-height: 1.5rem;
+  --text-body-2-medium: 0.9375rem;
+  --text-body-2-medium--line-height: 1.375rem;
+  --text-caption-1-medium: 0.8125rem;
+  --text-caption-1-medium--line-height: 1.125rem;
+  --color-text-tertiary: #61646c;
 }
 [hidden] {
   display: none !important;
@@ -106,13 +130,15 @@ body {
   text-wrap: pretty;
 }
 #app :where(h1) {
-  font-size: var(--text-title-1-semibold);
+  font-size: clamp(1.75rem, 1.45rem + 1.2vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 #app :where(h2) {
-  font-size: var(--text-headline-semibold);
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
 }
 #app :where(h3, h4) {
-  font-size: var(--text-headline-semibold, var(--text-body-semibold));
+  font-size: 1.125rem;
 }
 #app :where(p) {
   line-height: 1.65;

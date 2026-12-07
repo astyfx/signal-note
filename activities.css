@@ -44,7 +44,7 @@
 }
 #app:not([data-view="home"])
   :is(.reader, .studio-paper, .exam-question, .exam-result, .calc-training) {
-  max-width: 860px;
+  max-width: 44rem;
   margin-inline: auto;
 }
 #app:not([data-view="home"])
@@ -60,7 +60,23 @@
   margin-block-start: 16px;
 }
 #app :is(.reader, .studio-paper, .exam-question, .calc-training) p {
+  font-size: var(--reading-size);
+  line-height: 1.8;
+}
+/* Long answer choices must wrap on phones, including inside the BoardUI RadioCard. */
+#app [data-board-control="RadioGroup"] .truncate {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  font-size: var(--reading-size);
+  line-height: 1.6;
+}
+#app :is(.reader, .studio-paper, .exam-result) :where(dd, li) {
+  font-size: var(--reading-size);
   line-height: 1.75;
+}
+.reader :is(.worked, .signal-lab) > :is(h2, h3) {
+  margin-bottom: 0.625rem;
 }
 .reader .worked,
 .reader .signal-lab,
