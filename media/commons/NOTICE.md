@@ -1,0 +1,6 @@
+# Wikimedia Commons images
+
+- `lc-sc-connectors.jpg` is [Lc-sc-fiber-connectors.jpg](https://commons.wikimedia.org/w/index.php?title=File:Lc-sc-fiber-connectors.jpg&oldid=1219491045) by Poil, licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The original JPEG is included without changes.
+- `otdr-device.jpg` is [OTDR - Yokogawa AQ7270 - 1.jpg](https://commons.wikimedia.org/w/index.php?title=File:OTDR_-_Yokogawa_AQ7270_-_1.jpg&oldid=1253367898) by Electron, licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The original JPEG is included without changes.
+- `otdr-trace.jpg` is [OTDR trace data (5295373333).jpg](https://commons.wikimedia.org/w/index.php?title=File:OTDR_trace_data_(5295373333).jpg&oldid=1182473320) by OLC Fiber, licensed under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The original JPEG is included without changes.
+- `optical-power-meter.jpg` is [Optical power meter.jpg](https://commons.wikimedia.org/w/index.php?title=File:Optical_power_meter.jpg&oldid=1309417034) by Shyamal, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The JPEG was resized to 853 × 1,140 pixels and remains under the same license.

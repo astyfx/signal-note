@@ -87,7 +87,8 @@
   padding-block: 18px;
   border-block-start: 1px solid var(--line);
 }
-.reader label,
+.reader > label,
+.reader .signal-lab > label,
 .studio-form label,
 .calc-training label {
   display: grid;
@@ -199,60 +200,55 @@
   }
 }
 
+#app[data-view="lessons"] { container: lesson-room / inline-size; }
 .classroom-layout {
   display: grid;
-  grid-template-columns: minmax(0, 44rem) minmax(13rem, 17rem);
+  grid-template: "content guide" auto / minmax(0, 46rem) minmax(12rem, 15rem);
   align-items: start;
   justify-content: center;
-  gap: clamp(24px, 3vw, 48px);
+  gap: clamp(20px, 2.5vw, 36px);
 }
 #app .classroom-layout .reader {
+  grid-area: content;
   min-width: 0;
   width: 100%;
+  max-width: 46rem;
   margin: 0;
 }
 .classroom-rail {
+  grid-area: guide;
   position: sticky;
-  top: 24px;
+  top: 20px;
   min-width: 0;
 }
 .classroom-guide {
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-2lg);
-  background: var(--surface);
+  border-inline-start: 1px solid var(--line);
+  padding: 4px 0 4px 16px;
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
 }
-.classroom-guide small,
-.lesson-listen small {
-  color: var(--muted);
-}
-#app .classroom-guide h2 {
-  font-size: 1rem;
-  margin: 4px 0 12px;
-}
-.classroom-guide ol {
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 4px;
-  list-style: none;
-}
+.guide-heading { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+#app .guide-heading h2 { font-size: 1rem; margin: 0; }
+.guide-count, .lesson-listen small { color: var(--muted); font-size: .8125rem; }
+.guide-count { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.classroom-guide ol { list-style: none; display: grid; gap: 2px; padding: 0; margin: 12px 0 0; }
+.classroom-guide li { min-width: 0; }
 .classroom-guide li button {
-  height: auto;
-  min-height: 32px;
-  text-align: start;
-  white-space: normal;
+  display: block; width: 100%; min-height: 38px; text-align: start;
+  padding: 6px 12px; border-inline-start: 3px solid transparent;
+  font: inherit; font-size: .9375rem; line-height: 1.5; color: var(--muted); background: transparent;
 }
-.adjacent-lessons {
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  display: grid;
-  gap: 8px;
-  font-size: 0.9rem;
-}
-.classroom-layout article > * {
-  scroll-margin-top: 16px;
+.classroom-guide li button:hover { background: var(--color-background-secondary-default); }
+.classroom-guide li button[aria-current="step"] { border-color: var(--accent); background: var(--tint); color: var(--accent-strong); font-weight: 600; }
+.classroom-guide li button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.classroom-layout article > * { scroll-margin-top: 20px; }
+.guide-toggle { display: none; }
+@container lesson-room (max-width: 54rem) {
+  .classroom-layout { grid-template: "guide" auto "content" auto / minmax(0, 46rem); gap: 16px; }
+  .classroom-rail { position: static; }
+  .classroom-guide { max-height: none; overflow: visible; padding: 8px 0; border: 0; border-block: 1px solid var(--line); }
+  .guide-toggle { display: block; }
+  #app .guide-heading h2, .guide-items:not(.expanded) { display: none; }
 }
 .field-scene {
   border: 1px solid var(--line);
@@ -273,18 +269,6 @@
 }
 .lesson-listen:empty {
   display: none;
-}
-@media (max-width: 1100px) {
-  .classroom-layout {
-    grid-template-columns: minmax(0, 44rem);
-  }
-  .classroom-rail {
-    position: static;
-  }
-  .classroom-guide ol {
-    display: flex;
-    flex-wrap: wrap;
-  }
 }
 .catalog-activity {
   display: block;
@@ -331,33 +315,10 @@
   max-width: 18px;
   margin: 0;
 }
-.guide-toggle {
-  display: none;
-}
-@media (max-width: 1100px) {
-  .classroom-rail {
-    grid-row: 1;
-  }
-  .guide-toggle {
-    display: block;
-  }
-  .classroom-guide {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0 8px;
-    padding: 6px 12px;
-  }
-  #app .classroom-guide h2 {
-    display: none;
-  }
-  .classroom-guide .guide-items {
-    display: none;
-    width: 100%;
-    padding: 8px 0;
-  }
-  .classroom-guide .guide-items.expanded {
-    display: block;
-  }
-}
+.speech-reading audio { width: 100%; margin-top: 12px; }
+.speech-reading .speech-plot { margin-top: 14px; padding: 12px; background: #18283c; border-radius: 10px; color: #d8e4f1; }
+.speech-plot svg { width: 100%; display: block; }
+.speech-grid { stroke: #50667d; stroke-width: 1; }
+.speech-axis { fill: #d8e4f1; font: 12px var(--font-sans); }
+.speech-trace { fill: none; stroke: #83d2cd; stroke-width: 1.4; }
+.speech-plot circle { fill: #f9d787; }

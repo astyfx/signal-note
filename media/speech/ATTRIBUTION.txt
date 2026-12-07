@@ -1,0 +1,6 @@
+Free Spoken Digit Dataset (FSDD), v1.0.10, recording 7_jackson_0.wav, speaker jackson.
+https://github.com/Jakobovski/free-spoken-digit-dataset/tree/v1.0.10
+Original recording and adaptations licensed under Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+7_jackson_0.wav is the unchanged source recording.
+7_jackson_0_3bit.wav rounds the original signed PCM samples to multiples of 8192 (codes -4 to +3) at the original rate, stored in a 16-bit WAV container. The plotted excerpt uses samples 560 through 639 of each file.

@@ -104,16 +104,7 @@ function render() {
   BoardUI.mountStudyViews(app, studyView);
   if (page === 1 && (primerId !== null || reading !== null)) {
     const intro = primerId !== null;
-    const ids = intro ? primerUnits.map((_, i) => i) : listIds(topic);
     const id = intro ? primerId : reading;
-    const pos = ids.indexOf(id);
-    const titleAt = (i) => (intro ? primerUnits[i].title : lessons[i][1]);
-    const links = [pos - 1, pos + 1]
-      .filter((n) => n >= 0 && n < ids.length)
-      .map((n) => ({
-        title: (n < pos ? "이전 · " : "다음 · ") + titleAt(ids[n]),
-        href: "#" + (intro ? "primer" : "lessons") + "/" + ids[n],
-      }));
     BoardUI.mountClassroom(app, {
       previous: state.casePredictions?.[id],
       record: (choice) => {
@@ -122,12 +113,7 @@ function render() {
         else state.casePredictions[id] = choice;
         save();
       },
-      title: titleAt(id),
       body: intro ? primerUnits[id].idea : lessons[id][2],
-      group: intro ? "첫걸음" : subjects[topic],
-      index: pos,
-      total: ids.length,
-      links,
     });
   }
   applyTheme();
@@ -157,7 +143,17 @@ function mark(i) {
     ? state.marks.filter((v) => v !== i)
     : [...state.marks, i];
   save();
-  render();
+  const bookmark = app.querySelector("[data-lesson-bookmark]");
+  if (!bookmark) return;
+  bookmark.innerHTML = lessonBookmark(i);
+  BoardUI.update(bookmark);
+  bookmark.querySelector("button")?.focus({ preventScroll: true });
+}
+function lessonBookmark(i) {
+  return btn(
+    state.marks.includes(i) ? "북마크 해제" : "북마크",
+    "mark(" + i + ")",
+  );
 }
 const lessonOrders = new Map();
 function checkLesson(i, choice) {
@@ -165,8 +161,15 @@ function checkLesson(i, choice) {
   state.lessonChecks[i] = choice;
   if (choice === 0 && !state.done.includes(i)) state.done.push(i);
   save();
-  render();
-  document.getElementById("lesson-feedback")?.focus({ preventScroll: true });
+  const check = app.querySelector("[data-lesson-check]");
+  if (!check) return;
+  check.innerHTML = knowledgeCheck(i);
+  if (choice === 0) {
+    const bar = app.querySelector(".plan-return");
+    if (bar) bar.outerHTML = planReturnBar();
+  }
+  applyTheme();
+  check.querySelector("#lesson-feedback")?.focus({ preventScroll: true });
 }
 function knowledgeCheck(i) {
   const [, , , prompt, answers, explanation] = lessons[i];
@@ -201,7 +204,7 @@ function knowledgeCheck(i) {
     )
     .join("");
   return (
-    '<section class="worked"><h3>개념 확인</h3><p>' +
+    '<h3>개념 확인</h3><p>' +
     esc(prompt) +
     '</p><div class="d-grid gap-2">' +
     choices +
@@ -214,8 +217,7 @@ function knowledgeCheck(i) {
         (passed ? "정답입니다. 이 강의를 완료했습니다." : "다시 풀어보세요.") +
         "</strong><p>" +
         esc(explanation) +
-        "</p></div>") +
-    "</section>"
+        "</p></div>")
   );
 }
 function theory() {
@@ -235,11 +237,11 @@ function theory() {
       done: state.primerDone.includes(i),
       open: () => openPrimer(i),
     })),
-    rows: listIds(topic).map((id, index) => ({
+    rows: lessons.map(([subject, title, body], id) => ({
       id,
-      index: index + 1,
-      title: lessons[id][1],
-      body: lessons[id][2],
+      subject,
+      title,
+      body,
       activity: BoardUI.lessonActivity(id) || "조작 실험",
       done: state.done.includes(id),
       marked: state.marks.includes(id),
@@ -266,17 +268,16 @@ function reader(i) {
     ids.length
   }강</small></div><article class="reader"><div class="headline"><h1>${esc(
     t,
-  )}</h1>${btn(
-    state.marks.includes(i) ? "북마크 해제" : "북마크",
-    "mark(" + i + ")",
-  )}</div><h2 class="lesson-concept-heading">핵심 개념</h2><p class="lesson-concept">${esc(body)}</p>${lessonGlossary(
+  )}</h1><span data-lesson-bookmark>${lessonBookmark(
+    i,
+  )}</span></div><h2 class="lesson-concept-heading">핵심 개념</h2><p class="lesson-concept">${esc(body)}</p>${lessonGlossary(
     t,
     body,
-  )}${BoardUI.lessonActivity(i) ? `<div data-lesson-media="${i}"></div>` : interactiveLesson(i)}${
+  )}<div data-source-lesson="${i}"></div>${BoardUI.lessonActivity(i) ? `<div data-lesson-media="${i}"></div>` : interactiveLesson(i)}${
     n === ids.length - 1 ? subjectExtension(s) : ""
-  }<div data-source-lesson="${i}"></div>${knowledgeCheck(
+  }<section class="worked" data-lesson-check>${knowledgeCheck(
     i,
-  )}<label>내 학습 메모<textarea placeholder="헷갈린 개념이나 풀이를 기록하세요." oninput="state.notes[${i}]=this.value;save()">${esc(
+  )}</section><label>내 학습 메모<textarea placeholder="헷갈린 개념이나 풀이를 기록하세요." oninput="state.notes[${i}]=this.value;save()">${esc(
     state.notes[i] || "",
   )}</textarea></label><div class="row">${
     n + 1 < ids.length
