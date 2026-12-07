@@ -1,0 +1,95 @@
+.field-experiment {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-2lg, 12px);
+  overflow: hidden;
+  padding: clamp(14px, 2.4vw, 24px);
+  background: var(--surface);
+  display: grid;
+  gap: 14px;
+}
+.field-experiment h2,
+.field-experiment p {
+  margin: 0;
+}
+.field-graphic {
+  background: #f2f7fa;
+  border-radius: 8px;
+  color: #244461;
+  overflow: hidden;
+}
+.field-graphic svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.field-graphic text {
+  font: 600 16px var(--font-sans);
+  fill: #244461;
+}
+.field-graphic .field-big {
+  font-size: 29px;
+}
+.field-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+}
+.field-controls > [data-rac] {
+  flex: 1 1 230px;
+  min-width: 0;
+}
+.field-controls > button {
+  flex: 0 0 auto;
+}
+.field-segment {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+  max-width: 100%;
+}
+.field-segment strong {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.field-result {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.field-envelope {
+  display: flex;
+  gap: 3px;
+  align-items: stretch;
+  padding: 32px 10px;
+  min-height: 156px;
+}
+.field-envelope span {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border-radius: 4px;
+  padding: 4px;
+  min-width: 0;
+  flex-basis: 40px;
+  color: #193b50;
+  font-size: clamp(0.72rem, 2.6vw, 1rem);
+}
+.field-envelope small {
+  display: block;
+  font-size: 0.85em;
+}
+@media (max-width: 530px) {
+  .field-controls {
+    gap: 12px;
+  }
+  .field-controls > [data-rac] {
+    flex-basis: 100%;
+  }
+  .field-graphic text {
+    font-size: 19px;
+  }
+  .field-graphic .field-big {
+    font-size: 29px;
+  }
+}

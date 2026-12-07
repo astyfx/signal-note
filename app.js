@@ -85,6 +85,7 @@ function route() {
   window.scrollTo(0, 0);
 }
 function render() {
+  BoardUI.releaseClassroom();
   BoardUI.releaseStudyViews();
   studyView = null;
   BoardUI.renderShell(page, tabs, routes);
@@ -101,6 +102,34 @@ function render() {
   if (page === 0) app.insertAdjacentHTML("beforeend", transferPanel());
   else app.insertAdjacentHTML("beforeend", planReturnBar());
   BoardUI.mountStudyViews(app, studyView);
+  if (page === 1 && (primerId !== null || reading !== null)) {
+    const intro = primerId !== null;
+    const ids = intro ? primerUnits.map((_, i) => i) : listIds(topic);
+    const id = intro ? primerId : reading;
+    const pos = ids.indexOf(id);
+    const titleAt = (i) => (intro ? primerUnits[i].title : lessons[i][1]);
+    const links = [pos - 1, pos + 1]
+      .filter((n) => n >= 0 && n < ids.length)
+      .map((n) => ({
+        title: (n < pos ? "이전 · " : "다음 · ") + titleAt(ids[n]),
+        href: "#" + (intro ? "primer" : "lessons") + "/" + ids[n],
+      }));
+    BoardUI.mountClassroom(app, {
+      previous: state.casePredictions?.[id],
+      record: (choice) => {
+        state.casePredictions ||= {};
+        if (choice === null) delete state.casePredictions[id];
+        else state.casePredictions[id] = choice;
+        save();
+      },
+      title: titleAt(id),
+      body: intro ? primerUnits[id].idea : lessons[id][2],
+      group: intro ? "첫걸음" : subjects[topic],
+      index: pos,
+      total: ids.length,
+      links,
+    });
+  }
   applyTheme();
 }
 function activityHeader(index, title, description, stats = []) {
@@ -211,6 +240,7 @@ function theory() {
       index: index + 1,
       title: lessons[id][1],
       body: lessons[id][2],
+      activity: BoardUI.lessonActivity(id) || "조작 실험",
       done: state.done.includes(id),
       marked: state.marks.includes(id),
       open: () => readLesson(id),
@@ -239,10 +269,10 @@ function reader(i) {
   )}</h1>${btn(
     state.marks.includes(i) ? "북마크 해제" : "북마크",
     "mark(" + i + ")",
-  )}</div><h2>핵심 개념</h2><p>${esc(body)}</p>${lessonGlossary(
+  )}</div><h2 class="lesson-concept-heading">핵심 개념</h2><p class="lesson-concept">${esc(body)}</p>${lessonGlossary(
     t,
     body,
-  )}${interactiveLesson(i)}${
+  )}${BoardUI.lessonActivity(i) ? `<div data-lesson-media="${i}"></div>` : interactiveLesson(i)}${
     n === ids.length - 1 ? subjectExtension(s) : ""
   }${knowledgeCheck(
     i,

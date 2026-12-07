@@ -105,3 +105,205 @@
   min-height: 132px;
   gap: 12px;
 }
+
+.learning-focus {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: stretch;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+.next-activity,
+.transfer-preview {
+  min-width: 0;
+  padding: clamp(18px, 3vw, 32px);
+}
+.next-activity {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.next-activity h2 {
+  margin: 6px 0 12px;
+}
+.next-activity p:not(.lesson-context),
+.transfer-preview > p,
+.featured-lab p {
+  color: var(--muted);
+  margin: 0;
+  max-width: 50ch;
+}
+.lesson-context {
+  margin: 0;
+  color: var(--accent-strong);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.transfer-preview {
+  background: var(--color-background-secondary-default);
+  border-inline-start: 1px solid var(--line);
+}
+.preview-title,
+.preview-adjust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.preview-title h2 {
+  margin: 0;
+}
+.transfer-preview > p {
+  margin-top: 4px;
+}
+.transfer-plot {
+  margin: 14px 0 10px;
+  background: #18283c;
+  border-radius: 9px;
+  padding: 10px 14px 9px;
+  color: #edf5ff;
+}
+.transfer-plot svg {
+  width: 100%;
+  height: 112px;
+  display: block;
+  overflow: visible;
+}
+.transfer-plot text {
+  font: 12px var(--font-sans);
+  fill: #d8e4f1;
+}
+.transfer-plot figcaption {
+  font-size: 0.82rem;
+  color: #d8e4f1;
+}
+.plot-grid {
+  fill: none;
+  stroke: #61738a;
+  stroke-width: 0.7;
+}
+.plot-fill {
+  fill: #6ea6d6;
+  opacity: 0.18;
+}
+.plot-line {
+  fill: none;
+  stroke: #9cdef3;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.transfer-plot circle {
+  stroke: #18283c;
+  stroke-width: 2;
+  fill: #ffe18e;
+}
+.preview-adjust output {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.preview-adjust b {
+  font-size: 1.12rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.featured-lab {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.lab-cover {
+  display: block;
+  width: 100%;
+  height: 96px;
+}
+.lab-cover.wave {
+  color: #205675;
+  background: #e1f1f6;
+}
+.lab-cover.optic {
+  color: #674c77;
+  background: #f1eaf6;
+}
+.lab-cover.network {
+  color: #366352;
+  background: #e6f1e9;
+}
+.lab-cover text {
+  font: 12px var(--font-sans);
+  fill: currentColor;
+}
+.lab-guide {
+  fill: none;
+  stroke: currentColor;
+  opacity: 0.4;
+}
+.featured-lab > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 7px;
+  padding: 15px;
+}
+.featured-lab h3 {
+  margin: 0;
+}
+.featured-lab p {
+  flex: 1;
+  margin: 0 0 6px;
+}
+@media (max-width: 1000px) {
+  .learning-focus {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+  .next-activity,
+  .transfer-preview {
+    padding: 18px;
+  }
+}
+@media (max-width: 720px) {
+  .learning-focus {
+    grid-template-columns: 1fr;
+  }
+  .transfer-preview {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--line);
+  }
+  .next-activity {
+    gap: 14px;
+  }
+  .featured-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(80%, 290px);
+    padding-block-end: 5px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+  }
+  .featured-lab {
+    scroll-snap-align: start;
+  }
+  .featured-lab > div {
+    padding: 12px;
+  }
+  .transfer-plot {
+    padding: 8px 10px;
+  }
+  .featured-lab p {
+    margin-bottom: 2px;
+  }
+}

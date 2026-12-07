@@ -1,0 +1,75 @@
+.primer-media {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-2lg, 12px);
+  overflow: hidden;
+  background: var(--surface);
+  padding: clamp(14px, 3vw, 24px);
+  display: grid;
+  gap: 14px;
+}
+.primer-media header {
+  display: grid;
+  gap: 6px;
+}
+#app .primer-media header p,
+#app .primer-media .primer-result {
+  margin: 0;
+}
+.primer-plot {
+  border: 1px solid #d6e1ed;
+  border-radius: 10px;
+  background-color: #f2f7fc;
+  background-image: radial-gradient(#cfdae7 0.75px, transparent 0.75px);
+  background-size: 12px 12px;
+}
+.primer-plot svg {
+  width: 100%;
+  max-height: 208px;
+  display: block;
+}
+.primer-plot text {
+  font-family: inherit;
+  fill: #203957;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.primer-plot .plot-note {
+  fill: #465b72;
+  font-size: 14px;
+  font-weight: 500;
+}
+.primer-control,
+.primer-actions,
+.primer-dial {
+  display: flex;
+  align-items: center;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+}
+.primer-control {
+  justify-content: space-between;
+}
+.primer-dial {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.primer-dial output {
+  min-width: 5em;
+  text-align: end;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+#app .primer-media .primer-result {
+  padding-block-start: 12px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 520px) {
+  .primer-control {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .primer-plot text {
+    font-size: 17px;
+  }
+}

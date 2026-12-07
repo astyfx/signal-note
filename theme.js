@@ -10,7 +10,7 @@ new MutationObserver((records) => {
       Array.from(record.addedNodes).some((node) => {
         if (!(node instanceof HTMLElement)) return false;
         const boundary = node.closest(
-          "[data-board-content],[data-board-control],[data-board-view]",
+          "[data-board-content],[data-board-control],[data-board-view],[data-classroom-control]",
         );
         return (
           (!boundary || boundary.hasAttribute("data-board-content")) &&
