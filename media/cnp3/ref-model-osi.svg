@@ -1,0 +1,715 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid" id="svg2" style="fill-rule:evenodd">
+  <defs id="defs4">
+    <marker orient="auto" refY="0.0" refX="0.0" id="Arrow1Mend" style="overflow:visible;">
+      <path id="path7280" d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z " style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none;" transform="scale(0.4) rotate(180) translate(10,0)" />
+    </marker>
+    <marker orient="auto" refY="0.0" refX="0.0" id="Arrow2Lstart" style="overflow:visible">
+      <path id="path7289" style="font-size:12.0;fill-rule:evenodd;stroke-width:0.62500000;stroke-linejoin:round" d="M 8.7185878,4.0337352 L -2.2072895,0.016013256 L 8.7185884,-4.0017078 C 6.9730900,-1.6296469 6.9831476,1.6157441 8.7185878,4.0337352 z " transform="scale(1.1) translate(1,0)" />
+    </marker>
+    <marker orient="auto" refY="0.0" refX="0.0" id="Arrow2Mstart" style="overflow:visible">
+      <path id="path7295" style="font-size:12.0;fill-rule:evenodd;stroke-width:0.62500000;stroke-linejoin:round" d="M 8.7185878,4.0337352 L -2.2072895,0.016013256 L 8.7185884,-4.0017078 C 6.9730900,-1.6296469 6.9831476,1.6157441 8.7185878,4.0337352 z " transform="scale(0.6) translate(0,0)" />
+    </marker>
+    <marker orient="auto" refY="0.0" refX="0.0" id="Arrow1Mstart" style="overflow:visible">
+      <path id="path7277" d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z " style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none" transform="scale(0.4) translate(10,0)" />
+    </marker>
+    <marker orient="auto" refY="0.0" refX="0.0" id="Arrow1Lstart" style="overflow:visible">
+      <path id="path7271" d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z " style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none" transform="scale(0.8) translate(12.5,0)" />
+    </marker>
+    </defs>
+  <text xml:space="preserve" style="font-size:14px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;text-align:start;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;font-family:sans-serif;-inkscape-font-specification:FreeSans Bold" x="37.5" y="191.875" id="text5459"><tspan id="tspan5461" x="37.5" y="191.875" /></text>
+  <g id="g11075">
+    <g transform="matrix(0.02064173,0,0,0.01842173,15.958273,81.457643)" id="g421" style="visibility:visible">
+      <g id="g425">
+        <g id="g429">
+          <g style="fill:none;stroke:#000000;stroke-width:35" id="g431">
+            <path style="fill:none" d="m 343,6372 c -2,0 -4,2 -4,4 l 0,1200 c 0,2 2,5 4,5 l 6192,0 c 2,0 5,-3 5,-5 l 0,-1200 c 0,-2 -3,-4 -5,-4 l -6192,0" id="path433" />
+          </g>
+          <g style="fill:none;stroke:none" id="g435">
+            <rect x="339" y="6372" width="6201" height="1209" id="rect437" />
+          </g>
+          <g id="g439" />
+        </g>
+      </g>
+      <g id="g441">
+        <g id="g445">
+          <g style="fill:none;stroke:none" id="g447">
+            <rect x="334" y="6553" width="6210" height="847" id="rect449" />
+            <rect x="335" y="6553" width="6210" height="847" id="rect451" />
+          </g>
+          <g id="g453">
+            <g style="font-size:706px;font-weight:400;font-family:sans-serif" id="g455">
+              <g style="fill:none;stroke:none" id="g457">
+                <text id="text459">
+                  <tspan x="1261 1731 2125 2476 2832 2988 3340 3733 3890 4085 4241 4635 4991 5380" y="7191" id="tspan461">물리</tspan>
+                </text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="matrix(0.02064173,0,0,0.01842173,15.400946,79.457643)" id="g463" style="visibility:visible">
+      <g id="g467">
+        <g id="g471">
+          <g style="fill:none;stroke:#000000;stroke-width:35" id="g473">
+            <path style="fill:none" d="m 21219,6460 c -2,0 -4,2 -4,4 l 0,1112 c 0,2 2,5 4,5 l 6192,0 c 2,0 5,-3 5,-5 l 0,-1112 c 0,-2 -3,-4 -5,-4 l -6192,0" id="path475" />
+          </g>
+          <g style="fill:none;stroke:none" id="g477">
+            <rect x="21215" y="6460" width="6201" height="1121" id="rect479" />
+          </g>
+          <g id="g481" />
+        </g>
+      </g>
+      <g id="g483">
+        <g id="g487">
+          <g style="fill:none;stroke:none" id="g489">
+            <rect x="21210" y="6597" width="6210" height="847" id="rect491" />
+            <rect x="21211" y="6597" width="6210" height="847" id="rect493" />
+          </g>
+          <g id="g495">
+            <g style="font-size:706px;font-weight:400;font-family:sans-serif" id="g497">
+              <g style="fill:none;stroke:none" id="g499">
+                <text id="text501">
+                  <tspan x="22137 22607 23001 23352 23708 23864 24216 24609 24766 24961 25117 25511 25867 26256" y="7235" id="tspan503">물리</tspan>
+                </text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="matrix(0.02064173,0,0,0.01842173,15.958273,81.457643)" id="g505" style="visibility:visible">
+      <g id="g509">
+        <g style="fill:#c0c0c0;stroke:none" id="g511">
+          <path d="m 3050,7580 c -2,0 -4,2 -4,4 l 0,530 c 0,2 2,5 4,5 l 9235,0 c 2,0 5,-3 5,-5 l 0,-530 c 0,-2 -3,-4 -5,-4 l -9235,0 z" id="path513" />
+        </g>
+        <g style="fill:none;stroke:#000000;stroke-width:35" id="g515">
+          <path style="fill:none" d="m 3050,7580 c -2,0 -4,2 -4,4 l 0,530 c 0,2 2,5 4,5 l 9235,0 c 2,0 5,-3 5,-5 l 0,-530 c 0,-2 -3,-4 -5,-4 l -9235,0" id="path517" />
+        </g>
+        <g style="fill:none;stroke:none" id="g519">
+          <rect x="3047" y="7580" width="9244" height="539" id="rect521" />
+        </g>
+        <g id="g523" />
+      </g>
+    </g>
+    <g transform="matrix(0.02064173,0,0,0.01842173,15.958273,81.457643)" id="g525" style="visibility:visible">
+      <g id="g529">
+        <g style="fill:none;stroke:#000000;stroke-width:35" id="g531">
+          <path style="fill:none" d="m 340,5846 0,-35" id="path533" />
+          <path style="fill:none" d="m 340,5776 0,-35" id="path535" />
+          <path style="fill:none" d="m 340,5706 0,-35" id="path537" />
+          <path style="fill:none" d="m 341,5636 0,-35" id="path539" />
+          <path style="fill:none" d="m 341,5566 0,-35" id="path541" />
+          <path style="fill:none" d="m 341,5496 0,-35" id="path543" />
+          <path style="fill:none" d="m 341,5426 0,-35" id="path545" />
+          <path style="fill:none" d="m 341,5356 0,-35" id="path547" />
+          <path style="fill:none" d="m 341,5286 1,-35" id="path549" />
+          <path style="fill:none" d="m 342,5216 0,-35" id="path551" />
+          <path style="fill:none" d="m 342,5146 0,-35" id="path553" />
+          <path style="fill:none" d="m 342,5076 0,-35" id="path555" />
+          <path style="fill:none" d="m 342,5006 0,-35" id="path557" />
+          <path style="fill:none" d="m 342,4936 1,-35" id="path559" />
+          <path style="fill:none" d="m 343,4866 0,-35" id="path561" />
+          <path style="fill:none" d="m 343,4796 0,-35" id="path563" />
+          <path style="fill:none" d="m 343,4726 0,-35" id="path565" />
+          <path style="fill:none" d="m 343,4656 0,-35" id="path567" />
+          <path style="fill:none" d="m 343,4586 0,-35" id="path569" />
+          <path style="fill:none" d="m 344,4516 0,-35" id="path571" />
+          <path style="fill:none" d="m 344,4446 0,-35" id="path573" />
+          <path style="fill:none" d="m 344,4376 0,-25" id="path575" />
+        </g>
+        <g id="g577" />
+      </g>
+    </g>
+    <g transform="matrix(0.02064173,0,0,0.01842173,15.958273,81.457643)" id="g579" style="visibility:visible">
+      <g id="g583">
+        <g style="fill:none;stroke:#000000;stroke-width:35" id="g585">
+          <path style="fill:none" d="m 6540,5846 0,-35" id="path587" />
+          <path style="fill:none" d="m 6540,5776 0,-35" id="path589" />
+          <path style="fill:none" d="m 6540,5706 0,-35" id="path591" />
+          <path style="fill:none" d="m 6541,5636 0,-35" id="path593" />
+          <path style="fill:none" d="m 6541,5566 0,-35" id="path595" />
+          <path style="fill:none" d="m 6541,5496 0,-35" id="path597" />
+          <path style="fill:none" d="m 6541,5426 0,-35" id="path599" />
+          <path style="fill:none" d="m 6541,5356 0,-35" id="path601" />
+          <path style="fill:none" d="m 6541,5286 1,-35" id="path603" />
+          <path style="fill:none" d="m 6542,5216 0,-35" id="path605" />
+          <path style="fill:none" d="m 6542,5146 0,-35" id="path607" />
+          <path style="fill:none" d="m 6542,5076 0,-35" id="path609" />
+          <path style="fill:none" d="m 6542,5006 0,-35" id="path611" />
+          <path style="fill:none" d="m 6542,4936 1,-35" id="path613" />
+          <path style="fill:none" d="m 6543,4866 0,-35" id="path615" />
+          <path style="fill:none" d="m 6543,4796 0,-35" id="path617" />
+          <path style="fill:none" d="m 6543,4726 0,-35" id="path619" />
+          <path style="fill:none" d="m 6543,4656 0,-35" id="path621" />
+          <path style="fill:none" d="m 6543,4586 0,-35" id="path623" />
+          <path style="fill:none" d="m 6544,4516 0,-35" id="path625" />
+          <path style="fill:none" d="m 6544,4446 0,-35" id="path627" />
+          <path style="fill:none" d="m 6544,4376 0,-25" id="path629" />
+        </g>
+        <g id="g631" />
+      </g>
+    </g>
+    <g transform="matrix(0.02064173,0,0,0.01842173,15.958273,79.457643)" id="g633" style="visibility:visible">
+      <g id="g637">
+        <g style="fill:none;stroke:#000000;stroke-width:35" id="g639">
+          <path style="fill:none" d="m 27413,5846 0,-35" id="path641" />
+          <path style="fill:none" d="m 27413,5776 0,-35" id="path643" />
+          <path style="fill:none" d="m 27413,5706 1,-35" id="path645" />
+          <path style="fill:none" d="m 27414,5636 0,-35" id="path647" />
+          <path style="fill:none" d="m 27414,5566 0,-35" id="path649" />
+          <path style="fill:none" d="m 27414,5496 0,-35" id="path651" />
+          <path style="fill:none" d="m 27414,5426 1,-35" id="path653" />
+          <path style="fill:none" d="m 27415,5356 0,-35" id="path655" />
+          <path style="fill:none" d="m 27415,5286 0,-35" id="path657" />
+          <path style="fill:none" d="m 27415,5216 0,-35" id="path659" />
+          <path style="fill:none" d="m 27415,5146 0,-35" id="path661" />
+          <path style="fill:none" d="m 27416,5076 0,-35" id="path663" />
+          <path style="fill:none" d="m 27416,5006 0,-35" id="path665" />
+          <path style="fill:none" d="m 27416,4936 0,-35" id="path667" />
+          <path style="fill:none" d="m 27416,4866 0,-35" id="path669" />
+          <path style="fill:none" d="m 27417,4796 0,-35" id="path671" />
+          <path style="fill:none" d="m 27417,4726 0,-35" id="path673" />
+          <path style="fill:none" d="m 27417,4656 0,-35" id="path675" />
+          <path style="fill:none" d="m 27417,4586 0,-35" id="path677" />
+          <path style="fill:none" d="m 27417,4516 1,-35" id="path679" />
+          <path style="fill:none" d="m 27418,4446 0,-35" id="path681" />
+          <path style="fill:none" d="m 27418,4376 0,-25" id="path683" />
+        </g>
+        <g id="g685" />
+      </g>
+    </g>
+    <g transform="matrix(0.02064173,0,0,0.01842173,15.958273,81.457643)" id="g687" style="visibility:visible">
+      <g id="g691">
+        <g id="g695">
+          <g style="fill:none;stroke:#000000;stroke-width:35" id="g697">
+            <path style="fill:none" d="m 343,5115 c -2,0 -4,2 -4,4 l 0,1200 c 0,2 2,5 4,5 l 6192,0 c 2,0 5,-3 5,-5 l 0,-1200 c 0,-2 -3,-4 -5,-4 l -6192,0" id="path699" />
+          </g>
+          <g style="fill:none;stroke:none" id="g701">
+            <rect x="339" y="5115" width="6201" height="1209" id="rect703" />
+          </g>
+          <g id="g705" />
+        </g>
+      </g>
+      <g id="g707">
+        <g id="g711">
+          <g style="fill:none;stroke:none" id="g713">
+            <rect x="334" y="5296" width="6210" height="847" id="rect715" />
+            <rect x="335" y="5296" width="6210" height="847" id="rect717" />
+          </g>
+          <g id="g719">
+            <g style="font-size:706px;font-weight:400;font-family:sans-serif" id="g721">
+              <g style="fill:none;stroke:none" id="g723">
+                <text id="text725">
+                  <tspan x="2162 2670 3064 3263 3652 3809 3965 4359" y="5934" id="tspan727">데이터 링크</tspan>
+                </text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="matrix(0.02064173,0,0,0.01842173,15.958273,79.457643)" id="g729" style="visibility:visible">
+      <g id="g733">
+        <g id="g737">
+          <g style="fill:none;stroke:#000000;stroke-width:35" id="g739">
+            <path style="fill:none" d="m 21192,5203 c -2,0 -4,2 -4,4 l 0,1200 c 0,2 2,5 4,5 l 6192,0 c 2,0 5,-3 5,-5 l 0,-1200 c 0,-2 -3,-4 -5,-4 l -6192,0" id="path741" />
+          </g>
+          <g style="fill:none;stroke:none" id="g743">
+            <rect x="21188" y="5203" width="6201" height="1209" id="rect745" />
+          </g>
+          <g id="g747" />
+        </g>
+      </g>
+      <g id="g749">
+        <g id="g753">
+          <g style="fill:none;stroke:none" id="g755">
+            <rect x="21183" y="5384" width="6210" height="847" id="rect757" />
+            <rect x="21184" y="5384" width="6210" height="847" id="rect759" />
+          </g>
+          <g id="g761">
+            <g style="font-size:706px;font-weight:400;font-family:sans-serif" id="g763">
+              <g style="fill:none;stroke:none" id="g765">
+                <text id="text767">
+                  <tspan x="23011 23519 23913 24112 24501 24658 24814 25208" y="6022" id="tspan769">데이터 링크</tspan>
+                </text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="matrix(0.02064173,0,0,0.01842173,15.958273,79.457643)" id="g833" style="visibility:visible">
+      <g id="g837">
+        <g id="g841">
+          <g style="fill:none;stroke:#000000;stroke-width:35" id="g843">
+            <path style="fill:none" d="m 21192,3995 c -2,0 -4,2 -4,4 l 0,1200 c 0,2 2,5 4,5 l 6192,0 c 2,0 5,-3 5,-5 l 0,-1200 c 0,-2 -3,-4 -5,-4 l -6192,0" id="path845" />
+          </g>
+          <g style="fill:none;stroke:none" id="g847">
+            <rect x="21188" y="3995" width="6201" height="1209" id="rect849" />
+          </g>
+          <g id="g851" />
+        </g>
+      </g>
+      <g id="g853">
+        <g id="g857">
+          <g style="fill:none;stroke:none" id="g859">
+            <rect x="21183" y="4176" width="6210" height="847" id="rect861" />
+            <rect x="21184" y="4176" width="6210" height="847" id="rect863" />
+          </g>
+          <g id="g865">
+            <g style="font-size:706px;font-weight:400;font-family:sans-serif" id="g867">
+              <g style="fill:none;stroke:none" id="g869">
+                <text id="text871">
+                  <tspan x="22992 23500 23894 24093 24601 24994 25227" y="4814" id="tspan873">네트워크</tspan>
+                </text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="matrix(0.02064173,0,0,0.01842173,15.958273,81.457643)" id="g875" style="visibility:visible">
+      <g id="g879">
+        <g id="g883">
+          <g style="fill:none;stroke:#000000;stroke-width:35" id="g885">
+            <path style="fill:none" d="m 343,3859 c -2,0 -4,2 -4,4 l 0,1200 c 0,2 2,5 4,5 l 6192,0 c 2,0 5,-3 5,-5 l 0,-1200 c 0,-2 -3,-4 -5,-4 l -6192,0" id="path887" />
+          </g>
+          <g style="fill:none;stroke:none" id="g889">
+            <rect x="339" y="3859" width="6201" height="1209" id="rect891" />
+          </g>
+          <g id="g893" />
+        </g>
+      </g>
+      <g id="g895">
+        <g id="g899">
+          <g style="fill:none;stroke:none" id="g901">
+            <rect x="334" y="4040" width="6210" height="847" id="rect903" />
+            <rect x="335" y="4040" width="6210" height="847" id="rect905" />
+          </g>
+          <g id="g907">
+            <g style="font-size:706px;font-weight:400;font-family:sans-serif" id="g909">
+              <g style="fill:none;stroke:none" id="g911">
+                <text id="text913">
+                  <tspan x="2143 2651 3045 3244 3752 4145 4378" y="4678" id="tspan915">네트워크</tspan>
+                </text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="matrix(0.02064173,0,0,0.01842173,15.400946,81.457643)" id="g917" style="visibility:visible">
+      <g id="g921">
+        <g id="g925">
+          <g style="fill:none;stroke:#000000;stroke-width:35" id="g927">
+            <path style="fill:none" d="m 11134,6416 c -2,0 -4,2 -4,4 l 0,1112 c 0,2 2,5 4,5 l 6192,0 c 2,0 5,-3 5,-5 l 0,-1112 c 0,-2 -3,-4 -5,-4 l -6192,0" id="path929" />
+          </g>
+          <g style="fill:none;stroke:none" id="g931">
+            <rect x="11130" y="6416" width="6201" height="1121" id="rect933" />
+          </g>
+          <g id="g935" />
+        </g>
+      </g>
+      <g id="g937">
+        <g id="g941">
+          <g style="fill:none;stroke:none" id="g943">
+            <rect x="11125" y="6553" width="6210" height="847" id="rect945" />
+            <rect x="11126" y="6553" width="6210" height="847" id="rect947" />
+          </g>
+          <g id="g949">
+            <g style="font-size:706px;font-weight:400;font-family:sans-serif" id="g951">
+              <g style="fill:none;stroke:none" id="g953">
+                <text id="text955">
+                  <tspan x="12052 12522 12916 13267 13623 13779 14131 14524 14681 14876 15032 15426 15782 16171" y="7191" id="tspan957">물리</tspan>
+                </text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="matrix(0.02064173,0,0,0.01842173,15.958273,81.457643)" id="g959" style="visibility:visible">
+      <g id="g963">
+        <g style="fill:none;stroke:#000000;stroke-width:35" id="g965">
+          <path style="fill:none" d="m 11128,5802 0,-35" id="path967" />
+          <path style="fill:none" d="m 11128,5732 0,-35" id="path969" />
+          <path style="fill:none" d="m 11128,5662 1,-35" id="path971" />
+          <path style="fill:none" d="m 11129,5592 0,-35" id="path973" />
+          <path style="fill:none" d="m 11129,5522 0,-35" id="path975" />
+          <path style="fill:none" d="m 11129,5452 0,-35" id="path977" />
+          <path style="fill:none" d="m 11129,5382 1,-35" id="path979" />
+          <path style="fill:none" d="m 11130,5312 0,-35" id="path981" />
+          <path style="fill:none" d="m 11130,5242 0,-35" id="path983" />
+          <path style="fill:none" d="m 11130,5172 0,-35" id="path985" />
+          <path style="fill:none" d="m 11130,5102 0,-35" id="path987" />
+          <path style="fill:none" d="m 11131,5032 0,-35" id="path989" />
+          <path style="fill:none" d="m 11131,4962 0,-35" id="path991" />
+          <path style="fill:none" d="m 11131,4892 0,-35" id="path993" />
+          <path style="fill:none" d="m 11131,4822 0,-35" id="path995" />
+          <path style="fill:none" d="m 11132,4752 0,-35" id="path997" />
+          <path style="fill:none" d="m 11132,4682 0,-35" id="path999" />
+          <path style="fill:none" d="m 11132,4612 0,-35" id="path1001" />
+          <path style="fill:none" d="m 11132,4542 0,-35" id="path1003" />
+          <path style="fill:none" d="m 11132,4472 1,-35" id="path1005" />
+          <path style="fill:none" d="m 11133,4402 0,-35" id="path1007" />
+          <path style="fill:none" d="m 11133,4332 0,-25" id="path1009" />
+        </g>
+        <g id="g1011" />
+      </g>
+    </g>
+    <g transform="matrix(0.02064173,0,0,0.01842173,15.958273,81.457643)" id="g1013" style="visibility:visible">
+      <g id="g1017">
+        <g id="g1021">
+          <g style="fill:none;stroke:#000000;stroke-width:35" id="g1023">
+            <path style="fill:none" d="m 11107,5159 c -2,0 -4,2 -4,4 l 0,1200 c 0,2 2,5 4,5 l 6192,0 c 2,0 5,-3 5,-5 l 0,-1200 c 0,-2 -3,-4 -5,-4 l -6192,0" id="path1025" />
+          </g>
+          <g style="fill:none;stroke:none" id="g1027">
+            <rect x="11103" y="5159" width="6201" height="1209" id="rect1029" />
+          </g>
+          <g id="g1031" />
+        </g>
+      </g>
+      <g id="g1033">
+        <g id="g1037">
+          <g style="fill:none;stroke:none" id="g1039">
+            <rect x="11098" y="5340" width="6210" height="847" id="rect1041" />
+            <rect x="11099" y="5340" width="6210" height="847" id="rect1043" />
+          </g>
+          <g id="g1045">
+            <g style="font-size:706px;font-weight:400;font-family:sans-serif" id="g1047">
+              <g style="fill:none;stroke:none" id="g1049">
+                <text id="text1051">
+                  <tspan x="12926 13434 13828 14027 14416 14573 14729 15123" y="5978" id="tspan1053">데이터 링크</tspan>
+                </text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="matrix(0.02064173,0,0,0.01842173,15.958273,81.457643)" id="g1055" style="visibility:visible">
+      <g id="g1059">
+        <g id="g1063">
+          <g style="fill:none;stroke:#000000;stroke-width:35" id="g1065">
+            <path style="fill:none" d="m 11107,3951 c -2,0 -4,2 -4,4 l 0,1200 c 0,2 2,5 4,5 l 6192,0 c 2,0 5,-3 5,-5 l 0,-1200 c 0,-2 -3,-4 -5,-4 l -6192,0" id="path1067" />
+          </g>
+          <g style="fill:none;stroke:none" id="g1069">
+            <rect x="11103" y="3951" width="6201" height="1209" id="rect1071" />
+          </g>
+          <g id="g1073" />
+        </g>
+      </g>
+      <g id="g1075">
+        <g id="g1079">
+          <g style="fill:none;stroke:none" id="g1081">
+            <rect x="11098" y="4132" width="6210" height="847" id="rect1083" />
+            <rect x="11099" y="4132" width="6210" height="847" id="rect1085" />
+          </g>
+          <g id="g1087">
+            <g style="font-size:706px;font-weight:400;font-family:sans-serif" id="g1089">
+              <g style="fill:none;stroke:none" id="g1091">
+                <text id="text1093">
+                  <tspan x="12907 13415 13809 14008 14516 14909 15142" y="4770" id="tspan1095">네트워크</tspan>
+                </text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="matrix(0.02064173,0,0,0.01842173,15.958273,81.457643)" id="g1097" style="visibility:visible">
+      <g id="g1101">
+        <g style="fill:#808080;stroke:none" id="g1103">
+          <path d="m 14799,7536 c -2,0 -4,2 -4,4 l 0,530 c 0,2 2,5 4,5 l 9234,0 c 2,0 5,-3 5,-5 l 0,-530 c 0,-2 -3,-4 -5,-4 l -9234,0 z" id="path1105" />
+        </g>
+        <g style="fill:none;stroke:#000000;stroke-width:35" id="g1107">
+          <path style="fill:none" d="m 14799,7536 c -2,0 -4,2 -4,4 l 0,530 c 0,2 2,5 4,5 l 9234,0 c 2,0 5,-3 5,-5 l 0,-530 c 0,-2 -3,-4 -5,-4 l -9234,0" id="path1109" />
+        </g>
+        <g style="fill:none;stroke:none" id="g1111">
+          <rect x="14795" y="7536" width="9243" height="539" id="rect1113" />
+        </g>
+        <g id="g1115" />
+      </g>
+    </g>
+    <g transform="matrix(0.02064173,0,0,0.01842173,15.958273,81.457643)" id="g1117" style="visibility:visible">
+      <g id="g1121">
+        <g style="fill:none;stroke:#000000;stroke-width:35" id="g1123">
+          <path style="fill:none" d="m 11165,3991 3052,1212" id="path1125" />
+        </g>
+        <g id="g1127" />
+      </g>
+    </g>
+    <g transform="matrix(0.02064173,0,0,0.01842173,15.958273,81.457643)" id="g1129" style="visibility:visible">
+      <g id="g1133">
+        <g style="fill:none;stroke:#000000;stroke-width:35" id="g1135">
+          <path style="fill:none" d="M 14034,5164 17355,3986" id="path1137" />
+        </g>
+        <g id="g1139" />
+      </g>
+    </g>
+    <g transform="translate(220,36)" id="g5483">
+      <text id="text5485" y="178.69904" x="44.776699" style="font-size:14px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;text-align:start;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;font-family:sans-serif;-inkscape-font-specification:FreeSans Bold" xml:space="preserve"><tspan y="178.69904" x="44.776699" id="tspan5487">물리</tspan></text>
+      <text id="text5489" y="154.62425" x="62.049091" style="font-size:14px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;text-align:start;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;font-family:sans-serif;-inkscape-font-specification:FreeSans Bold" xml:space="preserve"><tspan y="154.62425" x="62.049091" id="tspan5491">데이터 링크</tspan></text>
+      <text id="text5493" y="131.18448" x="61.852982" style="font-size:14px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;text-align:start;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;font-family:sans-serif;-inkscape-font-specification:FreeSans Bold" xml:space="preserve"><tspan y="131.18448" x="61.852982" id="tspan5495">네트워크</tspan></text>
+    </g>
+    <g style="visibility:visible" id="g6376" transform="matrix(0.02064173,0,0,0.01842173,15.958273,37.457643)">
+      <g id="g6380">
+        <g id="g6384">
+          <g id="g6386" style="fill:none;stroke:#000000;stroke-width:35">
+            <path id="path6388" d="m 343,3859 c -2,0 -4,2 -4,4 l 0,1200 c 0,2 2,5 4,5 l 6192,0 c 2,0 5,-3 5,-5 l 0,-1200 c 0,-2 -3,-4 -5,-4 l -6192,0" style="fill:none" />
+          </g>
+          <g id="g6390" style="fill:none;stroke:none">
+            <rect id="rect6392" height="1209" width="6201" y="3859" x="339" />
+          </g>
+          <g id="g6394" />
+        </g>
+      </g>
+      <g id="g6396">
+        <g id="g6400">
+          <g id="g6402" style="fill:none;stroke:none">
+            <rect id="rect6404" height="847" width="6210" y="4040" x="334" />
+            <rect id="rect6406" height="847" width="6210" y="4040" x="335" />
+          </g>
+          <g id="g6408">
+            <g id="g6410" style="font-size:706px;font-weight:400;font-family:sans-serif">
+              <g id="g6412" style="fill:none;stroke:none">
+                <text id="text6414">
+                  <tspan id="tspan6416" y="4678" x="2143 2651 3045 3244 3752 4145 4378">네트워크</tspan>
+                </text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="matrix(0.02064173,0,0,0.01842173,445.95827,37.457643)" id="g6418" style="visibility:visible">
+      <g id="g6422">
+        <g id="g6426">
+          <g style="fill:none;stroke:#000000;stroke-width:35" id="g6428">
+            <path style="fill:none" d="m 343,3859 c -2,0 -4,2 -4,4 l 0,1200 c 0,2 2,5 4,5 l 6192,0 c 2,0 5,-3 5,-5 l 0,-1200 c 0,-2 -3,-4 -5,-4 l -6192,0" id="path6430" />
+          </g>
+          <g style="fill:none;stroke:none" id="g6432">
+            <rect x="339" y="3859" width="6201" height="1209" id="rect6434" />
+          </g>
+          <g id="g6436" />
+        </g>
+      </g>
+      <g id="g6438">
+        <g id="g6442">
+          <g style="fill:none;stroke:none" id="g6444">
+            <rect x="334" y="4040" width="6210" height="847" id="rect6446" />
+            <rect x="335" y="4040" width="6210" height="847" id="rect6448" />
+          </g>
+          <g id="g6450">
+            <g style="font-size:706px;font-weight:400;font-family:sans-serif" id="g6452">
+              <g style="fill:none;stroke:none" id="g6454">
+                <text id="text6456">
+                  <tspan x="2143 2651 3045 3244 3752 4145 4378" y="4678" id="tspan6458">네트워크</tspan>
+                </text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <text id="text5463" y="214.69904" x="35.833237" style="font-size:14px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;text-align:start;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;font-family:sans-serif;-inkscape-font-specification:FreeSans Bold" xml:space="preserve"><tspan y="214.69904" x="35.833237" id="tspan5465">물리</tspan></text>
+    <text id="text5467" y="190.62425" x="53.105629" style="font-size:14px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;text-align:start;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;font-family:sans-serif;-inkscape-font-specification:FreeSans Bold" xml:space="preserve"><tspan y="190.62425" x="53.105629" id="tspan5469">데이터 링크</tspan></text>
+    <text id="text5471" y="167.18448" x="52.909515" style="font-size:14px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;text-align:start;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;font-family:sans-serif;-inkscape-font-specification:FreeSans Bold" xml:space="preserve"><tspan y="167.18448" x="52.909515" id="tspan5473">네트워크</tspan></text>
+    <text xml:space="preserve" style="font-size:14px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;text-align:start;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;font-family:sans-serif;-inkscape-font-specification:FreeSans Bold" x="49.575439" y="145.18448" id="text6466"><tspan id="tspan6468" x="49.575439" y="145.18448">전송</tspan></text>
+    <text xml:space="preserve" style="font-size:14px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;text-align:start;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;font-family:sans-serif;-inkscape-font-specification:FreeSans Bold" x="465.83325" y="214.69904" id="text6482"><tspan id="tspan6484" x="465.83325" y="214.69904">물리</tspan></text>
+    <text xml:space="preserve" style="font-size:14px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;text-align:start;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;font-family:sans-serif;-inkscape-font-specification:FreeSans Bold" x="483.10565" y="190.62425" id="text6486"><tspan id="tspan6488" x="483.10565" y="190.62425">데이터 링크</tspan></text>
+    <text xml:space="preserve" style="font-size:14px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;text-align:start;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;font-family:sans-serif;-inkscape-font-specification:FreeSans Bold" x="482.90955" y="167.18448" id="text6490"><tspan id="tspan6492" x="482.90955" y="167.18448">네트워크</tspan></text>
+    <text id="text6494" y="145.18448" x="479.57544" style="font-size:14px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;text-align:start;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;font-family:sans-serif;-inkscape-font-specification:FreeSans Bold" xml:space="preserve"><tspan y="145.18448" x="479.57544" id="tspan6496">전송</tspan></text>
+    <path id="path6498" d="m 150.48544,74.27184 300.97087,0" style="fill:none;stroke:#000000;stroke-width:0.69999999;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;marker-start:url(#Arrow1Mstart);marker-end:url(#Arrow1Mend)" />
+    <rect y="63.592232" x="274.75729" height="18.446602" width="53.39806" id="rect9024" style="fill:#ffffff;fill-opacity:1;stroke:none" />
+    <text id="text5511" y="77.825241" x="284.69901" style="font-size:14px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;text-align:start;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;font-family:sans-serif;-inkscape-font-specification:FreeSans Bold" xml:space="preserve"><tspan y="77.825241" x="284.69901" id="tspan5513">ADU</tspan></text>
+    <g transform="matrix(0.02064173,0,0,0.01842173,15.958273,59.457643)" id="g9870" style="visibility:visible">
+      <g id="g9874">
+        <g id="g9878">
+          <g style="fill:none;stroke:#000000;stroke-width:35" id="g9880">
+            <path style="fill:none" d="m 343,3859 c -2,0 -4,2 -4,4 l 0,1200 c 0,2 2,5 4,5 l 6192,0 c 2,0 5,-3 5,-5 l 0,-1200 c 0,-2 -3,-4 -5,-4 l -6192,0" id="path9882" />
+          </g>
+          <g style="fill:none;stroke:none" id="g9884">
+            <rect x="339" y="3859" width="6201" height="1209" id="rect9886" />
+          </g>
+          <g id="g9888" />
+        </g>
+      </g>
+      <g id="g9890">
+        <g id="g9894">
+          <g style="fill:none;stroke:none" id="g9896">
+            <rect x="334" y="4040" width="6210" height="847" id="rect9898" />
+            <rect x="335" y="4040" width="6210" height="847" id="rect9900" />
+          </g>
+          <g id="g9902">
+            <g style="font-size:706px;font-weight:400;font-family:sans-serif" id="g9904">
+              <g style="fill:none;stroke:none" id="g9906">
+                <text id="text9908">
+                  <tspan x="2143 2651 3045 3244 3752 4145 4378" y="4678" id="tspan9910">네트워크</tspan>
+                </text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g style="visibility:visible" id="g9912" transform="matrix(0.02064173,0,0,0.01842173,445.95827,59.457643)">
+      <g id="g9916">
+        <g id="g9920">
+          <g id="g9922" style="fill:none;stroke:#000000;stroke-width:35">
+            <path id="path9924" d="m 343,3859 c -2,0 -4,2 -4,4 l 0,1200 c 0,2 2,5 4,5 l 6192,0 c 2,0 5,-3 5,-5 l 0,-1200 c 0,-2 -3,-4 -5,-4 l -6192,0" style="fill:none" />
+          </g>
+          <g id="g9926" style="fill:none;stroke:none">
+            <rect id="rect9928" height="1209" width="6201" y="3859" x="339" />
+          </g>
+          <g id="g9930" />
+        </g>
+      </g>
+      <g id="g9932">
+        <g id="g9936">
+          <g id="g9938" style="fill:none;stroke:none">
+            <rect id="rect9940" height="847" width="6210" y="4040" x="334" />
+            <rect id="rect9942" height="847" width="6210" y="4040" x="335" />
+          </g>
+          <g id="g9944">
+            <g id="g9946" style="font-size:706px;font-weight:400;font-family:sans-serif">
+              <g id="g9948" style="fill:none;stroke:none">
+                <text id="text9950">
+                  <tspan id="tspan9952" y="4678" x="2143 2651 3045 3244 3752 4145 4378">네트워크</tspan>
+                </text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <text id="text9962" y="123.18448" x="54.276924" style="font-size:14px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;text-align:start;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;font-family:sans-serif;-inkscape-font-specification:FreeSans Bold" xml:space="preserve"><tspan y="123.18448" x="54.276924" id="tspan9964">세션</tspan></text>
+    <text xml:space="preserve" style="font-size:14px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;text-align:start;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;font-family:sans-serif;-inkscape-font-specification:FreeSans Bold" x="484.27695" y="123.18448" id="text9966"><tspan id="tspan9968" x="484.27695" y="123.18448">세션</tspan></text>
+    <g transform="matrix(0.02064173,0,0,0.01842173,15.958273,-6.542357)" id="g10891" style="visibility:visible">
+      <g id="g10895">
+        <g id="g10899">
+          <g style="fill:none;stroke:#000000;stroke-width:35" id="g10901">
+            <path style="fill:none" d="m 343,3859 c -2,0 -4,2 -4,4 l 0,1200 c 0,2 2,5 4,5 l 6192,0 c 2,0 5,-3 5,-5 l 0,-1200 c 0,-2 -3,-4 -5,-4 l -6192,0" id="path10903" />
+          </g>
+          <g style="fill:none;stroke:none" id="g10905">
+            <rect x="339" y="3859" width="6201" height="1209" id="rect10907" />
+          </g>
+          <g id="g10909" />
+        </g>
+      </g>
+      <g id="g10911">
+        <g id="g10915">
+          <g style="fill:none;stroke:none" id="g10917">
+            <rect x="334" y="4040" width="6210" height="847" id="rect10919" />
+            <rect x="335" y="4040" width="6210" height="847" id="rect10921" />
+          </g>
+          <g id="g10923">
+            <g style="font-size:706px;font-weight:400;font-family:sans-serif" id="g10925">
+              <g style="fill:none;stroke:none" id="g10927">
+                <text id="text10929">
+                  <tspan x="2143 2651 3045 3244 3752 4145 4378" y="4678" id="tspan10931">네트워크</tspan>
+                </text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g style="visibility:visible" id="g10933" transform="matrix(0.02064173,0,0,0.01842173,445.95827,-6.542357)">
+      <g id="g10937">
+        <g id="g10941">
+          <g id="g10943" style="fill:none;stroke:#000000;stroke-width:35">
+            <path id="path10945" d="m 343,3859 c -2,0 -4,2 -4,4 l 0,1200 c 0,2 2,5 4,5 l 6192,0 c 2,0 5,-3 5,-5 l 0,-1200 c 0,-2 -3,-4 -5,-4 l -6192,0" style="fill:none" />
+          </g>
+          <g id="g10947" style="fill:none;stroke:none">
+            <rect id="rect10949" height="1209" width="6201" y="3859" x="339" />
+          </g>
+          <g id="g10951" />
+        </g>
+      </g>
+      <g id="g10953">
+        <g id="g10957">
+          <g id="g10959" style="fill:none;stroke:none">
+            <rect id="rect10961" height="847" width="6210" y="4040" x="334" />
+            <rect id="rect10963" height="847" width="6210" y="4040" x="335" />
+          </g>
+          <g id="g10965">
+            <g id="g10967" style="font-size:706px;font-weight:400;font-family:sans-serif">
+              <g id="g10969" style="fill:none;stroke:none">
+                <text id="text10971">
+                  <tspan id="tspan10973" y="4678" x="2143 2651 3045 3244 3752 4145 4378">네트워크</tspan>
+                </text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <text id="text10975" y="101.18448" x="39.6478" style="font-size:14px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;text-align:start;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;font-family:sans-serif;-inkscape-font-specification:FreeSans Bold" xml:space="preserve"><tspan y="101.18448" x="39.6478" id="tspan10977">표현</tspan></text>
+    <text xml:space="preserve" style="font-size:14px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;text-align:start;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;font-family:sans-serif;-inkscape-font-specification:FreeSans Bold" x="469.64783" y="101.18448" id="text10979"><tspan id="tspan10981" x="469.64783" y="101.18448">표현</tspan></text>
+    <g style="visibility:visible" id="g10983" transform="matrix(0.02064173,0,0,0.01842173,15.958273,15.457643)">
+      <g id="g10987">
+        <g id="g10991">
+          <g id="g10993" style="fill:none;stroke:#000000;stroke-width:35">
+            <path id="path10995" d="m 343,3859 c -2,0 -4,2 -4,4 l 0,1200 c 0,2 2,5 4,5 l 6192,0 c 2,0 5,-3 5,-5 l 0,-1200 c 0,-2 -3,-4 -5,-4 l -6192,0" style="fill:none" />
+          </g>
+          <g id="g10997" style="fill:none;stroke:none">
+            <rect id="rect10999" height="1209" width="6201" y="3859" x="339" />
+          </g>
+          <g id="g11001" />
+        </g>
+      </g>
+      <g id="g11003">
+        <g id="g11007">
+          <g id="g11009" style="fill:none;stroke:none">
+            <rect id="rect11011" height="847" width="6210" y="4040" x="334" />
+            <rect id="rect11013" height="847" width="6210" y="4040" x="335" />
+          </g>
+          <g id="g11015">
+            <g id="g11017" style="font-size:706px;font-weight:400;font-family:sans-serif">
+              <g id="g11019" style="fill:none;stroke:none">
+                <text id="text11021">
+                  <tspan id="tspan11023" y="4678" x="2143 2651 3045 3244 3752 4145 4378">네트워크</tspan>
+                </text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="matrix(0.02064173,0,0,0.01842173,445.95827,15.457643)" id="g11025" style="visibility:visible">
+      <g id="g11029">
+        <g id="g11033">
+          <g style="fill:none;stroke:#000000;stroke-width:35" id="g11035">
+            <path style="fill:none" d="m 343,3859 c -2,0 -4,2 -4,4 l 0,1200 c 0,2 2,5 4,5 l 6192,0 c 2,0 5,-3 5,-5 l 0,-1200 c 0,-2 -3,-4 -5,-4 l -6192,0" id="path11037" />
+          </g>
+          <g style="fill:none;stroke:none" id="g11039">
+            <rect x="339" y="3859" width="6201" height="1209" id="rect11041" />
+          </g>
+          <g id="g11043" />
+        </g>
+      </g>
+      <g id="g11045">
+        <g id="g11049">
+          <g style="fill:none;stroke:none" id="g11051">
+            <rect x="334" y="4040" width="6210" height="847" id="rect11053" />
+            <rect x="335" y="4040" width="6210" height="847" id="rect11055" />
+          </g>
+          <g id="g11057">
+            <g style="font-size:706px;font-weight:400;font-family:sans-serif" id="g11059">
+              <g style="fill:none;stroke:none" id="g11061">
+                <text id="text11063">
+                  <tspan x="2143 2651 3045 3244 3752 4145 4378" y="4678" id="tspan11065">네트워크</tspan>
+                </text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <text xml:space="preserve" style="font-size:14px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;text-align:start;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;font-family:sans-serif;-inkscape-font-specification:FreeSans Bold" x="45.142365" y="79.184479" id="text11067"><tspan id="tspan11069" x="45.142365" y="79.184479">응용</tspan></text>
+    <text id="text11071" y="79.184479" x="475.14236" style="font-size:14px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;text-align:start;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;font-family:sans-serif;-inkscape-font-specification:FreeSans Bold" xml:space="preserve"><tspan y="79.184479" x="475.14236" id="tspan11073">응용</tspan></text>
+  </g>
+<metadata>Adapted from Computer Networking: Principles, Protocols and Practice by Olivier Bonaventure and contributors. Source: https://github.com/cnp3/ebook/blob/5d270364790500fe58283be91329365835a69d66/principles/figures/ref-model-osi.svg . Korean labels and web typography by Signal Note. CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/</metadata></svg>

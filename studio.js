@@ -11,7 +11,7 @@ const studioPapers = [
     1,
     "디지털 전송",
     "한 심벌에 4개의 상태가 있고 심벌 간격은 1 ms다. 초당 전송하는 비트 수는?",
-    ["1,000", "2,000", "4,000", "8,000"],
+    ["1,000 bps", "2,000 bps", "4,000 bps", "8,000 bps"],
     1,
     "1 ms에 한 심벌이므로 초당 1,000심벌이다. 4개 상태를 구분하는 데 2비트가 필요하므로 2,000 bps다.",
   ],
@@ -78,7 +78,7 @@ const studioPapers = [
     1,
     3,
     "페이딩",
-    "서로 다른 주파수에서 수신한 신호를 결합해 선택성 페이딩에 대응하는 기법은?",
+    "같은 정보를 충분히 떨어진 여러 반송 주파수로 전송한 뒤 수신 신호를 선택하거나 결합해 선택성 페이딩에 대응하는 기법은?",
     ["공간 다이버시티", "AGC", "주파수 다이버시티", "편파 변조"],
     2,
     "모든 주파수에서 동시에 깊은 감쇠가 생길 가능성이 작다는 점을 이용해 안정적인 신호를 얻는다.",
@@ -101,7 +101,7 @@ const studioPapers = [
     2,
     9,
     "채널 용량",
-    "대역폭 1 kHz, 선형 신호 대 잡음 전력비 3인 회선의 이론적 용량은?",
+    "대역폭 1 kHz, 선형 신호 대 잡음 전력비 3인 가산 백색 가우스 잡음 채널의 이론적 용량은?",
     ["1 kbps", "2 kbps", "3 kbps", "4 kbps"],
     1,
     "C = B log₂(1 + S/N). 1,000 × log₂ 4 = 2,000 bps다.",
@@ -188,7 +188,7 @@ const studioCalcs = [
       n * 2,
       `수신 레벨에서 감도를 뺀다. −${
         28 - n * 2
-      } − (−28)이다. 감도 이상이면 여유는 양수다.`,
+      } − (−28)이다. 감도와 같으면 여유는 0 dB이며, 감도보다 높으면 양수다.`,
     ],
   ],
   [
@@ -268,7 +268,7 @@ const studioCalcs = [
     (n) => [
       `대역폭 ${
         n * 50
-      } kHz, 선형 전력비 S/N = 15인 채널이 있다. 이론적 전송 용량을 계산하시오.`,
+      } kHz, 선형 전력비 S/N = 15인 가산 백색 가우스 잡음 채널이 있다. 이론적 전송 용량을 계산하시오.`,
       n * 200,
       `log₂(1 + 15) = 4. 따라서 ${n * 50} kHz × 4 bit/s/Hz다.`,
     ],
@@ -292,9 +292,9 @@ const studioCalcs = [
     (n) => [
       `한 시간에 ${
         n * 60
-      }건의 통화가 발생하며 평균 점유 시간은 120초다. 이 구간의 총 제공 호량을 구하시오.`,
+      }건의 통화를 시도한다. 시도당 평균 요구 점유 시간은 120초다. 제공 호량을 구하시오.`,
       n * 2,
-      `총 점유 시간 ${n * 60} × 120초를 관측시간 3,600초로 나눈다.`,
+      `시도율 ${n * 60}건/시간에 요구 점유 시간 120/3,600시간을 곱한다.`,
     ],
   ],
   [
@@ -362,7 +362,7 @@ const studioCases = [
       ],
       [
         "검증",
-        "복구 훈련에서 실제 복원된 마지막 거래 시각과 서비스 재개 시각을 기록해 각각의 목표와 비교한다.",
+        "복구 훈련에서 장애 시각을 기록한다. 일관되게 복원할 수 있는 마지막 데이터 시점부터 장애까지는 15분 이내, 장애부터 서비스 재개까지는 2시간 이내인지 확인한다.",
       ],
     ],
   ],
@@ -435,7 +435,7 @@ const studioCases = [
       ],
       [
         "복구 검증",
-        "주 경로 복원 뒤 정상 경로, 부하 분배와 경보 해제를 확인하고 시간을 기록한다.",
+        "주 경로를 복원한 뒤 설계에 따른 경로 상태와 경보 해제를 확인한다. 부하 분산 구성이라면 두 경로의 트래픽 분담도 기록한다.",
       ],
     ],
   ],
@@ -480,7 +480,7 @@ const studioCases = [
   [
     "접지저항 측정 기록 판독",
     "선로 측정",
-    "설계도서에서 이 설비의 접지저항을 10 Ω 이하로 요구한다. 같은 날 세 번 측정한 값은 8.1 Ω, 16.2 Ω, 8.3 Ω이다. 적합 판정 전에 확인할 사항을 쓰시오.",
+    "설계도서에서 이 설비의 접지저항을 10 Ω 이하로 요구한다. 전위강하법으로 같은 날 세 번 측정한 값은 8.1 Ω, 16.2 Ω, 8.3 Ω이다. 적합 판정 전에 확인할 사항을 쓰시오.",
     [
       [
         "기준 확인",
@@ -603,7 +603,7 @@ function studioLab() {
   const header = activityHeader(
     4,
     "실기 워크숍",
-    "계산은 직접 풀고, 서술 답안은 평가 기준과 대조해 보세요.",
+    "직접 계산하고, 서술 답안은 자체 제작한 예시 답안의 세 가지 점검 항목과 비교하세요.",
     [
       [studioCalcs.length, "계산 유형"],
       [studioCases.length, "서술 사례"],
@@ -756,7 +756,7 @@ function studioArchive() {
     studyView = {
       kind: "directory",
       title: "복원 회차",
-      columns: ["시행일", "재구성 문항", "학습 기록", "회차"],
+      columns: ["복원 자료 날짜", "재구성 문항", "학습 기록", "회차"],
       rows: studioRounds.map(([date, url], n) => {
         const ids = studioPapers.flatMap((p, i) => (p[0] === n ? [i] : []));
         const next = ids.findIndex((i) => s.paperAnswers[i] == null);
@@ -783,7 +783,7 @@ function studioArchive() {
     return `<div class="studio-shell">${activityHeader(
       3,
       "기출 자료실",
-      "2022~2023년 복원 회차의 개념을 재구성 문제로 익히고 회차 원문을 확인하세요.",
+      "CBT문제은행의 2022~2023년 민간 복원 자료에서 다룬 개념을 자체 연습문제로 익히세요. 회차별 링크에서 참고한 문항을 볼 수 있습니다.",
       [
         [studioRounds.length, "수록 회차"],
         [studioPapers.length, "재구성 문항"],
@@ -816,7 +816,7 @@ function studioArchive() {
   return `<div class="studio-shell">${studioButton(
     "회차 목록으로",
     "studioNavigate({activeRound:null})",
-  )}<section class="studio-paper"><small>${date} · 원문 ${num}번 재구성 · ${topic}</small><h2>${question}</h2><div class="studio-options answers">${opts
+  )}<section class="studio-paper"><small>${date} CBT 복원 ${num}번 참고 · 자체 연습 · ${topic}</small><h2>${question}</h2><div class="studio-options answers">${opts
     .map(
       (o, n) =>
         `<button ${
@@ -840,5 +840,5 @@ function studioArchive() {
     pos + 1 < ids.length
       ? studioButton("다음 문항", `studioPickPaper(${round},${pos + 1})`)
       : studioButton("회차별 기록", "studioNavigate({activeRound:null})")
-  } <a href="${url}" target="_blank" rel="noopener">복원 원문 ↗</a></div></div>`;
+  } <a href="${url}" target="_blank" rel="noopener">CBT 복원 자료 ↗</a></div></div>`;
 }

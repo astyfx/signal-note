@@ -274,7 +274,7 @@ function reader(i) {
     body,
   )}${BoardUI.lessonActivity(i) ? `<div data-lesson-media="${i}"></div>` : interactiveLesson(i)}${
     n === ids.length - 1 ? subjectExtension(s) : ""
-  }${knowledgeCheck(
+  }<div data-source-lesson="${i}"></div>${knowledgeCheck(
     i,
   )}<label>내 학습 메모<textarea placeholder="헷갈린 개념이나 풀이를 기록하세요." oninput="state.notes[${i}]=this.value;save()">${esc(
     state.notes[i] || "",
