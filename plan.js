@@ -114,6 +114,8 @@ const plan = (() => {
       const attempts = hist.filter(
         (r) =>
           r.type === "practice" &&
+          (r.purpose === "subject-check" ||
+            (r.purpose == null && r.label === subject + " 집중 연습")) &&
           r.total === 10 &&
           r.scores.length === 1 &&
           r.scores[0].subject === s,
@@ -126,12 +128,12 @@ const plan = (() => {
           subject + " 성취 점검",
           20,
           passed,
-          () => launchPractice(s),
+          () => launchPractice(s, "subject-check"),
           attempts.length && !passed
             ? "직전 점수 " +
                 attempts[0].correct +
                 "/10. 틀린 개념을 복습한 뒤 10문제 중 8문제 이상을 맞히세요."
-            : "과목 집중 연습 10문제를 제출하고 8문제 이상 맞히세요.",
+            : "과목 성취 점검 10문제를 제출하고 8문제 이상 맞히세요.",
         ),
       );
       return {
@@ -141,7 +143,7 @@ const plan = (() => {
           units.length +
           "개 · 묶음 회상 " +
           batches.length +
-          "회 · 집중 연습 8/10 이상",
+          "회 · 성취 점검 8/10 이상",
         tasks,
       };
     });
@@ -190,34 +192,38 @@ const plan = (() => {
       tasks: past,
     });
     const mocks = hist.filter((r) => r.type === "mock");
-    let streak = 0;
-    for (const r of mocks) {
-      if (
-        r.percent < 70 ||
-        r.scores.length !== 5 ||
-        r.scores.some((x) => x.correct / x.total < 0.5)
-      )
-        break;
-      streak++;
-      if (streak === 2) break;
-    }
+    const legacyMock = mocks.find((r) => r.round == null);
     phases.push({
       title: "필기 실전 리허설",
-      criterion: "평균 70점 · 각 과목 50점 이상으로 연속 2회",
-      tasks: [0, 1].map((n) =>
-        makeTask(
-          "mock-" + n,
-          n + 1 + "차 실전 모의고사",
-          150,
-          n < streak,
-          () => launchMock(),
-          mocks.length && !streak
-            ? "최근 평균 " +
-                mocks[0].percent +
-                "점. 과목별 오답을 보충한 뒤 150분을 확보해 다시 응시하세요."
-            : "실전처럼 150분을 확보하세요. 앱의 준비 목표는 평균 70점과 과목별 50점입니다.",
-        ),
-      ),
+      criterion: "두 회차에서 각각 평균 70점 · 과목별 50점 이상",
+      tasks: [1, 2].map((round) => {
+        const attempt = mocks.find((r) => r.round === round);
+        const passed =
+          !!attempt &&
+          attempt.percent >= 70 &&
+          attempt.scores.length === subjects.length &&
+          attempt.scores.every(
+            (s) => s.total > 0 && s.correct / s.total >= 0.5,
+          );
+        return {
+          ...makeTask(
+            "mock-" + (round - 1),
+            round + "회 실전 모의고사",
+            150,
+            passed,
+            () => launchMock(round),
+            attempt && !passed
+              ? "이 회차의 최근 평균은 " +
+                  attempt.percent +
+                  "점입니다. 과목별 오답을 보충한 뒤 다시 응시하세요."
+              : (legacyMock
+                  ? "이전 방식의 최근 모의고사 점수는 " + legacyMock.percent + "점입니다. "
+                  : "") +
+                  "실전처럼 150분을 확보하세요. 준비 목표는 평균 70점과 과목별 50점입니다.",
+          ),
+          locked: round === 2 && !mocks.some((r) => r.round === 1),
+        };
+      }),
     });
     const calc = studioCalcs.flatMap(([title], i) =>
       [1, 2].map((v) =>
@@ -245,7 +251,7 @@ const plan = (() => {
         "case-" + i,
         name,
         20,
-        !!(r?.submitted && [0, 1, 2].every((k) => r.checks?.[k] === true)),
+        studioCaseComplete(i, r),
         () => {
           Object.assign(studioStore(), {
             labKind: "case",
@@ -329,6 +335,8 @@ const plan = (() => {
       today,
       used,
     );
+    const weekEnd = shift(today, (7 - dateObj(today).getDay()) % 7);
+    const week = schedule.filter(({ date }) => date <= weekEnd);
     const longTasks = todo.filter((t) => t.minutes > cfg.minutes);
     const mockDays = longTasks.filter((t) => t.id.startsWith("mock-")).length;
     const extraDays = todo.filter(
@@ -363,9 +371,13 @@ const plan = (() => {
       all,
       todo,
       used,
-      available,
+      available:
+        cfg.start <= today && cfg.days.includes(dateObj(today).getDay())
+          ? available
+          : 0,
       today,
       schedule,
+      week,
       phaseDates,
       finish,
       mockDays,
@@ -396,19 +408,40 @@ const plan = (() => {
     const t = course()
       .flatMap((p) => p.tasks)
       .find((t) => t.id === id);
-    if (!t) return;
-    const cfg = config(studyDay());
-    cfg.active = id;
-    save();
+    if (!t || t.locked) return;
+    function activate() {
+      config(studyDay()).active = id;
+      save();
+    }
+    const session = state.examSession;
+    const subject = id.startsWith("check-")
+      ? subjects[Number(id.slice(6))]
+      : null;
+    const mock = id.startsWith("mock-");
     if (
-      (id.startsWith("mock-") && state.examSession?.type === "mock") ||
-      (id.startsWith("check-") &&
-        state.examSession?.type === "practice" &&
-        state.examSession.label ===
-          subjects[Number(id.slice(6))] + " 집중 연습")
-    )
+      (mock &&
+        session?.type === "mock" &&
+        session.round === Number(id.slice(5)) + 1) ||
+      (subject &&
+        session?.type === "practice" &&
+        ((session.purpose === "subject-check" &&
+          session.label === subject + " 성취 점검") ||
+          (session.purpose == null &&
+            session.label === subject + " 집중 연습")))
+    ) {
+      activate();
       go(2);
-    else t.run();
+    } else if (mock || subject) {
+      return Promise.resolve(t.run()).then((started) => {
+        if (started) {
+          activate();
+          if (page === 2) render();
+        }
+      });
+    } else {
+      activate();
+      t.run();
+    }
   }
   function settings(e) {
     e.preventDefault();
@@ -499,11 +532,14 @@ const plan = (() => {
   function view() {
     const m = model();
     const focus = m.schedule[0];
-    const first = m.todo[0];
+    const first =
+      m.todo.find((t) => !t.locked && t.id === m.cfg.active) ||
+      m.todo.find((t) => !t.locked);
     const task = (t) => ({
       id: t.id,
       name: t.name,
       done: t.done,
+      locked: t.locked,
       kind: taskType(t.id),
       minutes: cost(t),
       open: () => start(t.id),
@@ -526,15 +562,14 @@ const plan = (() => {
           ? "다음 학습일 · " + nice(focus.date)
           : "오늘의 학습",
       focus: (focus?.tasks || []).map(task),
-      days: m.cfg.days.length,
+      todayAvailable: m.available,
       minutes: m.cfg.minutes,
-      schedule: m.schedule
-        .slice(0, 5)
-        .map((d) => ({
-          date: nice(d.date),
-          name: d.tasks[0].name,
-          count: d.tasks.length,
-        })),
+      schedule: m.week.map((d) => ({
+        date: nice(d.date),
+        name: d.tasks[0].name,
+        count: d.tasks.length,
+        minutes: d.tasks.reduce((n, t) => n + cost(t), 0),
+      })),
       phases: m.phases.map((p, i) => ({
         title: p.title,
         criterion: p.criterion,
@@ -558,15 +593,16 @@ const plan = (() => {
       edit: () => plan.toggle(),
       compare: () => plan.showPace(),
     };
-    return `<div class="plan-page"><div data-board-view="overview"></div>${editing ? settingsForm(m.cfg) : ""}${reviewCard()}<div data-board-view="dashboard"></div>${pacePanel(m)}<details class="plan-readiness"><summary>준비도와 출제 범위 확인</summary><p>필기는 과목 점검 80%와 모의고사 2회 연속 목표 달성, 실기는 계산 정답과 서술형 자기점검으로 확인합니다.</p><a href="https://www.cq.or.kr/qh_quagm01_003.do" target="_blank" rel="noopener">공식 시험 기준 ↗</a><p>PDH·SDH 프레임, 건물 인증 등급별 기준, 공사 규모별 감리 배치와 전체 설계도서 작성은 별도 학습이 필요합니다.</p><a href="https://www.cq.or.kr/qh_cusgm10_002.do?bbscttNo=75" target="_blank" rel="noopener">KCA 출제기준 ↗</a></details></div>`;
+    return `<div class="plan-page"><div data-board-view="overview"></div>${editing ? settingsForm(m.cfg) : ""}${reviewCard()}<div data-board-view="dashboard"></div>${pacePanel(m)}<details class="plan-readiness"><summary>준비도와 출제 범위 확인</summary><p>필기는 정규 과목 점검 80%와 모의고사 두 회차의 목표 달성, 실기는 계산 정답과 서술형 자기점검으로 확인합니다.</p><a href="https://www.cq.or.kr/qh_quagm01_003.do" target="_blank" rel="noopener">공식 시험 기준 ↗</a><p>PDH·SDH 프레임, 건물 인증 등급별 기준, 공사 규모별 감리 배치와 전체 설계도서 작성은 별도 학습이 필요합니다.</p><a href="https://www.cq.or.kr/qh_cusgm10_002.do?bbscttNo=75" target="_blank" rel="noopener">KCA 출제기준 ↗</a></details></div>`;
   }
-  function returnBar() {
+  function returnBar(currentTask) {
     const active = state.pathPlan?.active;
-    if (!active) return "";
+    if (!active || (currentTask !== undefined && currentTask !== active))
+      return "";
     const m = model(),
       t = m.all.find((x) => x.id === active),
       next = m.schedule[0]?.date === m.today ? m.todo[0] : null;
-    if (!t) return "";
+    if (!t || t.locked) return "";
     return `<section class="plan-return d-flex flex-wrap gap-3 align-items-center justify-content-between"><div><small>내 학습 계획</small><p>${esc(t.name)} · ${t.done ? (next ? "완료" : "오늘 분량 완료") : "진행 중"}</p></div><div class="d-flex gap-2">${t.done && next ? button("다음 활동", "plan.start('" + next.id + "')", "btn-primary") : ""}${button("계획 보기", "go(0)")}</div></section>`;
   }
   return {
@@ -622,6 +658,6 @@ const plan = (() => {
 function planHome() {
   return plan.view();
 }
-function planReturnBar() {
-  return plan.returnBar();
+function planReturnBar(currentTask) {
+  return plan.returnBar(currentTask);
 }

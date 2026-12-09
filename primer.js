@@ -4,8 +4,8 @@ const primerUnits = [
     title: "비트에서 전송 시간까지", minutes: 12,
     idea: "스위치 한 개는 꺼짐과 켜짐 두 상태를 표현합니다. 이 한 자리가 비트(bit)입니다. 비트 8개를 묶으면 1바이트(B)가 됩니다. 회선 속도에서 Mbps는 1초에 보낼 수 있는 백만 비트의 수입니다.",
     example: "3 MB 파일을 12 Mbps 회선으로 보내 봅시다. 먼저 파일 크기를 3 × 8 = 24 Mbit로 바꿉니다. 1초마다 12 Mbit씩 보내므로 24 ÷ 12 = 2초입니다. 여기서는 십진 단위를 사용하고 전송 중 붙는 제어 정보는 생략합니다.",
-    question: "같은 조건에서 5 MB를 20 Mbps로 전송하면 몇 초가 걸릴까요?", unit: "초", answer: 2,
-    hints: ["파일 크기와 회선 속도에서 B와 b를 찾아보세요.", "먼저 5 × 8로 Mbit를 구한 뒤 20으로 나눠 보세요."], solution: "5 MB는 40 Mbit입니다. 40 Mbit ÷ 20 Mbit/s = 2초입니다."
+    question: "제어 정보를 빼고 9 MB 파일을 24 Mbps 회선으로 보내면 몇 초가 걸릴까요?", unit: "초", answer: 3,
+    hints: ["파일 크기와 회선 속도에서 B와 b를 찾아보세요.", "먼저 9 × 8로 Mbit를 구한 뒤 24로 나눠 보세요."], solution: "9 MB는 72 Mbit입니다. 72 Mbit ÷ 24 Mbit/s = 3초입니다."
   },
   {
     title: "패킷이 목적지까지 가는 길", minutes: 10,
@@ -53,7 +53,12 @@ function primerView(i) {
   return `<article class="reader"><small>첫걸음 · ${i+1} / ${primerUnits.length} · 약 ${u.minutes}분</small><h1>${esc(u.title)}</h1><p class="lede">${esc(u.idea)}</p><div data-primer-media="${i}"></div><section class="worked"><h2>함께 풀기</h2><p>${esc(u.example)}</p></section><section><h2>혼자 풀기</h2><form onsubmit="gradePrimer(event,${i})"><label for="primer-answer">${esc(u.question)}</label><div class="tools"><input id="primer-answer" type="number" step="any" required aria-label="답 (${u.unit})"><span>${u.unit}</span><button type="submit" class="primary">답 확인</button></div></form>${u.hints.map((h,n)=>`<details><summary>힌트 ${n+1}</summary><p>${esc(h)}</p></details>`).join("")}<p role="status" id="primer-feedback">${done ? "완료한 첫걸음입니다. " + esc(u.solution) : ""}</p><div id="primer-next">${done ? primerNext(i) : ""}</div></section></article>`;
 }
 function primerNext(i) {
-  return i+1 < primerUnits.length ? btn("다음 첫걸음 →","openPrimer("+(i+1)+")") : btn("학습 계획으로","go(0)");
+  return i+1 < primerUnits.length ? btn("다음 첫걸음 →","advancePrimer("+i+")") : btn("학습 계획으로","go(0)");
+}
+function advancePrimer(i) {
+  if (!primerUnits[i + 1]) return;
+  if (state.pathPlan?.active === "primer-" + i) plan.start("primer-" + (i + 1));
+  else openPrimer(i + 1);
 }
 function gradePrimer(event,i) {
   event.preventDefault();

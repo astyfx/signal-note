@@ -50,8 +50,9 @@ const tabs = [
   "기출 자료실",
   "실기 워크숍",
   "복습 노트",
+  "학습 안내",
 ];
-const routes = ["home", "lessons", "exam", "archive", "practice", "review"];
+const routes = ["home", "lessons", "exam", "archive", "practice", "review", "syllabus"];
 let page = 0,
   topic = 0,
   reading = null,
@@ -85,10 +86,12 @@ function route() {
   window.scrollTo(0, 0);
 }
 function render() {
+  document.getElementById("term-definition").hidden = true;
+  const dictionary = document.getElementById("term-dictionary");
+  if (dictionary.open && !glossaryAllowed()) dictionary.close();
   BoardUI.releaseClassroom();
   BoardUI.releaseStudyViews();
   studyView = null;
-  BoardUI.renderShell(page, tabs, routes);
   app.dataset.view = routes[page];
   app.innerHTML = [
     planHome,
@@ -97,10 +100,12 @@ function render() {
     studioArchive,
     studioLab,
     reviewDesk,
+    syllabusView,
   ][page]();
+  BoardUI.renderShell(page, tabs, routes, glossaryAllowed());
   if (page === 1 && (reading === 0 || reading === 20)) drawSignal(12);
   if (page === 0) app.insertAdjacentHTML("beforeend", transferPanel());
-  else app.insertAdjacentHTML("beforeend", planReturnBar());
+  else app.insertAdjacentHTML("beforeend", planReturnBar(page === 1 ? (primerId !== null ? "primer-" + primerId : reading !== null ? "lesson-" + reading : null) : undefined));
   BoardUI.mountStudyViews(app, studyView);
   if (page === 1 && (primerId !== null || reading !== null)) {
     const intro = primerId !== null;
@@ -279,11 +284,13 @@ function reader(i) {
     i,
   )}</section><label>내 학습 메모<textarea placeholder="헷갈린 개념이나 풀이를 기록하세요." oninput="state.notes[${i}]=this.value;save()">${esc(
     state.notes[i] || "",
-  )}</textarea></label><div class="row">${
+  )}</textarea></label><div class="row">${recallReturnAction(i)}${
     n + 1 < ids.length
       ? btn("다음 강의 →", "readLesson(" + ids[n + 1] + ")")
-      : btn("과목 문제 풀기", "launchPractice(" + s + ")")
+      : btn("과목 성취 점검 풀기", "launchPractice(" + s + ")")
   }</div></article>`;
 }
 window.addEventListener("hashchange", route);
 route();
+
+setupGlossary();

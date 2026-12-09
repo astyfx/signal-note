@@ -16,13 +16,20 @@ const examEngine = (() => {
 
   // 0..9999 are legacy lesson IDs. Independent question IDs stay stable when lessons grow.
   const independentBase = 10000;
+  const mockBase = 20000;
+  const roundSize = subjects.length * mockCount;
+
+  function bankEntry(id) {
+    if (id < mockBase) return assessmentBank[id - independentBase];
+    const offset = id - mockBase;
+    return mockBank[Math.floor(offset / roundSize)][offset % roundSize];
+  }
   function lessonFor(id) {
-    return id < independentBase ? id : assessmentBank[id - independentBase][0];
+    return id < independentBase ? id : bankEntry(id)[0];
   }
   function question(id) {
     if (id < independentBase) return lessons[id];
-    const [lessonId, prompt, options, explanation] =
-      assessmentBank[id - independentBase];
+    const [lessonId, prompt, options, explanation] = bankEntry(id);
     const [subject, title] = lessons[lessonId];
     return [subject, title, null, prompt, options, explanation];
   }
@@ -38,13 +45,17 @@ const examEngine = (() => {
   }
 
   function wrongIds() {
-    return [...pool(-1), ...independentPool(-1)].filter(
+    const mockIds = mockBank.flatMap((rows, index) =>
+      rows.map((_, i) => mockBase + index * roundSize + i),
+    );
+    return [...pool(-1), ...independentPool(-1), ...mockIds].filter(
       (id) => state.last?.[id] === false,
     );
   }
 
-  async function newSession(type, ids, label) {
-    if (state.examSession) {
+  async function newSession(type, ids, label, metadata) {
+    const previous = state.examSession;
+    if (previous) {
       if (
         !(await BoardUI.confirmAction(
           "새 풀이를 시작할까요?",
@@ -53,13 +64,15 @@ const examEngine = (() => {
         ))
       ) {
         go(2);
-        return;
+        return false;
       }
+      if (state.examSession !== previous) return false;
     }
     const start = Date.now();
     state.examSession = {
       type,
       label,
+      ...metadata,
       start,
       deadline: type === "mock" ? start + mockMinutes * 60000 : null,
       position: 0,
@@ -72,9 +85,10 @@ const examEngine = (() => {
     inspectResult = false;
     save();
     go(2);
+    return true;
   }
 
-  function practice(subject = -1) {
+  function practice(subject = -1, purpose = "practice") {
     const ids = mix(
       subject === -2
         ? wrongIds().filter(
@@ -84,33 +98,39 @@ const examEngine = (() => {
     ).slice(0, 10);
     if (!ids.length) {
       go(5);
-      return;
+      return false;
     }
-    newSession(
+    return newSession(
       "practice",
       ids,
       subject === -2
         ? "오답 다시 풀기"
-        : (subjects[subject] || "전 과목") + " 집중 연습",
+        : (subjects[subject] || "전 과목") +
+          (purpose === "subject-check" ? " 성취 점검" : " 집중 연습"),
+      { purpose: subject === -2 ? "review" : purpose },
     );
   }
 
-  function mock() {
-    const previous = new Set(state.previousMockIds || []);
-    // Prioritize items absent from the last completed mock in both question pools.
-    function draw(ids) {
-      const shuffled = mix(ids);
-      return [
-        ...shuffled.filter((id) => !previous.has(id)),
-        ...shuffled.filter((id) => previous.has(id)),
-      ].slice(0, mockCount / 2);
-    }
-    const groups = subjects.map((_, subject) =>
-      mix([...draw(pool(subject)), ...draw(independentPool(subject))]),
+  function roundHistory(round) {
+    return (state.examHistory || []).filter(
+      (entry) => entry.type === "mock" && entry.round === round,
     );
-    if (groups.some((group) => group.length < mockCount))
-      return alert("모의고사 문제를 준비 중입니다.");
-    newSession("mock", groups.flat(), "실전 모의고사");
+  }
+
+  function mock(round = roundHistory(1).length ? 2 : 1) {
+    if (round !== 1 && round !== 2) return false;
+    if (round === 2 && !roundHistory(1).length) {
+      go(2);
+      return false;
+    }
+    if (state.examSession?.type === "mock" && state.examSession.round === round) {
+      go(2);
+      return true;
+    }
+    const ids = mockBank[round - 1].map(
+      (_, i) => mockBase + (round - 1) * roundSize + i,
+    );
+    return newSession("mock", ids, round + "회 실전 모의고사", { round });
   }
 
   const answered = (value) => value !== null;
@@ -158,6 +178,8 @@ const examEngine = (() => {
       at,
       label: s.label,
       type: s.type,
+      ...(s.purpose ? { purpose: s.purpose } : {}),
+      ...(s.round ? { round: s.round } : {}),
       correct,
       total: details.length,
       percent: overall,
@@ -173,10 +195,13 @@ const examEngine = (() => {
       ),
       reason,
     };
-    if (s.type === "mock") state.previousMockIds = [...s.ids];
     state.examHistory ||= [];
     state.examHistory.unshift(summary);
     state.examResult = { summary, details };
+    if (s.round) {
+      state.mockResults ||= {};
+      state.mockResults[s.round] = state.examResult;
+    }
     state.examSession = null;
     inspectResult = true;
     save();
@@ -258,9 +283,30 @@ const examEngine = (() => {
   const act = (label, method, className = "", attrs = "") =>
     button(label, "examEngine." + method, className, attrs);
 
-  function resultView() {
-    const { summary: r, details } = state.examResult;
+  function remediationLink(id) {
+    const needsDifferentQuestion = id >= independentBase && id < mockBase;
+    return button(
+      "변형 문제로 보충",
+      "beginExamRemediation(" + lessonFor(id) + "," + needsDifferentQuestion + ")",
+    );
+  }
+
+  function resultView(result) {
+    const { summary: r, details } = result;
     const misses = details.filter((d) => d.answer !== 0);
+    const weakestSubjects = [...r.scores]
+      .sort((a, b) => a.correct / a.total - b.correct / b.total)
+      .map((row) => row.subject);
+    const missedLessons = weakestSubjects.flatMap((subject) =>
+      misses.filter((d) => question(d.id)[0] === subject).map((d) => lessonFor(d.id)),
+    );
+    const lessonIds = [...new Set(missedLessons)].slice(0, 5);
+    const weakLessons = lessonIds.length
+      ? '<section><h2>먼저 다시 볼 강의</h2><ul>' +
+        lessonIds.map((id) =>
+          "<li>" + button(esc(lessons[id][1]), "readLesson(" + id + ")") + "</li>",
+        ).join("") + "</ul></section>"
+      : "";
     return (
       '<h1>풀이 결과</h1><section class="exam-result"><p>' +
       esc(r.label) +
@@ -300,7 +346,7 @@ const examEngine = (() => {
         .join("") +
       '</section><div class="row">' +
       act("문제 풀이 홈", "lobby()", "primary") +
-      "</div><section><h2>문항별 해설</h2><p>다시 볼 문제 " +
+      "</div>" + weakLessons + "<section><h2>문항별 해설</h2><p>다시 볼 문제 " +
       misses.length +
       "개</p>" +
       details
@@ -327,11 +373,38 @@ const examEngine = (() => {
               "이론 강의 다시 읽기",
               "readLesson(" + lessonFor(d.id) + ")",
             ) +
+            (d.answer === 0 ? "" : remediationLink(d.id)) +
             "</details>"
           );
         })
         .join("") +
       "</section>"
+    );
+  }
+
+  function mockRoundActions(round) {
+    const history = roundHistory(round);
+    const canStart = round === 1 || roundHistory(1).length > 0;
+    let status = canStart
+      ? "아직 응시하지 않았습니다."
+      : "1회 답안을 제출하면 시작할 수 있습니다.";
+    if (history.length) status = "첫 응시 " + history.at(-1).percent + "점";
+    if (history.length > 1) {
+      status += " · 최근 " + history[0].percent + "점 · " + history.length + "회 제출";
+    }
+    return (
+      "<div><h3>" + round + "회 실전 모의고사</h3><p>" + status +
+      '</p><div class="row">' +
+      act(
+        round + (history.length ? "회 다시 풀기" : "회 시작"),
+        "mock(" + round + ")",
+        canStart ? "primary" : "",
+        canStart ? "" : "disabled",
+      ) +
+      (state.mockResults?.[round]
+        ? act(round + "회 결과와 해설", "showResult(" + round + ")")
+        : "") +
+      "</div></div>"
     );
   }
 
@@ -342,14 +415,14 @@ const examEngine = (() => {
         "필기 문제실",
         "실전처럼 시간을 재거나 과목별 문제에 집중하세요.",
       ) +
-      '<div class="exam-intro"><section class="mock-brief"><h2>실전 모의고사</h2><p>필기 전 범위를 풀고 과목별 점수와 합격 기준을 확인하세요.</p><dl class="mock-facts"><div><dt>과목</dt><dd>' +
+      '<div class="exam-intro"><section class="mock-brief"><h2>실전 모의고사</h2><p>두 회차는 서로 다른 전용 문제로 구성됩니다. 제출하면 과목별 점수와 해설을 확인할 수 있습니다.</p><dl class="mock-facts"><div><dt>과목</dt><dd>' +
       subjects.length +
       "</dd></div><div><dt>문항</dt><dd>" +
       subjects.length * mockCount +
       "</dd></div><div><dt>제한 시간</dt><dd>" +
       mockMinutes +
       "<small>분</small></dd></div></dl>" +
-      act("100문제 모의고사 시작", "mock()", "primary") +
+      mockRoundActions(1) + mockRoundActions(2) +
       '</section><section class="practice-picker"><h2>집중 연습</h2><p>한 번에 최대 10문제씩 풀고 바로 해설을 확인하세요.</p><div class="practice-topics">' +
       act("전 과목 연습", "practice(-1)") +
       subjects
@@ -703,7 +776,10 @@ const examEngine = (() => {
   function view() {
     if (expired(state.examSession)) finish("timeout");
     if (state.examSession) return sessionView(state.examSession);
-    return inspectResult && state.examResult ? resultView() : lobbyView();
+    const result = inspectResult === true
+      ? state.examResult
+      : inspectResult && state.mockResults?.[inspectResult];
+    return result ? resultView(result) : lobbyView();
   }
 
   function review() {
@@ -746,6 +822,7 @@ const examEngine = (() => {
             esc(question(id)[5]) +
             "</p>" +
             button("이론 강의 다시 읽기", "readLesson(" + lessonFor(id) + ")") +
+            remediationLink(id) +
             "</details>",
         )
         .join("")
@@ -779,8 +856,8 @@ const examEngine = (() => {
       inspectResult = false;
       render();
     },
-    showResult() {
-      inspectResult = true;
+    showResult(round) {
+      inspectResult = round ?? true;
       render();
     },
     filterReview(i) {
@@ -795,9 +872,9 @@ function examView() {
 function reviewView() {
   return examEngine.review();
 }
-function launchPractice(subjectIndex) {
-  examEngine.practice(subjectIndex);
+function launchPractice(subjectIndex, purpose = "subject-check") {
+  return examEngine.practice(subjectIndex, purpose);
 }
-function launchMock() {
-  examEngine.mock();
+function launchMock(round) {
+  return examEngine.mock(round);
 }

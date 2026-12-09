@@ -369,7 +369,7 @@ const studioCases = [
   [
     "구내 배선 인계",
     "선로 측정",
-    "통신실에서 좌석까지 케이블 포설이 끝났다. 인수자가 특정 회선을 추적하고 품질을 확인할 수 있게 할 산출물은?",
+    "좌석 A-17과 층 배선반 F2-17 사이의 설치 구간을 시험했다. 도통은 합격이고, 근단 누화(NEXT)는 최소 35 dB 기준에서 최초 31 dB였다. 종단을 보완한 뒤 같은 조건에서 38 dB가 나왔다. 인수자가 회선을 추적하고 품질을 확인할 수 있도록 인수 판정과 인계할 기록을 작성하시오.",
     [
       [
         "식별 체계",
@@ -381,7 +381,7 @@ const studioCases = [
       ],
       [
         "측정 결과",
-        "각 회선 ID별 결선도, 길이 및 설계 등급에 맞는 성능 측정 결과를 연결해 인계한다.",
+        "최초 시험은 NEXT 기준 4 dB 미달로 부적합이었다. 재시험은 3 dB 여유로 판정 기준을 충족했다. 회선 ID별로 결선·길이·시험 조건과 최초 및 재시험 기록을 연결해 인계한다.",
       ],
     ],
   ],
@@ -541,6 +541,41 @@ function studioEnter(kind, index, variant = 1) {
   studioNavigate({ labKind: kind, activeLab: index, variant });
   studioFocus();
 }
+function studioOpenCableHandover() {
+  Object.assign(studioStore(), { labKind: "case", activeLab: 3, variant: 1 });
+  save();
+  go(4);
+}
+const studioOpticalCase = 8;
+const studioOpticalProblem = {
+  limit: 3,
+  reference: -3,
+  reading: -6.6,
+};
+function studioOpticalCheck(judgment) {
+  const close = (given, expected) =>
+    given !== "" && Math.abs(Number(given) - expected) < 0.00001;
+  const loss = studioOpticalProblem.reference - studioOpticalProblem.reading;
+  const limit = studioOpticalProblem.limit;
+  return [
+    close(judgment?.limit, limit),
+    close(judgment?.loss, loss),
+    judgment?.verdict === (loss <= limit ? "pass" : "fail"),
+  ];
+}
+function studioCaseChecks(index, record) {
+  const checks = [0, 1, 2].map((i) => record?.checks?.[i] === true);
+  if (index === studioOpticalCase)
+    checks[1] = studioOpticalCheck(record?.opticalJudgment).every(Boolean);
+  return checks;
+}
+function studioCaseComplete(index, record) {
+  return Boolean(
+    record?.submitted &&
+      (index !== studioOpticalCase || !record.editing) &&
+      studioCaseChecks(index, record).every(Boolean),
+  );
+}
 function studioId(kind, index, variant) {
   return [kind, index, kind === "calc" ? variant : 1].join("-");
 }
@@ -570,8 +605,26 @@ function studioSubmit(event) {
       event.target.elements.text.focus();
       return;
     }
+    if (s.activeLab === studioOpticalCase) {
+      const fields = event.target.elements;
+      if (!["pass", "fail"].includes(fields.verdict.value)) {
+        document.querySelector("#studio-optical-error").textContent =
+          "적합 여부를 선택하세요.";
+        fields.verdict.closest("label").querySelector("button")?.focus();
+        return;
+      }
+      r.opticalJudgment = {
+        limit: fields.limit.value,
+        loss: fields.loss.value,
+        verdict: fields.verdict.value,
+      };
+      r.limit = fields.limit.value;
+      r.loss = fields.loss.value;
+      r.verdict = fields.verdict.value;
+    }
     r.checks = [];
   }
+  r.editing = false;
   studioCountSubmission(r);
   save();
   render();
@@ -582,19 +635,40 @@ function studioRetry() {
   save();
   render();
 }
-function studioSend(event) {
-  studioRecord().editing = false;
-  studioSubmit(event);
-}
 function studioCheck(index, value) {
+  const s = studioStore();
+  if (s.labKind !== "case" || (s.activeLab === studioOpticalCase && index === 1))
+    return;
   const r = studioRecord();
+  r.checks ||= [];
   r.checks[index] = value;
   save();
   const bar = document.querySelector(".plan-return");
   if (bar) bar.outerHTML = planReturnBar();
   const summary = document.querySelector("#studio-rubric-summary");
   if (summary)
-    summary.textContent = `충족한 기준 ${r.checks.filter(Boolean).length} / 3`;
+    summary.textContent = `충족한 기준 ${studioCaseChecks(s.activeLab, r).filter(Boolean).length} / 3`;
+}
+function studioOpticalInputs(record) {
+  return `<label>허용 삽입손실 (dB)<input name="limit" type="number" inputmode="decimal" step="any" required value="${esc(record.limit ?? record.opticalJudgment?.limit ?? "")}" oninput="studioDraft('limit',this.value)"></label>
+    <label>측정 삽입손실 (dB)<input name="loss" type="number" inputmode="decimal" step="any" required value="${esc(record.loss ?? record.opticalJudgment?.loss ?? "")}" oninput="studioDraft('loss',this.value)"></label>
+    <label>적합 여부<select name="verdict" onchange="studioDraft('verdict',this.value);document.querySelector('#studio-optical-error').textContent=''">
+      <option value="">판정을 선택하세요</option>
+      ${[["pass", "적합"], ["fail", "부적합"]]
+        .map(([value, label]) => `<option value="${value}" ${(record.verdict ?? record.opticalJudgment?.verdict) === value ? "selected" : ""}>${label}</option>`)
+        .join("")}
+    </select></label><div id="studio-optical-error" role="status"></div>`;
+}
+function studioOpticalFeedback(judgment) {
+  if (!judgment)
+    return "<p>답안 수정에서 허용값, 측정 삽입손실과 적합 여부를 제출하세요.</p>";
+  const checks = studioOpticalCheck(judgment);
+  const rows = [
+    ["허용 삽입손실", `${esc(judgment.limit)} dB`, "문제의 허용 손실은 3.0 dB입니다."],
+    ["측정 삽입손실", `${esc(judgment.loss)} dB`, "기준값에서 수신 전력을 빼면 −3.0 − (−6.6) = 3.6 dB입니다."],
+    ["적합 여부", judgment.verdict === "pass" ? "적합" : judgment.verdict === "fail" ? "부적합" : "미선택", "3.6 dB는 허용값을 0.6 dB 초과하므로 부적합입니다."],
+  ];
+  return `<ul>${rows.map(([label, entered, hint], i) => `<li>${label} · ${entered} · ${checks[i] ? "맞았습니다." : hint}</li>`).join("")}</ul>`;
 }
 function studioLab() {
   const s = studioStore(),
@@ -632,7 +706,7 @@ function studioLab() {
           ([id, r]) => id.startsWith(s.labKind + "-" + i + "-") && r.submitted,
         );
         const complete = attempts.filter(([, r]) =>
-          calc ? r.correct : r.checks?.filter(Boolean).length === 3,
+          calc ? r.correct : studioCaseComplete(i, r),
         ).length;
         return {
           id: i,
@@ -660,7 +734,8 @@ function studioLab() {
     ? item[3](variant)
     : [item[2], null, null];
   const read = r.submitted && !r.editing;
-  const form = `<form class="studio-form" onsubmit="studioSend(event)"><label>${
+  const optical = !calc && i === studioOpticalCase;
+  const form = `<form class="studio-form" onsubmit="studioSubmit(event)"><label>${
     calc ? "풀이 과정 (선택)" : "내 답안"
   }<textarea name="text" maxlength="4000" rows="5" ${
     calc ? "" : "required"
@@ -675,16 +750,18 @@ function studioLab() {
         })<input name="number" type="number" inputmode="decimal" step="any" required value="${esc(
           r.number ?? "",
         )}" oninput="studioDraft('number',this.value)"></label>`
-      : ""
+      : optical ? studioOpticalInputs(r) : ""
   }<button class="primary">${
-    calc ? "결과 확인" : "모범답안과 비교"
+    calc || optical ? "결과 확인" : "모범답안과 비교"
   }</button></form>`;
   const checks = calc
     ? ""
     : item[3]
         .map(
           ([label, model], n) =>
-            `<div class="studio-rubric"><label><input type="checkbox" onchange="studioCheck(${n},this.checked)" ${
+            optical && n === 1
+              ? `<div class="studio-rubric"><strong>${label} · 자동 채점</strong>${studioOpticalFeedback(r.opticalJudgment)}</div>`
+              : `<div class="studio-rubric"><label><input type="checkbox" onchange="studioCheck(${n},this.checked)" ${
               r.checks?.[n] ? "checked" : ""
             }> ${label}</label><p>${model}</p></div>`,
         )
@@ -699,8 +776,8 @@ function studioLab() {
       }</div>`
     : `<section class="studio-feedback"><h3>내 답안</h3><p style="white-space:pre-wrap">${esc(
         r.text || "",
-      )}</p><h3>모범답안과 자기점검</h3><p>내 답안에 담긴 기준에 표시하세요.</p>${checks}<strong id="studio-rubric-summary">충족한 기준 ${
-        r.checks?.filter(Boolean).length || 0
+      )}</p><h3>모범답안과 자기점검</h3><p>${optical ? "수치와 적합 여부는 자동으로 채점합니다. 답안에 담긴 측정 조건과 후속 조치를 점검하세요." : "내 답안에 담긴 기준에 표시하세요."}</p>${checks}<strong id="studio-rubric-summary">충족한 기준 ${
+        studioCaseChecks(i, r).filter(Boolean).length
       } / 3</strong></section>`;
   return `<div class="studio-shell">${studioButton(
     "실기 목록으로",

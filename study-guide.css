@@ -1,0 +1,165 @@
+.study-glossary-trigger {
+  margin-inline-start: auto;
+}
+#term-definition,
+#term-dictionary {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 8px 32px #14253c25;
+}
+#term-definition {
+  position: fixed;
+  z-index: 60;
+  width: min(20rem, calc(100vw - 16px));
+}
+#term-definition p {
+  margin: 8px 0;
+  line-height: 1.6;
+}
+#term-definition button,
+#term-dictionary button {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--color-background-secondary-default);
+  cursor: pointer;
+}
+.term-heading,
+.syllabus-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+#term-dictionary {
+  position: fixed;
+  margin: auto;
+  width: min(36rem, calc(100vw - 24px));
+  max-height: 80dvh;
+}
+#term-dictionary::backdrop {
+  background: #15253962;
+}
+#term-dictionary input {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  margin-block: 10px;
+}
+#term-dictionary dl {
+  max-height: 50dvh;
+  overflow: auto;
+  margin-top: 8px;
+}
+#term-dictionary dt {
+  font-weight: 650;
+  padding-top: 10px;
+}
+#term-dictionary dd {
+  line-height: 1.6;
+  margin: 4px 0 8px;
+}
+.syllabus {
+  max-width: 52rem;
+  margin: auto;
+}
+.syllabus-unit {
+  padding-block: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.syllabus p {
+  margin-block: 8px;
+}
+.syllabus small {
+  display: block;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.syllabus a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.syllabus-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 8px 24px;
+  padding: 10px 0;
+}
+.syllabus-actions {
+  justify-content: start;
+  flex-wrap: wrap;
+}
+#app
+  :is(.reader, .exam-question, .studio-paper, .calc-training)
+  :is(.truncate, label, button span) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+.syllabus-calendar {
+  padding-block: 14px;
+}
+.syllabus-calendar li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+.syllabus-calendar li span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.media-transcript {
+  margin-top: 8px;
+}
+.media-transcript summary {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.syllabus-totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 16px 0 4px;
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+}
+.syllabus-totals div {
+  padding-inline: 10px;
+  border-inline-start: 1px solid var(--line);
+}
+.syllabus-totals div:first-child {
+  padding-inline-start: 0;
+  border: 0;
+}
+.syllabus-totals dt {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.syllabus-totals dd {
+  margin: 2px 0 0;
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+.syllabus .syllabus-links {
+  gap: 0 22px;
+}
+.syllabus-links li {
+  border-bottom: 1px solid var(--line);
+}
+.syllabus .syllabus-links a {
+  display: block;
+  padding-block: 8px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.syllabus .syllabus-links a:hover,
+.syllabus .syllabus-links a:focus-visible {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}

@@ -17,12 +17,13 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="boardui/dist/app.css?v=classroom-2" />
+    <link rel="stylesheet" href="boardui/dist/app.css?v=course-3" />
     <link rel="stylesheet" href="style.css?v=type-1" />
-    <link rel="stylesheet" href="home.css?v=classroom-2" />
-    <link rel="stylesheet" href="activities.css?v=classroom-2" />
-    <link rel="stylesheet" href="primer-media.css?v=classroom-2" />
-    <link rel="stylesheet" href="lesson-media.css?v=classroom-2" />
+    <link rel="stylesheet" href="home.css?v=course-3" />
+    <link rel="stylesheet" href="activities.css?v=course-3" />
+    <link rel="stylesheet" href="primer-media.css?v=course-3" />
+    <link rel="stylesheet" href="lesson-media.css?v=course-3" />
+    <link rel="stylesheet" href="study-guide.css?v=course-3" />
   </head>
   <body>
     <a
@@ -40,17 +41,22 @@
       <main id="app" tabindex="-1"></main>
       <footer>학습 기록은 이 브라우저에 저장됩니다.</footer>
     </div>
-    <script src="content.js?v=classroom-2"></script>
-    <script src="signal-lab.js?v=classroom-2"></script>
-    <script src="studio.js?v=classroom-2"></script>
-    <script src="assessment-bank.js?v=classroom-2"></script>
-    <script src="engine.js?v=classroom-2"></script>
-    <script src="recall.js?v=classroom-2"></script>
-    <script src="transfer.js?v=classroom-2"></script>
-    <script src="primer.js?v=classroom-2"></script>
-    <script src="plan.js?v=classroom-2"></script>
-    <script src="boardui/dist/app.js?v=classroom-2"></script>
-    <script src="theme.js?v=classroom-2"></script>
-    <script src="app.js?v=classroom-2"></script>
+    <script src="content.js?v=course-3"></script>
+    <script src="signal-lab.js?v=course-3"></script>
+    <script src="studio.js?v=course-3"></script>
+    <script src="assessment-bank.js?v=course-3"></script>
+    <script src="mock-bank.js?v=course-3"></script>
+    <script src="engine.js?v=course-3"></script>
+    <script src="recall.js?v=course-3"></script>
+    <script src="transfer.js?v=course-3"></script>
+    <script src="primer.js?v=course-3"></script>
+    <script src="plan.js?v=course-3"></script>
+    <script src="boardui/dist/app.js?v=course-3"></script>
+    <script src="theme.js?v=course-3"></script>
+    <aside id="term-definition" aria-label="선택한 용어 풀이" aria-live="polite" hidden><div class="term-heading"><strong></strong><button data-dismiss aria-label="용어 풀이 닫기">닫기</button></div><p></p><button data-search>용어집에서 찾기</button></aside>
+    <dialog id="term-dictionary" aria-labelledby="term-heading"><div class="term-heading"><h2 id="term-heading">학습 용어집</h2><button aria-label="용어집 닫기">닫기</button></div><p>문제·자료에서 단어를 드래그하거나 길게 눌러 뜻을 확인하세요.</p><input aria-label="용어 검색" type="search" placeholder="예: OTDR, 양자화, DNS"><small role="status"></small><dl></dl></dialog>
+    <script src="glossary.js?v=course-3"></script>
+    <script src="syllabus.js?v=course-3"></script>
+    <script src="app.js?v=course-3"></script>
   </body>
 </html>
