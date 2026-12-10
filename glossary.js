@@ -1,6 +1,116 @@
 // Each row contains a label and its aliases, followed by a learner-facing definition.
 const glossaryRows = [
   ...studyTerms,
+  ["이진 로그|log₂|log2", "2를 몇 제곱해야 주어진 수가 되는지 나타냅니다. 2 × 2 × 2 = 8이므로 log₂ 8 = 3입니다. 신호 상태 8가지를 구별하려면 3비트가 필요합니다."],
+  ["과학적 표기법|지수 표기", "수를 10의 거듭제곱으로 짧게 적는 방법입니다. 2 × 10⁻⁶은 2를 100만으로 나눈 값, 즉 0.000002입니다."],
+  ["헤더|header", "데이터와 함께 보내는 제어 정보입니다. IP 패킷의 헤더에는 목적지 주소 등이 들어갑니다. 파일의 내용만으로 전송 시간을 구하는 예제에서는 이 부분을 제외합니다."],
+  ["오버헤드|overhead", "원래 내용을 전달하기 위해 추가로 드는 비트나 시간입니다. 헤더에 쓰는 비트도 회선 용량을 사용합니다."],
+  ["저역통과 필터|LPF", "낮은 주파수 성분은 통과시키고 높은 주파수 성분은 약하게 하는 필터입니다. 표본화 전에는 기록하려는 대역 밖의 성분을 줄이는 데 사용합니다."],
+  [
+    "MB|메가바이트",
+    "십진 단위로 1 MB는 100만 바이트입니다. 바이트당 8비트이므로 1 MB는 8 Mbit입니다.",
+  ],
+  [
+    "Mbit|Mb|메가비트",
+    "십진 단위로 1 Mbit는 100만 비트입니다. 1 MB 파일에는 8 Mbit가 들어 있습니다.",
+  ],
+  [
+    "kbps|kbit/s",
+    "초당 1,000비트입니다. 예를 들어 128 kbps는 1초에 128,000비트를 전달한다는 뜻입니다.",
+  ],
+  [
+    "Mbps|Mbit/s|메가비트 매 초",
+    "초당 100만 비트입니다. 24 Mbps는 1초에 24 Mbit를 보낼 수 있는 속도입니다.",
+  ],
+  [
+    "회선 속도|링크 속도",
+    "연결 한 구간에서 1초에 보낼 수 있는 비트 수입니다. 예제에서는 이 값으로 파일을 보내는 시간을 계산합니다.",
+  ],
+  [
+    "LAN|근거리 통신망",
+    "집, 학교, 사무실처럼 가까운 범위의 장치들을 연결한 망입니다. 공유기의 LAN 단자는 보통 집 안 장치 쪽에 연결합니다.",
+  ],
+  [
+    "WAN|광역 통신망",
+    "서로 떨어진 지역이나 네트워크를 이어 주는 망입니다. 가정용 공유기의 WAN 단자는 보통 통신사 쪽에 연결합니다.",
+  ],
+  [
+    "공유기|가정용 공유기",
+    "집 안 장치들을 하나의 네트워크에 연결하고 인터넷 방향으로 데이터를 전달하는 장비입니다. 보통 유선 LAN과 Wi-Fi도 제공합니다.",
+  ],
+  [
+    "네트워크 주소",
+    "일반적인 IPv4 LAN에서 망 자체를 나타내는 주소입니다. 예를 들어 192.168.10.0/24에서 192.168.10.0입니다.",
+  ],
+  [
+    "브로드캐스트 주소",
+    "해당 IPv4 서브넷의 장치 전체를 대상으로 보낼 때 쓰는 주소입니다. 예를 들어 192.168.10.0/24에서는 192.168.10.255입니다.",
+  ],
+  [
+    "표본|샘플|sample",
+    "정해진 시각에 읽어 기록한 신호 값 하나입니다. 음성 파형에서는 점 하나가 한 표본입니다.",
+  ],
+  [
+    "표본 간격|샘플링 간격",
+    "한 표본과 다음 표본을 읽는 시각의 차이입니다. 1초에 8,000번 표본을 읽으면 간격은 0.125 ms입니다.",
+  ],
+  [
+    "진폭|amplitude",
+    "신호가 기준점에서 얼마나 크게 변화하는지를 나타내는 크기입니다.",
+  ],
+  [
+    "양자화 해상도",
+    "표본의 크기를 얼마나 촘촘한 단계로 나타낼 수 있는지 뜻합니다. 표본당 3비트로는 최대 8개 단계를 나타냅니다.",
+  ],
+  [
+    "기저대역|baseband",
+    "원래 신호가 반송파로 옮겨지기 전의 주파수 대역입니다. 음성 신호의 기저대역은 낮은 주파수에서 시작합니다.",
+  ],
+  [
+    "정현파|사인파",
+    "사인이나 코사인 함수처럼 매끄럽게 반복되는 한 주파수의 파형입니다.",
+  ],
+  [
+    "나이퀴스트율|Nyquist rate",
+    "기저대역 신호의 최고 주파수의 두 배입니다. 예를 들어 3 kHz까지 포함한 신호의 나이퀴스트율은 6 kHz입니다.",
+  ],
+  [
+    "나이퀴스트 전송률",
+    "이 교재에서는 이상적인 무잡음 저역통과 채널에서 심벌 간 간섭 없이 보낼 수 있는 최대 비트율입니다. 최대 심벌률 2B에 심벌당 비트 수를 곱합니다.",
+  ],
+  [
+    "시간 슬롯|타임 슬롯",
+    "순서대로 돌아오는 짧은 시간 구간입니다. 시분할 다중화는 채널마다 정해진 시간 구간을 배정합니다.",
+  ],
+  [
+    "AWGN|가산 백색 가우스 잡음",
+    "신호에 더해지고, 관찰하는 주파수 대역에서 전력 밀도가 일정하며, 순간 크기가 가우스 분포를 따른다고 보는 잡음 모형입니다.",
+  ],
+  [
+    "무잡음 채널|잡음 없는 채널",
+    "계산이나 비교를 위해 잡음이 없다고 놓은 이상적인 전송 경로입니다.",
+  ],
+  [
+    "채널 용량|샤논 용량|이론 용량",
+    "주어진 채널에서 오류율을 충분히 낮추며 보낼 수 있는 이론적인 최대 전송률입니다. 가산 백색 가우스 잡음 모형에서는 대역폭과 신호 대 잡음비로 계산합니다.",
+  ],
+  [
+    "전력비|선형 전력비",
+    "두 전력을 나눈 값입니다. 예를 들어 출력이 입력의 두 배면 전력비는 2이고 데시벨로는 약 3 dB입니다.",
+  ],
+  ["mW|밀리와트", "1 W의 천분의 1인 전력 단위입니다. 1 mW는 0 dBm입니다."],
+  [
+    "송신 전력",
+    "송신기가 케이블이나 안테나 쪽으로 내보내는 신호의 전력입니다.",
+  ],
+  [
+    "수신 전력|수신 레벨",
+    "전송로를 지나 수신기 입력에 도착한 신호의 전력입니다. 예제에서는 dBm으로 읽습니다.",
+  ],
+  [
+    "커넥터|플러그",
+    "케이블 끝에서 장비나 다른 케이블에 꽂아 연결하도록 만든 부품입니다.",
+  ],
   [
     "표본화|샘플링|sampling",
     "연속 신호의 값을 일정 시간 간격으로 읽어 이산적인 값의 열로 만드는 과정입니다.",
@@ -31,7 +141,7 @@ const glossaryRows = [
     "비트율|전송률|bit rate|bps",
     "단위 시간에 전달하는 비트 수입니다. 1 Mbps는 초당 1,000,000비트입니다.",
   ],
-  ["바이트|byte", "8비트를 묶은 데이터 크기의 단위입니다."],
+  ["바이트|byte|B", "8비트를 묶은 데이터 크기의 단위입니다."],
   [
     "baud|보드|심벌률",
     "초당 전송하는 심벌 수입니다. 한 심벌에 여러 비트가 담길 수 있습니다.",
@@ -383,6 +493,7 @@ const baseAliases = {
   DNS: ["도메인 이름 시스템"],
   DHCP: ["동적 호스트 구성 프로토콜"],
   심벌: ["심볼", "symbol"],
+  비트: ["bit", "b"],
 };
 const glossaryEntries = glossaryRows.map(([labels, meaning]) => {
   const [name, ...aliases] = labels.split("|");
@@ -392,14 +503,27 @@ function glossaryKey(value) {
   return value.normalize("NFKC").toLowerCase().replace(/\s+/g, "").trim();
 }
 function findGlossaryEntry(text) {
-  const raw = glossaryKey(text.replace(/^[“‘(]+|[”’).,?!]+$/g, ""));
+  const raw = text
+    .replace(/^[“‘(]+|[”’).,?!]+$/g, "")
+    .normalize("NFKC")
+    .replace(/\s+/g, "");
   const keys = [
     raw,
     raw.replace(/(에서는|에서|으로|와|과|을|를|이|가|의|은|는|로|에)$/, ""),
   ];
+  // Unit symbols such as B and b differ by case. Prefer the exact spelling
+  // before trying case-insensitive aliases for protocol names and other terms.
+  for (const key of keys) {
+    const exact = glossaryEntries.find((entry) =>
+      [entry.name, ...entry.aliases].some(
+        (label) => label.normalize("NFKC").replace(/\s+/g, "") === key,
+      ),
+    );
+    if (exact) return exact;
+  }
   return glossaryEntries.find((entry) =>
     [entry.name, ...entry.aliases].some((label) =>
-      keys.includes(glossaryKey(label)),
+      keys.some((key) => glossaryKey(key) === glossaryKey(label)),
     ),
   );
 }
@@ -423,6 +547,8 @@ function setupGlossary() {
         glossaryKey(label).includes(key),
       ),
     );
+    const exact = search.value.trim() && findGlossaryEntry(search.value.trim());
+    if (exact && entries.includes(exact)) entries.unshift(...entries.splice(entries.indexOf(exact), 1));
     matches.replaceChildren();
     for (const item of entries) {
       const title = document.createElement("dt"),

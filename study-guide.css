@@ -4,8 +4,8 @@
 #term-definition,
 #term-dictionary {
   background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--line);
+  color: var(--fg);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 18px;
   box-shadow: 0 8px 32px #14253c25;
@@ -23,7 +23,7 @@
 #term-dictionary button {
   padding: 6px 10px;
   border-radius: 8px;
-  background: var(--color-background-secondary-default);
+  background: var(--subtle);
   cursor: pointer;
 }
 .term-heading,
@@ -45,7 +45,7 @@
 #term-dictionary input {
   display: block;
   width: 100%;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 10px;
   margin-block: 10px;
@@ -69,14 +69,14 @@
 }
 .syllabus-unit {
   padding-block: 20px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--border);
 }
 .syllabus p {
   margin-block: 8px;
 }
 .syllabus small {
   display: block;
-  color: var(--muted);
+  color: var(--fg-muted);
   margin-top: 8px;
 }
 .syllabus a {
@@ -109,17 +109,17 @@
   flex-wrap: wrap;
   gap: 4px 12px;
   padding: 7px 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--border);
 }
 .syllabus-calendar li span {
-  color: var(--muted);
+  color: var(--fg-muted);
   font-variant-numeric: tabular-nums;
 }
 .media-transcript {
   margin-top: 8px;
 }
 .media-transcript summary {
-  color: var(--muted);
+  color: var(--fg-muted);
   font-size: 0.875rem;
 }
 .syllabus-totals {
@@ -127,11 +127,11 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 16px 0 4px;
   padding: 12px 0;
-  border-block: 1px solid var(--line);
+  border-block: 1px solid var(--border);
 }
 .syllabus-totals div {
   padding-inline: 10px;
-  border-inline-start: 1px solid var(--line);
+  border-inline-start: 1px solid var(--border);
 }
 .syllabus-totals div:first-child {
   padding-inline-start: 0;
@@ -139,7 +139,7 @@
 }
 .syllabus-totals dt {
   font-size: 0.8125rem;
-  color: var(--muted);
+  color: var(--fg-muted);
 }
 .syllabus-totals dd {
   margin: 2px 0 0;
@@ -150,16 +150,23 @@
   gap: 0 22px;
 }
 .syllabus-links li {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--border);
 }
 .syllabus .syllabus-links a {
   display: block;
   padding-block: 8px;
   text-decoration: none;
-  color: var(--ink);
+  color: var(--fg);
 }
 .syllabus .syllabus-links a:hover,
 .syllabus .syllabus-links a:focus-visible {
-  color: var(--accent-strong);
+  color: var(--select-text);
   text-decoration: underline;
 }
+.syllabus-week {background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:.6rem 1rem;}
+.syllabus-week section {display:grid;grid-template-columns:minmax(7rem,1fr) 4fr;padding:.7rem 0;border-top:1px solid var(--border);gap:1rem;}
+#app .syllabus-week h3 {font-size:.95rem;margin-top:.45rem;font-variant-numeric:tabular-nums;}
+.syllabus-week li {display:flex;align-items:baseline;gap:.5rem;}
+.syllabus-week small {white-space:nowrap;}
+#app .syllabus-week button {background:none;box-shadow:none;border:0;padding:.35rem 0;justify-content:start;text-align:start;color:var(--select-text);}
+@media(max-width:600px){.syllabus-week section {grid-template-columns:1fr;gap:.25rem;}}

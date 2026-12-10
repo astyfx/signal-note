@@ -28,6 +28,14 @@ function syllabusView() {
     "분 설정으로 남은 활동을 배치한 예상입니다.</p><ul>" +
     dates +
     '</ul><a href="#home">목표일·학습 시간 조정</a></details>';
+  const firstDay = schedule.schedule[0]?.date;
+  const nextWeek = firstDay ? schedule.schedule.filter(row =>
+    Date.parse(row.date) - Date.parse(firstDay) < 7 * 86400000
+  ) : [];
+  const upcoming = nextWeek.length ? `<details class="syllabus-week"><summary>다음 학습일부터 7일간의 수업</summary>
+    <p>현재 설정한 하루 ${schedule.cfg.minutes}분 기준입니다. 날짜를 따라 수업을 열면 진도가 학습 계획에도 기록됩니다.</p>
+    ${nextWeek.map(row => `<section><h3><time datetime="${row.date}">${esc(row.date)}</time></h3>
+    <ul>${row.tasks.map(task => `<li><button type="button" onclick="plan.start('${task.id}')" ${task.locked ? "disabled" : ""}>${esc(task.name)}</button> <small>${task.minutes}분</small></li>`).join("")}</ul></section>`).join("")}</details>` : "";
   const outline = [
     [
       "신호가 비트열이 되어 전송되는 과정을 설명하고 전송률·손실을 계산합니다.",
@@ -88,7 +96,7 @@ function syllabusView() {
   return (
     '<article class="syllabus"><header><h1>학습 안내 · 실라버스</h1><p>입문에서 단위를 익히고 다섯 과목과 실기를 차례로 공부하세요. 오늘의 분량은 <a href="#home">학습 계획</a>에서 확인할 수 있습니다. 낯선 단어는 드래그하거나 길게 눌러 뜻을 확인하세요. 키보드로는 상단 용어집에서 검색할 수 있습니다.</p></header>' +
     totals +
-    calendar +
+    calendar + upcoming +
     '<section class="syllabus-unit"><h2>첫걸음</h2><p>계산기만 준비하세요. bit와 byte, 시간과 속도, 전력과 손실을 예제에 대입하고 같은 개념을 다른 조건에서 풀어봅니다.</p>' +
     itemLinks(primerUnits.map((u, i) => [u.title, "#primer/" + i])) +
     "</section>" +

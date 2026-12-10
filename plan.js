@@ -217,7 +217,9 @@ const plan = (() => {
                   attempt.percent +
                   "점입니다. 과목별 오답을 보충한 뒤 다시 응시하세요."
               : (legacyMock
-                  ? "이전 방식의 최근 모의고사 점수는 " + legacyMock.percent + "점입니다. "
+                  ? "이전 방식의 최근 모의고사 점수는 " +
+                    legacyMock.percent +
+                    "점입니다. "
                   : "") +
                   "실전처럼 150분을 확보하세요. 준비 목표는 평균 70점과 과목별 50점입니다.",
           ),
@@ -470,7 +472,7 @@ const plan = (() => {
     render();
   }
   function settingsForm(cfg) {
-    return `<form class="plan-settings card card-body mb-3" onsubmit="plan.settings(event)"><h2>학습 일정 설정</h2><div class="row g-3"><label class="col-sm-4">시작일<input class="form-control" required name="start" type="date" value="${esc(cfg.start)}"></label><label class="col-sm-4">개인 목표일 (선택)<input class="form-control" name="target" type="date" value="${esc(cfg.target)}"></label><label class="col-sm-4">하루 공부 시간<select class="form-select" name="minutes">${minuteChoices.map((n) => '<option value="' + n + '" ' + (cfg.minutes === n ? "selected" : "") + ">" + n + "분</option>").join("")}</select></label></div><fieldset class="mt-3"><legend class="fs-6">학습 요일</legend><div class="d-flex flex-wrap gap-3">${orderedDays.map((i) => `<label class="form-check"><input class="form-check-input" name="weekday" type="checkbox" value="${i}" ${cfg.days.includes(i) ? "checked" : ""}> ${dayNames[i]}요일</label>`).join("")}</div></fieldset><label class="form-check"><input class="form-check-input" type="checkbox" name="mockBlock" ${cfg.mockBlock ? "checked" : ""}> 모의고사 날은 평소 공부 시간과 별도로 연속 150분 확보 가능</label><p role="alert" class="text-danger"></p><div class="d-flex gap-2"><button class="btn btn-primary" type="submit">일정 적용</button>${button("취소", "plan.toggle()")}</div></form>`;
+    return `<form class="plan-settings card card-body mb-3" onsubmit="plan.settings(event)"><h2>학습 일정 설정</h2><div class="row g-3"><label class="col-sm-4">시작일<input class="form-control" required name="start" type="date" value="${esc(cfg.start)}"></label><label class="col-sm-4">개인 목표일 (선택)<input class="form-control" name="target" type="date" value="${esc(cfg.target)}"></label><label class="col-sm-4">하루 공부 시간<select class="form-select" name="minutes">${minuteChoices.map((n) => '<option value="' + n + '" ' + (cfg.minutes === n ? "selected" : "") + ">" + n + "분</option>").join("")}</select></label></div><fieldset class="mt-3"><legend class="fs-6">학습 요일</legend><div class="d-flex flex-wrap gap-3">${orderedDays.map((i) => `<label class="form-check"><input class="form-check-input" name="weekday" type="checkbox" value="${i}" ${cfg.days.includes(i) ? "checked" : ""}> ${dayNames[i]}요일</label>`).join("")}</div></fieldset><fieldset><legend class="fs-6">모의고사 시간 확보</legend><p>모의고사는 회차마다 연속 150분이 필요합니다. 하루 공부 시간이 더 짧은 경우, 시험 보는 날에만 별도로 시간을 내실 수 있다면 아래에서 선택하세요.</p><label class="form-check"><input class="form-check-input" type="checkbox" name="mockBlock" ${cfg.mockBlock ? "checked" : ""}> 모의고사 날에 별도로 연속 150분 확보 가능</label></fieldset><p role="alert" class="text-danger"></p><div class="d-flex gap-2"><button class="btn btn-primary" type="submit">일정 적용</button>${button("취소", "plan.toggle()")}</div></form>`;
   }
   function taskType(id) {
     const types = {
@@ -507,9 +509,12 @@ const plan = (() => {
                   c.min +
                   "분" +
                   (c.min < 150 && m.budget.mocks
-                    ? "과 모의고사 날 연속 150분"
+                    ? "과 모의고사 날마다 연속 150분"
                     : "") +
-                  "이 필요합니다."
+                  "이 필요합니다." +
+                  (c.min < 150 && m.budget.mocks
+                    ? " 설정을 열어 ‘모의고사 시간 확보’에서 시간을 낼 수 있는지 선택하세요."
+                    : "")
                 : "선택한 요일로는 하루 5시간을 확보해도 부족합니다. 공부할 요일을 늘려 주세요."
           }</p>${
             c.min
@@ -593,7 +598,7 @@ const plan = (() => {
       edit: () => plan.toggle(),
       compare: () => plan.showPace(),
     };
-    return `<div class="plan-page"><div data-board-view="overview"></div>${editing ? settingsForm(m.cfg) : ""}${reviewCard()}<div data-board-view="dashboard"></div>${pacePanel(m)}<details class="plan-readiness"><summary>준비도와 출제 범위 확인</summary><p>필기는 정규 과목 점검 80%와 모의고사 두 회차의 목표 달성, 실기는 계산 정답과 서술형 자기점검으로 확인합니다.</p><a href="https://www.cq.or.kr/qh_quagm01_003.do" target="_blank" rel="noopener">공식 시험 기준 ↗</a><p>PDH·SDH 프레임, 건물 인증 등급별 기준, 공사 규모별 감리 배치와 전체 설계도서 작성은 별도 학습이 필요합니다.</p><a href="https://www.cq.or.kr/qh_cusgm10_002.do?bbscttNo=75" target="_blank" rel="noopener">KCA 출제기준 ↗</a></details></div>`;
+    return `<div class="plan-page"><div data-study-view="overview"></div>${editing ? settingsForm(m.cfg) : ""}${reviewCard()}<div data-study-view="dashboard"></div>${pacePanel(m)}<details class="plan-readiness"><summary>준비도와 출제 범위 확인</summary><p>필기는 정규 과목 점검 80%와 모의고사 두 회차의 목표 달성, 실기는 계산 정답과 서술형 자기점검으로 확인합니다.</p><a href="https://www.cq.or.kr/qh_quagm01_003.do" target="_blank" rel="noopener">공식 시험 기준 ↗</a><p>PDH·SDH 프레임, 건물 인증 등급별 기준, 공사 규모별 감리 배치와 전체 설계도서 작성은 별도 학습이 필요합니다.</p><a href="https://www.cq.or.kr/qh_cusgm10_002.do?bbscttNo=75" target="_blank" rel="noopener">KCA 출제기준 ↗</a></details></div>`;
   }
   function returnBar(currentTask) {
     const active = state.pathPlan?.active;
@@ -612,6 +617,13 @@ const plan = (() => {
     course,
     start,
     settings,
+    upcomingDate(taskId) {
+      const m = model();
+      const day = m.schedule.find(({ tasks }) =>
+        tasks.some((t) => t.id === taskId),
+      );
+      return day && day.date > m.today ? nice(day.date) : null;
+    },
     showPace() {
       document.querySelector("#plan-pace")?.focus();
     },
@@ -626,7 +638,6 @@ const plan = (() => {
       f.elements.minutes.value = c.min;
       for (const check of f.querySelectorAll("[name=weekday]"))
         check.checked = c.days.includes(+check.value);
-      f.dispatchEvent(new Event("boardui:sync", { bubbles: true }));
       f.scrollIntoView({ block: "start" });
       f.elements.minutes.focus();
     },

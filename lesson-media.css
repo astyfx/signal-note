@@ -1,5 +1,5 @@
 .field-experiment {
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: var(--radius-2lg, 12px);
   overflow: hidden;
   padding: clamp(14px, 2.4vw, 24px);
@@ -54,7 +54,7 @@
 }
 .field-result {
   padding-top: 12px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
   font-variant-numeric: tabular-nums;
 }
 .field-envelope {
@@ -150,7 +150,7 @@
 }
 .cable-test-results :is(th, td) {
   padding: 8px 6px;
-  border-block-end: 1px solid var(--line);
+  border-block-end: 1px solid var(--border);
   text-align: start;
 }
 .cable-test-results :is(th:first-child, td:nth-child(4)) {

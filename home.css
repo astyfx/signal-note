@@ -1,4 +1,3 @@
-/* BoardUI supplies all control, table, stat and disclosure visuals. */
 .study-sections,
 .plan-page {
   display: grid;
@@ -40,12 +39,12 @@
 }
 .study-heading p,
 .study-next p {
-  color: var(--color-text-secondary);
+  color: var(--fg-muted);
   margin: 0.3rem 0 0;
 }
 .study-next {
   padding: 22px 0;
-  border-block: 1px solid var(--color-border-table);
+  border-block: 1px solid var(--border);
 }
 .study-next > div:first-child {
   flex: 1 1 360px;
@@ -68,20 +67,20 @@
   gap: 16px;
 }
 .pace-options > div {
-  border: 1px solid var(--color-border-table);
+  border: 1px solid var(--border);
   border-radius: var(--radius-2lg);
   padding: 16px;
 }
 .pace-options small {
   display: block;
-  color: var(--color-text-secondary);
+  color: var(--fg-muted);
 }
 .subject-scroll {
   min-width: 0;
   max-width: 100%;
   overflow-x: auto;
 }
-#app [data-board-view] {
+#app [data-study-view] {
   min-width: 0;
 }
 @media (max-width: 660px) {
@@ -110,7 +109,7 @@
   display: grid;
   grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
   align-items: stretch;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: 16px;
   overflow: hidden;
   margin-top: 20px;
@@ -133,19 +132,19 @@
 .next-activity p:not(.lesson-context),
 .transfer-preview > p,
 .featured-lab p {
-  color: var(--muted);
+  color: var(--fg-muted);
   margin: 0;
   max-width: 50ch;
 }
 .lesson-context {
   margin: 0;
-  color: var(--accent-strong);
+  color: var(--select-text);
   font-weight: 600;
   font-size: 0.9rem;
 }
 .transfer-preview {
-  background: var(--color-background-secondary-default);
-  border-inline-start: 1px solid var(--line);
+  background: var(--subtle);
+  border-inline-start: 1px solid var(--border);
 }
 .preview-title,
 .preview-adjust {
@@ -203,12 +202,12 @@
   fill: #ffe18e;
 }
 .preview-adjust output {
-  color: var(--muted);
+  color: var(--fg-muted);
   font-size: 0.875rem;
 }
 .preview-adjust b {
   font-size: 1.12rem;
-  color: var(--ink);
+  color: var(--fg);
   font-variant-numeric: tabular-nums;
 }
 .featured-grid {
@@ -217,7 +216,7 @@
   gap: 14px;
 }
 .featured-lab {
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
   min-width: 0;
@@ -280,7 +279,7 @@
   }
   .transfer-preview {
     border-inline-start: 0;
-    border-block-start: 1px solid var(--line);
+    border-block-start: 1px solid var(--border);
   }
   .next-activity {
     gap: 14px;

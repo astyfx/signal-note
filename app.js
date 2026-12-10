@@ -89,8 +89,8 @@ function render() {
   document.getElementById("term-definition").hidden = true;
   const dictionary = document.getElementById("term-dictionary");
   if (dictionary.open && !glossaryAllowed()) dictionary.close();
-  BoardUI.releaseClassroom();
-  BoardUI.releaseStudyViews();
+  StudyUI.releaseClassroom();
+  StudyUI.releaseStudyViews();
   studyView = null;
   app.dataset.view = routes[page];
   app.innerHTML = [
@@ -102,15 +102,15 @@ function render() {
     reviewDesk,
     syllabusView,
   ][page]();
-  BoardUI.renderShell(page, tabs, routes, glossaryAllowed());
+  StudyUI.renderShell(page, tabs, routes, glossaryAllowed());
   if (page === 1 && (reading === 0 || reading === 20)) drawSignal(12);
   if (page === 0) app.insertAdjacentHTML("beforeend", transferPanel());
   else app.insertAdjacentHTML("beforeend", planReturnBar(page === 1 ? (primerId !== null ? "primer-" + primerId : reading !== null ? "lesson-" + reading : null) : undefined));
-  BoardUI.mountStudyViews(app, studyView);
+  StudyUI.mountStudyViews(app, studyView);
   if (page === 1 && (primerId !== null || reading !== null)) {
     const intro = primerId !== null;
     const id = intro ? primerId : reading;
-    BoardUI.mountClassroom(app, {
+    StudyUI.mountClassroom(app, {
       previous: state.casePredictions?.[id],
       record: (choice) => {
         state.casePredictions ||= {};
@@ -121,7 +121,6 @@ function render() {
       body: intro ? primerUnits[id].idea : lessons[id][2],
     });
   }
-  applyTheme();
 }
 function activityHeader(index, title, description, stats = []) {
   return `<header class="activity-head"><div><h1>${esc(title)}</h1><p>${esc(description)}</p></div>${stats.map(([v, label]) => `<small>${esc(label)} · ${esc(v)}</small>`).join("")}</header>`;
@@ -151,7 +150,6 @@ function mark(i) {
   const bookmark = app.querySelector("[data-lesson-bookmark]");
   if (!bookmark) return;
   bookmark.innerHTML = lessonBookmark(i);
-  BoardUI.update(bookmark);
   bookmark.querySelector("button")?.focus({ preventScroll: true });
 }
 function lessonBookmark(i) {
@@ -173,7 +171,6 @@ function checkLesson(i, choice) {
     const bar = app.querySelector(".plan-return");
     if (bar) bar.outerHTML = planReturnBar();
   }
-  applyTheme();
   check.querySelector("#lesson-feedback")?.focus({ preventScroll: true });
 }
 function knowledgeCheck(i) {
@@ -247,7 +244,7 @@ function theory() {
       subject,
       title,
       body,
-      activity: BoardUI.lessonActivity(id) || "조작 실험",
+      activity: StudyUI.lessonActivity(id) || "조작 실험",
       done: state.done.includes(id),
       marked: state.marks.includes(id),
       open: () => readLesson(id),
@@ -260,7 +257,17 @@ function theory() {
       bookmarksOnly = value;
     },
   };
-  return '<div data-board-view="catalog"></div>';
+  return '<div data-study-view="catalog"></div>';
+}
+function calculationHelp(id) {
+  const examples = {
+    1: ["log₂를 계산기 없이 읽는 법", "1에서 시작해 두 배씩 늘려 보세요. 1 → 2 → 4 → 8은 세 번이므로 log₂ 8 = 3입니다. 상태가 8개면 각 상태를 000부터 111까지 세 자리로 나타낼 수 있습니다."],
+    15: ["10의 음수 지수 읽기", "10⁻³은 1 ÷ 1,000, 10⁻⁶은 1 ÷ 1,000,000입니다. 비트 100만 개 중 하나가 틀리면 오류 비율은 0.000001 = 1 × 10⁻⁶입니다. 백분율을 물을 때만 여기에 100을 곱합니다."],
+    16: ["식에 넣기 전에 단위 읽기", "대역폭 1 kHz는 1,000 Hz입니다. 선형 전력비가 3이면 먼저 1을 더해 4가 됩니다. 2를 두 번 곱하면 4이므로 log₂ 4 = 2입니다. 따라서 1,000 × 2 = 2,000 bit/s입니다."],
+    17: ["심벌 수에서 비트 수로 바꾸기", "초당 100심벌을 보내고 심벌 하나가 00·01·10·11 중 하나라면, 심벌마다 비트 두 개를 보냅니다. 즉 100 baud × 2 bit/심벌 = 200 bit/s입니다."],
+  };
+  const example = examples[id];
+  return example ? `<details class="calculation-help"><summary>${esc(example[0])}</summary><p>${esc(example[1])}</p></details>` : "";
 }
 function reader(i) {
   const [s, t, body, q, opts, ex] = lessons[i],
@@ -278,7 +285,7 @@ function reader(i) {
   )}</span></div><h2 class="lesson-concept-heading">핵심 개념</h2><p class="lesson-concept">${esc(body)}</p>${lessonGlossary(
     t,
     body,
-  )}<div data-source-lesson="${i}"></div>${BoardUI.lessonActivity(i) ? `<div data-lesson-media="${i}"></div>` : interactiveLesson(i)}${
+  )}${calculationHelp(i)}<div data-source-lesson="${i}"></div>${StudyUI.lessonActivity(i) ? `<div data-lesson-media="${i}"></div>` : interactiveLesson(i)}${
     n === ids.length - 1 ? subjectExtension(s) : ""
   }<section class="worked" data-lesson-check>${knowledgeCheck(
     i,

@@ -1,4 +1,4 @@
-/* Reading measure and activity layout. Controls render their own BoardUI styles. */
+/* Reading measure and activity layout. Activity-specific layouts. */
 #app:not([data-view="home"])
   > :where(section, article, details, header, div)
   + :where(section, article, details, header, div) {
@@ -40,7 +40,7 @@
 .mock-facts dt,
 .studio-paper > small,
 .reader > small {
-  color: var(--muted);
+  color: var(--fg-muted);
 }
 #app:not([data-view="home"])
   :is(.reader, .studio-paper, .exam-question, .exam-result, .calc-training) {
@@ -63,14 +63,6 @@
   font-size: var(--reading-size);
   line-height: 1.8;
 }
-/* Long answer choices must wrap on phones, including inside the BoardUI RadioCard. */
-#app [data-board-control="RadioGroup"] .truncate {
-  white-space: normal;
-  overflow: visible;
-  text-overflow: clip;
-  font-size: var(--reading-size);
-  line-height: 1.6;
-}
 #app :is(.reader, .studio-paper, .exam-result) :where(dd, li) {
   font-size: var(--reading-size);
   line-height: 1.75;
@@ -85,7 +77,7 @@
 .calc-training,
 .exam-result {
   padding-block: 18px;
-  border-block-start: 1px solid var(--line);
+  border-block-start: 1px solid var(--border);
 }
 .reader > label,
 .reader .signal-lab > label,
@@ -109,7 +101,7 @@
 }
 .signal-lab svg {
   max-width: 100%;
-  background: var(--color-neutral-900);
+  background: var(--inverse);
 }
 .signal-lab output {
   font-variant-numeric: tabular-nums;
@@ -117,8 +109,7 @@
 .studio-form {
   max-width: 720px;
 }
-.studio-form > button,
-.studio-form > .board-slot {
+.studio-form > button {
   justify-self: start;
 }
 .exam-intro,
@@ -130,7 +121,7 @@
 .review-columns > section {
   min-width: 0;
   padding: 18px 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
 }
 .exam-intro p,
 .calc-training p,
@@ -179,7 +170,6 @@
 }
 .plan-settings fieldset,
 .plan-settings .row,
-.studio-shell > [data-board-control],
 .plan-readiness,
 .transfer,
 .plan-return {
@@ -187,7 +177,7 @@
 }
 .plan-return {
   padding-block: 14px;
-  border-block-start: 1px solid var(--line);
+  border-block-start: 1px solid var(--border);
 }
 @media (max-width: 680px) {
   .exam-intro,
@@ -222,36 +212,36 @@
   min-width: 0;
 }
 .classroom-guide {
-  border-inline-start: 1px solid var(--line);
+  border-inline-start: 1px solid var(--border);
   padding: 4px 0 4px 16px;
   max-height: calc(100dvh - 40px);
   overflow: auto;
 }
 .guide-heading { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
 #app .guide-heading h2 { font-size: 1rem; margin: 0; }
-.guide-count, .lesson-listen small { color: var(--muted); font-size: .8125rem; }
+.guide-count, .lesson-listen small { color: var(--fg-muted); font-size: .8125rem; }
 .guide-count { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .classroom-guide ol { list-style: none; display: grid; gap: 2px; padding: 0; margin: 12px 0 0; }
 .classroom-guide li { min-width: 0; }
 .classroom-guide li button {
   display: block; width: 100%; min-height: 38px; text-align: start;
   padding: 6px 12px; border-inline-start: 3px solid transparent;
-  font: inherit; font-size: .9375rem; line-height: 1.5; color: var(--muted); background: transparent;
+  font: inherit; font-size: .9375rem; line-height: 1.5; color: var(--fg-muted); background: transparent;
 }
-.classroom-guide li button:hover { background: var(--color-background-secondary-default); }
-.classroom-guide li button[aria-current="step"] { border-color: var(--accent); background: var(--tint); color: var(--accent-strong); font-weight: 600; }
-.classroom-guide li button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.classroom-guide li button:hover { background: var(--subtle); }
+.classroom-guide li button[aria-current="step"] { border-color: var(--select); background: var(--select-soft); color: var(--select-text); font-weight: 600; }
+.classroom-guide li button:focus-visible { outline: 2px solid var(--select); outline-offset: -2px; }
 .classroom-layout article > * { scroll-margin-top: 20px; }
 .guide-toggle { display: none; }
 @container lesson-room (max-width: 54rem) {
   .classroom-layout { grid-template: "guide" auto "content" auto / minmax(0, 46rem); gap: 16px; }
   .classroom-rail { position: static; }
-  .classroom-guide { max-height: none; overflow: visible; padding: 8px 0; border: 0; border-block: 1px solid var(--line); }
+  .classroom-guide { max-height: none; overflow: visible; padding: 8px 0; border: 0; border-block: 1px solid var(--border); }
   .guide-toggle { display: block; }
   #app .guide-heading h2, .guide-items:not(.expanded) { display: none; }
 }
 .field-scene {
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   padding: clamp(14px, 3vw, 24px);
   border-radius: var(--radius-2lg);
 }
@@ -273,7 +263,7 @@
 .catalog-activity {
   display: block;
   margin-top: 2px;
-  color: var(--muted);
+  color: var(--fg-muted);
   font-size: 0.8125rem;
   font-weight: 400;
 }
@@ -290,7 +280,7 @@
 }
 .case-reveal {
   padding-top: 12px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
 }
 .case-reveal dl {
   display: grid;
@@ -300,7 +290,7 @@
 }
 .case-reveal dl > div {
   padding: 12px;
-  background: var(--color-background-secondary-default);
+  background: var(--subtle);
   border-radius: var(--radius-2lg);
 }
 .case-reveal dt {
@@ -322,3 +312,8 @@
 .speech-axis { fill: #d8e4f1; font: 12px var(--font-sans); }
 .speech-trace { fill: none; stroke: #83d2cd; stroke-width: 1.4; }
 .speech-plot circle { fill: #f9d787; }
+#app .classroom-layout .reader {background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:clamp(18px,2.2vw,34px);}
+#app .reader :where(.alert, #primer-feedback:not(:empty)) {border-radius:12px;background:var(--select-soft);padding:.85rem 1rem;}
+#app .reader :where(.alert-success) {background:var(--success-soft);}
+#app .reader :where(.alert-warning) {background:var(--warning-soft);}
+@media(max-width:680px){#app .classroom-layout .reader {border:0;padding:0;background:transparent;}}

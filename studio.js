@@ -724,7 +724,7 @@ function studioLab() {
         };
       }),
     };
-    return `<div class="studio-shell">${header}<div class="studio-actions row">${actions}</div><div class="drill-heading"><h2>${title}</h2><p>${calc ? "유형별 5세트 · 수치 입력 후 자동 채점" : "답안 작성 후 세 가지 기준으로 자기점검"}</p></div><div data-board-view="directory"></div></div>`;
+    return `<div class="studio-shell">${header}<div class="studio-actions row">${actions}</div><div class="drill-heading"><h2>${title}</h2><p>${calc ? "유형별 5세트 · 수치 입력 후 자동 채점" : "답안 작성 후 세 가지 기준으로 자기점검"}</p></div><div data-study-view="directory"></div></div>`;
   }
   const i = s.activeLab,
     variant = s.variant || 1,
@@ -865,7 +865,7 @@ function studioArchive() {
         [studioRounds.length, "수록 회차"],
         [studioPapers.length, "재구성 문항"],
       ],
-    )}<details><summary>2027년 준비에 이 자료를 쓰는 방법</summary><p>먼저 이론과 과목 점검으로 현재 범위를 공부하고, 아래 과거 회차로 계산 과정과 문제 읽기를 연습하세요. 과거 법규 문항은 응시 시점의 현행 규정을 다시 확인하세요.</p><p>적용 출제기준은 2026년 1월 1일부터 2028년 12월 31일까지입니다. 필기는 5과목 100문항, 실기는 정보통신 실무 필답형이며 시험 시간은 각각 150분입니다. 학습 계획의 모의고사와 실기 사례는 자체 제작했습니다.</p><a href="https://www.cq.or.kr/qh_cusgm10_002.do?bbscttNo=75" target="_blank" rel="noopener">KCA 출제기준 공지와 원문 열기 ↗</a></details><div data-board-view="directory"></div><details><summary>외부 CBT 점수 기록${
+    )}<details><summary>2027년 준비에 이 자료를 쓰는 방법</summary><p>먼저 이론과 과목 점검으로 현재 범위를 공부하고, 아래 과거 회차로 계산 과정과 문제 읽기를 연습하세요. 과거 법규 문항은 응시 시점의 현행 규정을 다시 확인하세요.</p><p>적용 출제기준은 2026년 1월 1일부터 2028년 12월 31일까지입니다. 필기는 5과목 100문항, 실기는 정보통신 실무 필답형이며 시험 시간은 각각 150분입니다. 학습 계획의 모의고사와 실기 사례는 자체 제작했습니다.</p><a href="https://www.cq.or.kr/qh_cusgm10_002.do?bbscttNo=75" target="_blank" rel="noopener">KCA 출제기준 공지와 원문 열기 ↗</a></details><div data-study-view="directory"></div><details><summary>외부 CBT 점수 기록${
       state.logs?.length ? " · " + state.logs.length + "건" : ""
     }</summary><form class="studio-form" onsubmit="studioLog(event)"><label>회차<input name="round" required maxlength="50" placeholder="예: 2023년 2회"></label><label>총점 (100점 만점)<input type="number" name="points" min="0" max="100" step="0.1" required></label><label>복습 메모<textarea name="memo" maxlength="1500"></textarea></label><button>기록 저장</button></form>${(
       state.logs || []

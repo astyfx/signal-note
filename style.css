@@ -22,23 +22,10 @@
   font-weight: 600;
   font-display: swap;
 }
-/* The application grid and reading widths are local. Colors and type sizes
-   follow the semantic tokens in BoardUI's bundled registry stylesheet. */
 :root {
   color-scheme: light;
-  --ink: var(--color-text-primary);
-  --muted: var(--color-text-secondary);
-  --accent: var(--color-accent-600);
-  --accent-strong: var(--color-accent-700);
-  --tint: var(--color-accent-50);
-  --line: var(--color-border-table);
-  --surface: var(--color-background-primary-default);
-  --canvas: var(--color-background-full);
-  --positive: var(--color-green-700);
-  --negative: var(--color-text-error-primary);
-  --focus: var(--color-border-focus-ring);
   --font-sans: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  /* Shared type ramp for BoardUI, including controls rendered in portals. */
+  --radius-2lg: 14px;
   --reading-size: clamp(1.0625rem, 1rem + 0.22vw, 1.125rem);
   --text-body-regular: 1rem;
   --text-body-medium: 1rem;
@@ -61,7 +48,7 @@ body {
   grid-template-columns: auto minmax(0, 1fr);
   min-height: 100dvh;
   background: var(--canvas);
-  color: var(--ink);
+  color: var(--fg);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
@@ -108,7 +95,7 @@ body {
 }
 .shell footer {
   padding-block: 16px 24px;
-  color: var(--muted);
+  color: var(--fg-muted);
   font-size: var(--text-caption-1-medium);
 }
 .skip {
@@ -118,13 +105,13 @@ body {
   transform: translateY(-200%);
   padding: 8px 12px;
   background: var(--surface);
-  color: var(--ink);
+  color: var(--fg);
 }
 .skip:focus {
   transform: none;
 }
 #app :where(h1, h2, h3, h4) {
-  color: var(--ink);
+  color: var(--fg);
   font-weight: 600;
   line-height: 1.35;
   text-wrap: pretty;
@@ -153,7 +140,7 @@ body {
   min-width: 0;
 }
 #app :where(a:not([class])) {
-  color: var(--accent-strong);
+  color: var(--select-text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -200,10 +187,10 @@ body {
   text-align: start;
 }
 #app :where(.text-success) {
-  color: var(--positive);
+  color: var(--success-text);
 }
 #app :where(.text-danger) {
-  color: var(--negative);
+  color: var(--danger-text);
 }
 #app :where(.list-group) {
   list-style: none;
@@ -213,7 +200,7 @@ body {
 #app :where(.transfer, .plan-return) {
   margin-top: 24px;
   padding: 16px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: var(--radius-2lg);
 }
 #app :where(.transfer > p) {
@@ -229,7 +216,7 @@ body {
   #study-topbar {
     min-height: 54px;
     padding-inline: 16px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--border);
   }
   .study-mobile-toggle {
     display: block;
@@ -242,3 +229,27 @@ body {
     padding-top: 22px;
   }
 }
+
+/* Standard document controls use the same surfaces, rings and state colours as the React views. */
+:where(#app, #term-dictionary, #term-definition) :where(button[onclick], button[data-dismiss], button[data-search], button[type="submit"], .term-heading button, .study-action-link) {
+  display: inline-flex; justify-content: center; align-items: center; gap: .4rem;
+  min-height: 2.5rem; padding: .45rem .95rem; border-radius: 14px;
+  background: var(--surface); color: var(--fg); box-shadow: var(--shadow-btn-secondary);
+  font-size: .95rem; font-weight: 500; line-height: 1.5; cursor: pointer;
+}
+:where(#app) :where(button[onclick]:hover, .study-action-link:hover) { background: var(--subtle); }
+:where(#app) :where(.primary, .btn-primary) { background: var(--inverse); color: var(--inverse-fg); }
+:where(#app) :where(button.selected, .btn-outline-success, button[onclick][aria-pressed="true"]) {background:var(--select-soft);color:var(--select-text);box-shadow:inset 0 0 0 1px var(--select);}
+:where(#app) :where(button:disabled) { opacity: .55; cursor: default; }
+:where(#app) :where(input:not([class],[type="range"],[type="radio"],[type="checkbox"]),input.form-control,select,textarea) {
+  border: 1px solid var(--border); background: var(--surface); color:var(--fg); padding:.55rem .75rem; border-radius:10px; max-width:100%;
+}
+:where(#app) :where(input,progress) {accent-color: var(--select);}
+:where(#app) :where(details) {border-bottom:1px solid var(--border);padding-block:.6rem;}
+:where(#app) :where(details > summary) {font-weight:600; padding-block:.45rem;}
+:where(#app) :where(details[open] > summary) {margin-bottom:.5rem;}
+:where(#app) :where(textarea) {width:100%;min-height:6rem;}
+:focus-visible {outline:2px solid var(--select);outline-offset:3px;}
+.study-dial {display:grid;gap:.65rem;font-size:.9375rem;font-weight:600;}
+.study-dial input {width:100%;min-height:1.75rem;cursor:pointer;}
+#app .reader .d-grid > button {justify-content:flex-start;text-align:left;white-space:normal;}

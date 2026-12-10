@@ -1,11 +1,22 @@
 .primer-media {
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: var(--radius-2lg, 12px);
   overflow: hidden;
   background: var(--surface);
   padding: clamp(14px, 3vw, 24px);
   display: grid;
   gap: 14px;
+}
+.primer-media-sequence {
+  display: grid;
+  gap: 14px;
+}
+.primer-audio-evidence > summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.primer-audio-evidence[open] > summary {
+  margin-bottom: 10px;
 }
 .primer-media header {
   display: grid;
@@ -62,7 +73,7 @@
 }
 #app .primer-media .primer-result {
   padding-block-start: 12px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
 }
 @media (max-width: 520px) {
   .primer-control {

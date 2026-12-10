@@ -4,6 +4,8 @@ const examEngine = (() => {
   const mockCount = 20;
   let reviewSubject = -1;
   let inspectResult = false;
+  let answerSheetSession = null;
+  let answerFilter = "all";
 
   function mix(items) {
     const pool = [...items];
@@ -57,7 +59,7 @@ const examEngine = (() => {
     const previous = state.examSession;
     if (previous) {
       if (
-        !(await BoardUI.confirmAction(
+        !(await StudyUI.confirmAction(
           "새 풀이를 시작할까요?",
           "진행 중인 풀이가 종료됩니다.",
           "새로 시작",
@@ -216,7 +218,7 @@ const examEngine = (() => {
       return;
     }
     const empty = s.answers.filter((v) => !answered(v)).length;
-    const confirmed = await BoardUI.confirmAction(
+    const confirmed = await StudyUI.confirmAction(
       "답안을 제출할까요?",
       empty
         ? "미응답 " + empty + "문제는 오답으로 처리됩니다."
@@ -233,8 +235,7 @@ const examEngine = (() => {
     if (!s || i < 0 || i >= s.ids.length) return;
     s.position = i;
     save();
-    render();
-    document.getElementById("exam-question")?.focus({ preventScroll: true });
+    repaintSession("exam-question", true);
   }
 
   function choose(a) {
@@ -247,7 +248,7 @@ const examEngine = (() => {
     if (s.type === "practice" && s.checked[s.position]) return;
     s.answers[s.position] = a;
     save();
-    render();
+    repaintSession("exam-choice-" + a);
   }
 
   function check() {
@@ -256,7 +257,7 @@ const examEngine = (() => {
     s.checked[s.position] = true;
     record(s, s.position);
     save();
-    render();
+    repaintSession("exam-practice-feedback");
   }
 
   function mark() {
@@ -264,7 +265,61 @@ const examEngine = (() => {
     if (!s) return;
     s.marks[s.position] = !s.marks[s.position];
     save();
+    repaintSession("exam-mark");
+  }
+
+  function repaintSession(focusId, revealCurrent = false) {
+    const scroll = document.getElementById("exam-answer-grid")?.scrollTop || 0;
     render();
+    const grid = document.getElementById("exam-answer-grid");
+    if (grid) {
+      grid.scrollTop = scroll;
+      const current = revealCurrent && grid.querySelector("[aria-current=true]");
+      if (current && current.offsetTop < grid.scrollTop)
+        grid.scrollTop = current.offsetTop;
+      else if (
+        current &&
+        current.offsetTop + current.offsetHeight > grid.scrollTop + grid.clientHeight
+      )
+        grid.scrollTop = current.offsetTop + current.offsetHeight - grid.clientHeight;
+    }
+    document.getElementById(focusId)?.focus({ preventScroll: !revealCurrent });
+  }
+
+  function filterAnswers(filter) {
+    if (!state.examSession || !["all", "unanswered", "marked"].includes(filter))
+      return;
+    answerFilter = filter;
+    repaintSession("exam-filter-" + filter);
+  }
+
+  function focusAnswerSheet() {
+    const heading = document.getElementById("exam-sheet-title");
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: "start" });
+  }
+
+  function navigateAnswerGrid(event) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const grid = event.currentTarget;
+    const cells = Array.from(grid.querySelectorAll("button"));
+    const index = cells.indexOf(event.target);
+    if (index < 0) return;
+    const columns = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+    const targets = {
+      Home: 0,
+      End: cells.length - 1,
+      ArrowLeft: index - 1,
+      ArrowRight: index + 1,
+      ArrowUp: index - columns,
+      ArrowDown: index + columns,
+    };
+    if (!Object.hasOwn(targets, event.key)) return;
+    event.preventDefault();
+    const next = cells[Math.max(0, Math.min(cells.length - 1, targets[event.key]))];
+    grid.querySelector('[tabindex="0"]').tabIndex = -1;
+    next.tabIndex = 0;
+    next.focus();
   }
 
   function button(label, action, className = "", attrs = "") {
@@ -677,100 +732,101 @@ const examEngine = (() => {
   }
 
   function sessionView(s) {
-    const i = s.position,
-      id = s.ids[i],
-      l = question(id),
-      options = l[4].split("|"),
-      reveal = s.type === "practice" && s.checked[i];
+    if (answerSheetSession !== s) {
+      answerSheetSession = s;
+      answerFilter = "all";
+    }
+    const i = s.position;
+    const lesson = question(s.ids[i]);
+    const options = lesson[4].split("|");
+    const reveal = s.type === "practice" && s.checked[i];
+    const total = s.ids.length;
     const count = s.answers.filter(answered).length;
-    return (
-      "<h1>" +
-      esc(s.label) +
-      '</h1><div class="exam-meta"><span>' +
-      esc(subjects[l[0]]) +
-      " · " +
-      (i + 1) +
-      " / " +
-      s.ids.length +
-      "</span>" +
-      (s.deadline
-        ? '<strong>남은 시간 <time id="exam-clock">' +
-          remaining(s) +
-          "</time></strong>"
-        : "") +
-      '</div><progress class="answer-progress" aria-label="응답한 문항" max="' +
-      s.ids.length +
-      '" value="' +
-      count +
-      '"></progress>' +
-      '<section class="exam-question"><h2 tabindex="-1" id="exam-question">' +
-      esc(l[3]) +
-      '</h2><div class="answers exam-choices">' +
-      s.orders[i]
-        .map((a, n) => {
-          const selected = s.answers[i] === a;
-          return act(
-            '<span class="option-number">' +
-              (n + 1) +
-              "</span> " +
-              esc(options[a]) +
-              (selected ? "　· 선택" : ""),
-            "choose(" + a + ")",
-            selected ? "selected" : "",
-            'aria-pressed="' + selected + '" ' + (reveal ? "disabled" : ""),
-          );
-        })
-        .join("") +
-      "</div>" +
-      (reveal
-        ? '<div class="feedback" role="status"><strong>' +
-          (s.answers[i] === 0 ? "정답입니다" : "정답 · " + esc(options[0])) +
-          "</strong><p>" +
-          esc(l[5]) +
-          "</p></div>"
-        : "") +
-      '<div class="row exam-controls">' +
-      act(
-        s.marks[i] ? "보류 해제" : "보류 표시",
-        "mark()",
-        "",
-        'aria-pressed="' + s.marks[i] + '"',
-      ) +
-      (i > 0 ? act("이전", "move(" + (i - 1) + ")") : "") +
-      (s.type === "practice" && !reveal && answered(s.answers[i])
-        ? act("정답 확인", "check()", "primary")
-        : "") +
-      (i + 1 < s.ids.length
-        ? act("다음 문제", "move(" + (i + 1) + ")")
-        : act("답안 제출", "submit()", "primary")) +
-      "</div></section>" +
-      '<details class="exam-map"><summary>답안지 · 응답 ' +
-      count +
-      " / " +
-      s.ids.length +
-      " · 보류 " +
-      s.marks.filter(Boolean).length +
-      '</summary><p>번호를 선택해 답안을 확인하거나 수정할 수 있습니다.</p><div class="row">' +
-      s.ids
-        .map((_, n) =>
-          act(
-            String(n + 1) + (s.marks[n] ? " 보류" : ""),
-            "move(" + n + ")",
-            answered(s.answers[n]) ? "selected" : "",
-            'aria-label="' +
-              (n + 1) +
-              "번 " +
-              (answered(s.answers[n]) ? "응답" : "미응답") +
-              (s.marks[n] ? " 보류" : "") +
-              '"',
-          ),
-        )
-        .join("") +
-      "</div></details>" +
-      '<div class="row exam-submit">' +
-      act("지금 제출하기", "submit()") +
-      "<small>답안과 현재 위치가 자동 저장됩니다.</small></div>"
-    );
+    const marks = s.marks.filter(Boolean).length;
+    const positions = s.ids
+      .map((_, n) => n)
+      .filter((n) =>
+        answerFilter === "marked"
+          ? s.marks[n]
+          : answerFilter === "all" || !answered(s.answers[n]),
+      );
+    const tabStop = positions.includes(i) ? i : positions[0];
+    const filters = [
+      ["all", "전체", total],
+      ["unanswered", "미응답", total - count],
+      ["marked", "보류", marks],
+    ];
+    const cells = positions
+      .map((n) => {
+        const option = s.orders[n].indexOf(s.answers[n]) + 1;
+        const marked = s.marks[n];
+        const status = option ? "선택 " + option + "번" : "미응답";
+        return act(
+          `<span class="exam-cell-number">${n + 1}</span><span class="exam-cell-answer" aria-hidden="true">${option || "–"}</span>${marked ? '<span class="exam-cell-mark" aria-hidden="true">!</span>' : ""}`,
+          "move(" + n + ")",
+          "exam-answer-cell" + (option ? " is-answered" : ""),
+          `tabindex="${n === tabStop ? 0 : -1}" aria-label="${n + 1}번 문항, ${status}${marked ? ", 보류" : ""}"${n === i ? ' aria-current="true"' : ""}`,
+        );
+      })
+      .join("");
+    return `<section class="exam-desk" aria-labelledby="exam-title">
+      <header class="exam-desk-header">
+        <h1 id="exam-title">${esc(s.label)}</h1>
+        ${s.deadline ? `<div class="exam-desk-clock"><span>남은 시간</span><time id="exam-clock">${remaining(s)}</time></div>` : ""}
+      </header>
+      <div class="exam-desk-layout">
+        <section class="exam-question" aria-labelledby="exam-question">
+          <div class="exam-question-meta">
+            <p>${esc(subjects[lesson[0]])} <span>· ${i + 1} / ${total}</span></p>
+            ${act("보류", "mark()", "exam-mark", `id="exam-mark" aria-pressed="${Boolean(s.marks[i])}"`)}
+          </div>
+          <h2 tabindex="-1" id="exam-question" aria-label="${i + 1}번 문항. ${esc(lesson[3])}">${esc(lesson[3])}</h2>
+          <fieldset class="exam-choices">
+            <legend class="exam-sr-only">답안 선택</legend>
+            ${s.orders[i]
+              .map((a, n) => {
+                const selected = s.answers[i] === a;
+                return `<label class="exam-answer-option">
+                  <input id="exam-choice-${a}" type="radio" name="exam-choice" value="${a}" onchange="examEngine.choose(${a})" ${selected ? "checked" : ""} ${reveal ? "disabled" : ""}>
+                  <span class="exam-option-number">${n + 1}</span>
+                  <span>${esc(options[a])}</span>
+                </label>`;
+              })
+              .join("")}
+          </fieldset>
+          ${reveal
+            ? `<div id="exam-practice-feedback" class="feedback" role="status" tabindex="-1"><strong>${s.answers[i] === 0 ? "정답입니다" : "정답 · " + esc(options[0])}</strong><p>${esc(lesson[5])}</p></div>`
+            : ""}
+          <div class="exam-controls">
+            ${i > 0 ? act("이전 문제", "move(" + (i - 1) + ")") : ""}
+            ${s.type === "practice" && !reveal && answered(s.answers[i]) ? act("정답 확인", "check()", "primary") : ""}
+            ${i + 1 < total ? act("다음 문제", "move(" + (i + 1) + ")") : ""}
+            ${act("답안지 보기", "focusAnswerSheet()", "exam-sheet-jump")}
+          </div>
+        </section>
+        <aside class="exam-answer-sheet" aria-labelledby="exam-sheet-title">
+          <div class="exam-sheet-header">
+            <h2 id="exam-sheet-title" tabindex="-1">답안지</h2>
+            <span>응답 <strong>${count}</strong> / ${total}</span>
+          </div>
+          <progress class="answer-progress" aria-label="응답한 문항" max="${total}" value="${count}"></progress>
+          <nav class="exam-sheet-filters" aria-label="답안지 문항 필터">
+            ${filters.map(([key, label, size]) =>
+              act(label + " " + size, "filterAnswers('" + key + "')", "",
+                `id="exam-filter-${key}" aria-pressed="${answerFilter === key}" aria-controls="exam-answer-grid"`),
+            ).join("")}
+          </nav>
+          ${cells ? '<p class="exam-sheet-key" id="exam-grid-help">큰 숫자는 문항, 작은 숫자는 선택지입니다. !는 보류이며, 방향키로 번호를 이동할 수 있습니다.</p>' : ""}
+          <div class="exam-answer-grid" id="exam-answer-grid" role="group" aria-label="문항 번호"${cells ? ' aria-describedby="exam-grid-help"' : ""} onkeydown="examEngine.navigateAnswerGrid(event)">
+            ${cells || `<p class="exam-sheet-empty" role="status">${answerFilter === "marked" ? "보류한 문항이 없습니다." : "모든 문항에 응답했습니다."}</p>`}
+          </div>
+          <div class="exam-sheet-submit">
+            <small>답안과 위치가 자동 저장됩니다.</small>
+            ${act("답안 제출", "submit()", "primary")}
+          </div>
+        </aside>
+      </div>
+    </section>`;
   }
 
   function view() {
@@ -849,6 +905,9 @@ const examEngine = (() => {
     choose,
     check,
     mark,
+    filterAnswers,
+    focusAnswerSheet,
+    navigateAnswerGrid,
     submit,
     view,
     review,
