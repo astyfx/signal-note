@@ -27,11 +27,9 @@
   margin: 0;
 }
 .primer-plot {
-  border: 1px solid #d6e1ed;
+  border: 1px solid var(--border);
   border-radius: 10px;
-  background-color: #f2f7fc;
-  background-image: radial-gradient(#cfdae7 0.75px, transparent 0.75px);
-  background-size: 12px 12px;
+  background-color: #f5f8f6;
 }
 .primer-plot svg {
   width: 100%;
@@ -84,3 +82,6 @@
     font-size: 17px;
   }
 }
+
+.primer-evidence figure:has(.source-photo) {background:var(--subtle);padding:clamp(.75rem,2vw,1.25rem);}
+.primer-evidence figcaption {color:var(--fg-muted);}

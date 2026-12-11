@@ -98,7 +98,8 @@
 
 .exam-answer-option {
   display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr);
+  position: relative;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 10px;
   min-height: 48px;
@@ -129,8 +130,10 @@
 }
 
 .exam-answer-option input {
-  width: 17px;
-  height: 17px;
+  position:absolute;
+  opacity:0;
+  width:1px;
+  height:1px;
   margin: 0;
   accent-color: var(--select);
   cursor: inherit;
@@ -350,3 +353,21 @@
     display: inline-flex;
   }
 }
+
+
+.exam-desk-header { border-bottom:1px solid var(--border); padding-block-end:1.25rem; }
+#app .exam-question { box-shadow:none; }
+#app .exam-question-meta p {display:flex;align-items:center;gap:1rem;}
+#app .exam-position {color:var(--select-text);font-size:1.75rem;line-height:1;font-weight:650;letter-spacing:-.035em;}
+#app .exam-position small {font-size:.85rem;color:var(--fg-muted);letter-spacing:0;font-weight:500;}
+#app .exam-question #exam-question {font-size:clamp(1.3rem,2.5cqi,1.9rem);letter-spacing:-.035em;line-height:1.48;}
+.exam-choices {gap:0;border-top:1px solid var(--border);}
+.exam-answer-option {border:0;border-bottom:1px solid var(--border);border-radius:0;padding:.85rem .65rem;column-gap:1rem;}
+.exam-option-number {width:1.65rem;height:1.65rem;display:grid;place-items:center;border:1px solid var(--border);border-radius:50%;font-weight:600;}
+.exam-answer-option:has(input:checked) .exam-option-number {color:var(--inverse-fg);background:var(--select);border-color:var(--select);}
+@media (forced-colors:active) { .exam-answer-option:has(input:checked) .exam-option-number {border:3px solid Highlight;} }
+
+.exam-choice-result { display:inline-block; margin-inline-start:.7rem; font-size:.78rem; font-weight:650; }
+.exam-answer-option[data-verdict="correct"] { background:var(--success-soft);color:var(--success-text); }
+.exam-answer-option[data-verdict="incorrect"] { background:var(--danger-soft);color:var(--danger-text);border-color:var(--border); }
+.exam-answer-option[data-verdict="incorrect"] .exam-option-number {background:var(--danger-text);border-color:var(--danger-text);color:white;}

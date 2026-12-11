@@ -24,6 +24,20 @@
 }
 :root {
   color-scheme: light;
+  --canvas: #f7f8f7;
+  --surface: #fff;
+  --fg: #192622;
+  --fg-muted: #53615b;
+  --border: #dbe2dd;
+  --subtle: #edf2ef;
+  --select: #225b47;
+  --select-soft: #e5eee9;
+  --select-text: #20523f;
+  --inverse: #204d3d;
+  --inverse-fg: #fff;
+  --grad-primary: linear-gradient(var(--inverse), var(--inverse));
+  --shadow-btn-primary: inset 0 0 0 1px #12342626;
+  --shadow-btn-secondary: inset 0 0 0 1px var(--border);
   --font-sans: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --radius-2lg: 14px;
   --reading-size: clamp(1.0625rem, 1rem + 0.22vw, 1.125rem);

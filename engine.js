@@ -777,7 +777,7 @@ const examEngine = (() => {
       <div class="exam-desk-layout">
         <section class="exam-question" aria-labelledby="exam-question">
           <div class="exam-question-meta">
-            <p>${esc(subjects[lesson[0]])} <span>· ${i + 1} / ${total}</span></p>
+            <p><span class="exam-position">${String(i + 1).padStart(2, "0")} <small>/ ${total}</small></span><span>${esc(subjects[lesson[0]])}</span></p>
             ${act("보류", "mark()", "exam-mark", `id="exam-mark" aria-pressed="${Boolean(s.marks[i])}"`)}
           </div>
           <h2 tabindex="-1" id="exam-question" aria-label="${i + 1}번 문항. ${esc(lesson[3])}">${esc(lesson[3])}</h2>
@@ -786,10 +786,14 @@ const examEngine = (() => {
             ${s.orders[i]
               .map((a, n) => {
                 const selected = s.answers[i] === a;
-                return `<label class="exam-answer-option">
+                const verdict = reveal && (a === 0 ? "correct" : selected ? "incorrect" : "");
+                const annotation = verdict === "correct"
+                  ? selected ? "내 답 · 정답" : "정답"
+                  : verdict === "incorrect" ? "내 답 · 오답" : "";
+                return `<label class="exam-answer-option"${verdict ? ' data-verdict="' + verdict + '"' : ""}>
                   <input id="exam-choice-${a}" type="radio" name="exam-choice" value="${a}" onchange="examEngine.choose(${a})" ${selected ? "checked" : ""} ${reveal ? "disabled" : ""}>
                   <span class="exam-option-number">${n + 1}</span>
-                  <span>${esc(options[a])}</span>
+                  <span>${esc(options[a])}${annotation ? `<small class="exam-choice-result">${annotation}</small>` : ""}</span>
                 </label>`;
               })
               .join("")}

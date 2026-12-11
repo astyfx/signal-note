@@ -273,16 +273,9 @@ function reader(i) {
   const [s, t, body, q, opts, ex] = lessons[i],
     ids = listIds(s),
     n = ids.indexOf(i);
-  return `<div class="reader-location">${btn(
-    "← 강의 목록",
-    "openSubject(" + s + ")",
-  )}<small>${subjects[s]} · ${n + 1} / ${
-    ids.length
-  }강</small></div><article class="reader"><div class="headline"><h1>${esc(
-    t,
-  )}</h1><span data-lesson-bookmark>${lessonBookmark(
-    i,
-  )}</span></div><h2 class="lesson-concept-heading">핵심 개념</h2><p class="lesson-concept">${esc(body)}</p>${lessonGlossary(
+  return `<article class="reader"><header class="lesson-masthead">
+    <div class="lesson-meta"><button class="reader-back" type="button" onclick="openSubject(${s})">← 강의 목록</button><span>${esc(subjects[s])} · ${n + 1} / ${ids.length}강</span></div>
+    <div class="headline"><h1>${esc(t)}</h1><span data-lesson-bookmark>${lessonBookmark(i)}</span></div></header><h2 class="lesson-concept-heading">핵심 개념</h2><p class="lesson-concept">${esc(body)}</p>${lessonGlossary(
     t,
     body,
   )}${calculationHelp(i)}<div data-source-lesson="${i}"></div>${StudyUI.lessonActivity(i) ? `<div data-lesson-media="${i}"></div>` : interactiveLesson(i)}${

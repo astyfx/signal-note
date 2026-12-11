@@ -312,7 +312,26 @@
 .speech-axis { fill: #d8e4f1; font: 12px var(--font-sans); }
 .speech-trace { fill: none; stroke: #83d2cd; stroke-width: 1.4; }
 .speech-plot circle { fill: #f9d787; }
-#app .classroom-layout .reader {background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:clamp(18px,2.2vw,34px);}
+.shell:has(.classroom-layout) { background: var(--surface); }
+#app .classroom-layout { padding-block-start: clamp(.5rem, 2vw, 1.75rem); }
+.lesson-masthead { padding-bottom: clamp(1.35rem, 3vw, 2.25rem); border-bottom: 1px solid var(--border); }
+.lesson-meta { display: flex; gap: 1rem; align-items: baseline; flex-wrap: wrap; margin-bottom: 1rem; color: var(--fg-muted); font-size: .875rem; }
+#app .lesson-meta .reader-back { padding: 0; min-height: 1.75rem; background: none; box-shadow: none; color: var(--select-text); font-size: inherit; font-weight: 600; text-decoration: none; }
+#app .lesson-masthead h1 { margin: 0; font-size: clamp(2rem,3.4vw,3rem); line-height: 1.16; letter-spacing: -.045em; }
+#app .lesson-masthead .headline { align-items: baseline; }
+#app .reader [data-lesson-bookmark] button { border: 0; border-radius: 0; padding: .25rem 0; min-height: 2rem; color: var(--fg-muted); background: none; box-shadow: none; text-decoration: underline; text-underline-offset: .25em; }
+#app .reader .lesson-concept-heading { margin-top: 2rem; font-size: 1.06rem; color: var(--select-text); }
+#app .reader .lesson-concept, #app .reader .lede { margin-block: .85rem 1.75rem; line-height: 1.85; }
+#app .reader .worked > h2, #app .reader .worked > h3 { margin-bottom:.85rem; }
+#app .classroom-guide ol { gap: .25rem; }
+.classroom-guide li button[aria-current="step"] {background:transparent;color:var(--select-text);}
+#app .guide-count { font-variant-numeric:tabular-nums; color:var(--select-text); }
+@container lesson-room (min-width: 54.01rem) {
+  .classroom-rail { padding-top: .4rem; }
+  .classroom-guide { padding-inline-start:1.25rem; border-inline-start:1px solid var(--border); }
+  #app .classroom-layout {gap:clamp(2rem,4cqi,4rem);}
+}
+
 #app .reader :where(.alert, #primer-feedback:not(:empty)) {border-radius:12px;background:var(--select-soft);padding:.85rem 1rem;}
 #app .reader :where(.alert-success) {background:var(--success-soft);}
 #app .reader :where(.alert-warning) {background:var(--warning-soft);}
